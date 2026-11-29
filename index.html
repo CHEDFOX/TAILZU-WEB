@@ -10,7 +10,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-KH975V6M');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EFEDE8">
+<meta name="theme-color" content="#FFFFFF">
 <!-- Meta's pixel: the page view, and who goes on to get the app. Served by
      the API (src/ads/meta.ts) so the dataset id lives in its .env; empty
      until it is set. -->
@@ -50,8 +50,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,300;6..72,400&amp;family=IBM+Plex+Mono:wght@400&amp;family=Caveat:wght@600;700&amp;display=swap">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,300;6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Saira+Condensed:wght@800&amp;display=swap">
+<link rel="stylesheet" href="/css/home.css">
 <noscript>
 <style>
   /* Without JavaScript nothing can play: the page says what X0 Bot is and
@@ -86,532 +86,166 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </noscript>
 
-<header class="mast">
-  <a class="mark" href="/" aria-label="X0 Bot"><img src="/media/face.svg" alt="" width="44" height="42"></a>
-  <a class="key" data-get data-lean href="/download" data-place="mast">
-    <span class="cap"><i class="led" aria-hidden="true"></i><b>Take me home</b><small data-get-os>X0 Bot for every device</small></span>
-  </a>
-</header>
-
-<div id="plane" data-fabric aria-hidden="true"></div>
-<canvas id="words" data-fabric aria-hidden="true"></canvas>
-<canvas id="shade" data-fabric aria-hidden="true"></canvas>
-
-<main data-fabric>
-<div class="wrap">
-
-<!-- THE OPENING: what X0 Bot is, in one line, and the team itself at a desk, drawn as dithered dots (js/hero.js) -->
-<section id="hero" class="hero">
-  <div class="hero-pin">
-  <h1 class="hero-h"><span class="l1">A team of bots</span> <span class="l2">to do the hard things</span></h1>
-  <!-- the one key: in the middle here, and as the page scrolls it goes up into the mast's corner and becomes the mast's
-       (js/hero.js THE KEY'S HAND-OFF) -->
-  <div class="hero-cta">
-    <a class="key key-big" id="heroKey" data-get data-lean href="/download" data-place="hero">
-      <span class="cap"><i class="led" aria-hidden="true"></i><b>Take me home</b><small data-get-os>X0 Bot for every device</small></span>
-    </a>
-  </div>
-  <canvas class="hero-team" aria-hidden="true"></canvas>
-  </div>
-</section>
-
-<!-- WHAT IT DOES, ON ONE CARD: the view stays while it is scrolled through and the card stays in the middle of it; the
-     scroll turns what is on it from the first film and line to the second, each a film drawn live as the opening's green
-     dots (js/duo.js) -->
-<section id="duo" class="duo" aria-label="What X0 Bot does">
-  <div class="duo-pin">
-    <div class="duo-card" data-noglitch>
-      <article class="duo-slide">
-        <canvas class="duo-media" aria-hidden="true"></canvas>
-        <video src="/media/duo/plan.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <h2 class="duo-h">I plan</h2>
-      </article>
-      <article class="duo-slide">
-        <canvas class="duo-media" aria-hidden="true"></canvas>
-        <video src="/media/duo/do.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <h2 class="duo-h">I do</h2>
-      </article>
-      <div class="duo-dots" aria-hidden="true"><i></i><i></i></div>
-    </div>
-  </div>
-</section>
-
-<!-- the stage is held while a long stretch of scroll plays it (js/main.js THE STAGE ON THE SCROLL) -->
-<div class="stage-run" id="stageRun">
-<section id="stage" class="stage">
-  <h2 class="sr">X0 Bot at work: tasks, dinner and a chat</h2>
-  <div class="card" id="card" data-noglitch>
-    <div class="cam" id="cam">
-
-      <div class="typebox" id="typebox">
-        <span class="plus" aria-hidden="true">+</span>
-        <span class="ty"><span id="ty"></span><i class="caret" aria-hidden="true"></i></span>
-        <span class="send" id="send" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-
-      <div class="reply" id="reply">
-        <div class="talk">
-          <span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span>
-          <p class="bubble" id="bubble">Here, at your service.</p>
-        </div>
-      </div>
-
-      <div class="endmark" id="endmark"><svg class="icon" id="icon" viewBox="107 154 809 777" aria-hidden="true">
-<defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232323"/><stop offset=".55" stop-color="#0c0c0c"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="vclip"><path d="M286.5 500.5 L741.5 501.5 L748.5 506.5 L749.5 510.5 L749.5 626.5 L745.5 640.5 L735.5 654.5 L740.5 660.5 L739.5 666.5 L736.5 669.5 L732.5 670.5 L726.5 666.5 L725.5 662.5 L723.5 662.5 L717.5 666.5 L700.5 672.5 L667.5 677.5 L666.5 678.5 L671.5 683.5 L671.5 688.5 L667.5 693.5 L661.5 693.5 L657.5 690.5 L656.5 683.5 L660.5 679.5 L656.5 678.5 L643.5 680.5 L643.5 690.5 L636.5 694.5 L632.5 693.5 L629.5 690.5 L627.5 682.5 L623.5 682.5 L617.5 683.5 L615.5 691.5 L610.5 694.5 L604.5 693.5 L599.5 685.5 L590.5 685.5 L588.5 691.5 L583.5 695.5 L576.5 694.5 L571.5 686.5 L562.5 687.5 L561.5 690.5 L556.5 694.5 L550.5 694.5 L544.5 688.5 L535.5 688.5 L529.5 694.5 L522.5 694.5 L516.5 688.5 L507.5 688.5 L502.5 694.5 L498.5 695.5 L492.5 693.5 L488.5 688.5 L480.5 688.5 L476.5 693.5 L469.5 695.5 L463.5 692.5 L460.5 687.5 L453.5 686.5 L448.5 693.5 L442.5 695.5 L438.5 694.5 L434.5 690.5 L434.5 687.5 L432.5 685.5 L425.5 685.5 L421.5 694.5 L412.5 696.5 L406.5 691.5 L405.5 683.5 L397.5 682.5 L395.5 692.5 L392.5 695.5 L385.5 696.5 L382.5 695.5 L378.5 690.5 L379.5 681.5 L375.5 679.5 L368.5 679.5 L368.5 690.5 L364.5 694.5 L359.5 695.5 L355.5 694.5 L351.5 690.5 L350.5 685.5 L354.5 678.5 L351.5 676.5 L323.5 672.5 L301.5 663.5 L295.5 671.5 L288.5 672.5 L284.5 670.5 L281.5 665.5 L281.5 658.5 L286.5 652.5 L278.5 640.5 L274.5 626.5 L274.5 509.5 L278.5 503.5 Z"/></clipPath></defs>
-<g class="dots">
-<circle cx="512.0" cy="710.0" r="9.0" data-d="118"/>
-<circle cx="484.4" cy="710.1" r="9.2" data-d="121"/>
-<circle cx="539.6" cy="710.2" r="9.5" data-d="121"/>
-<circle cx="512.0" cy="470.8" r="10.4" data-d="121"/>
-<circle cx="484.4" cy="470.7" r="10.6" data-d="125"/>
-<circle cx="539.6" cy="470.7" r="11.0" data-d="125"/>
-<circle cx="456.7" cy="710.1" r="9.3" data-d="130"/>
-<circle cx="567.3" cy="710.2" r="8.7" data-d="130"/>
-<circle cx="456.6" cy="470.7" r="10.6" data-d="133"/>
-<circle cx="567.2" cy="470.8" r="10.1" data-d="134"/>
-<circle cx="525.7" cy="734.1" r="9.3" data-d="143"/>
-<circle cx="498.2" cy="734.2" r="8.8" data-d="143"/>
-<circle cx="429.0" cy="710.2" r="9.2" data-d="144"/>
-<circle cx="594.9" cy="710.2" r="8.5" data-d="144"/>
-<circle cx="525.9" cy="446.9" r="10.3" data-d="146"/>
-<circle cx="498.2" cy="446.6" r="11.2" data-d="146"/>
-<circle cx="429.1" cy="470.6" r="10.9" data-d="147"/>
-<circle cx="594.9" cy="470.7" r="10.6" data-d="147"/>
-<circle cx="470.5" cy="734.1" r="8.8" data-d="148"/>
-<circle cx="553.5" cy="734.2" r="8.5" data-d="148"/>
-<circle cx="470.5" cy="446.8" r="11.3" data-d="151"/>
-<circle cx="553.4" cy="446.8" r="10.9" data-d="151"/>
-<circle cx="442.9" cy="734.1" r="9.7" data-d="158"/>
-<circle cx="581.1" cy="734.0" r="8.2" data-d="158"/>
-<circle cx="442.9" cy="446.7" r="10.8" data-d="161"/>
-<circle cx="401.4" cy="710.0" r="9.3" data-d="161"/>
-<circle cx="581.1" cy="446.8" r="10.7" data-d="161"/>
-<circle cx="622.5" cy="710.1" r="8.9" data-d="162"/>
-<circle cx="401.4" cy="470.7" r="10.8" data-d="164"/>
-<circle cx="622.5" cy="470.6" r="9.6" data-d="165"/>
-<circle cx="512.0" cy="758.0" r="8.3" data-d="166"/>
-<circle cx="484.4" cy="758.2" r="8.5" data-d="168"/>
-<circle cx="539.6" cy="758.0" r="8.9" data-d="168"/>
-<circle cx="512.0" cy="422.9" r="10.4" data-d="169"/>
-<circle cx="415.2" cy="734.1" r="9.0" data-d="171"/>
-<circle cx="484.4" cy="422.8" r="10.5" data-d="172"/>
-<circle cx="539.6" cy="422.8" r="10.9" data-d="172"/>
-<circle cx="608.8" cy="734.1" r="8.1" data-d="172"/>
-<circle cx="415.2" cy="446.7" r="11.4" data-d="175"/>
-<circle cx="456.6" cy="758.1" r="8.6" data-d="175"/>
-<circle cx="567.3" cy="758.0" r="8.1" data-d="175"/>
-<circle cx="608.7" cy="446.7" r="9.7" data-d="175"/>
-<circle cx="456.6" cy="422.7" r="10.6" data-d="178"/>
-<circle cx="567.3" cy="422.9" r="10.0" data-d="178"/>
-<circle cx="373.8" cy="710.1" r="9.3" data-d="181"/>
-<circle cx="650.2" cy="710.0" r="8.0" data-d="182"/>
-<circle cx="373.8" cy="470.6" r="10.8" data-d="184"/>
-<circle cx="650.2" cy="470.8" r="9.4" data-d="184"/>
-<circle cx="429.0" cy="758.1" r="9.4" data-d="185"/>
-<circle cx="594.9" cy="758.1" r="7.9" data-d="186"/>
-<circle cx="387.7" cy="734.1" r="9.0" data-d="188"/>
-<circle cx="429.0" cy="422.7" r="11.3" data-d="189"/>
-<circle cx="594.9" cy="422.7" r="10.6" data-d="189"/>
-<circle cx="636.5" cy="734.1" r="7.8" data-d="189"/>
-<circle cx="498.1" cy="781.9" r="8.1" data-d="190"/>
-<circle cx="525.8" cy="782.0" r="8.0" data-d="190"/>
-<circle cx="387.5" cy="446.8" r="10.7" data-d="191"/>
-<circle cx="636.4" cy="446.7" r="9.4" data-d="192"/>
-<circle cx="498.1" cy="399.0" r="10.9" data-d="194"/>
-<circle cx="525.9" cy="399.0" r="10.2" data-d="194"/>
-<circle cx="470.6" cy="782.1" r="8.2" data-d="194"/>
-<circle cx="553.5" cy="782.0" r="7.9" data-d="194"/>
-<circle cx="470.5" cy="398.9" r="11.2" data-d="198"/>
-<circle cx="553.4" cy="399.0" r="10.7" data-d="198"/>
-<circle cx="401.4" cy="758.1" r="8.7" data-d="199"/>
-<circle cx="622.6" cy="758.0" r="7.7" data-d="200"/>
-<circle cx="442.9" cy="782.0" r="8.2" data-d="202"/>
-<circle cx="401.4" cy="422.7" r="11.3" data-d="202"/>
-<circle cx="581.2" cy="782.0" r="7.7" data-d="202"/>
-<circle cx="332.3" cy="686.2" r="9.5" data-d="202"/>
-<circle cx="622.6" cy="422.7" r="9.5" data-d="203"/>
-<circle cx="346.1" cy="710.1" r="9.2" data-d="203"/>
-<circle cx="691.7" cy="686.2" r="7.8" data-d="203"/>
-<circle cx="677.9" cy="710.2" r="7.7" data-d="204"/>
-<circle cx="442.9" cy="399.0" r="10.4" data-d="205"/>
-<circle cx="346.1" cy="470.6" r="10.7" data-d="205"/>
-<circle cx="581.1" cy="398.9" r="10.5" data-d="206"/>
-<circle cx="677.8" cy="470.7" r="9.0" data-d="206"/>
-<circle cx="360.0" cy="734.1" r="9.7" data-d="208"/>
-<circle cx="664.1" cy="734.1" r="7.5" data-d="208"/>
-<circle cx="359.9" cy="446.6" r="10.7" data-d="210"/>
-<circle cx="664.1" cy="446.8" r="9.1" data-d="211"/>
-<circle cx="415.2" cy="782.0" r="8.3" data-d="213"/>
-<circle cx="608.8" cy="782.0" r="7.4" data-d="213"/>
-<circle cx="512.0" cy="806.0" r="8.3" data-d="214"/>
-<circle cx="484.4" cy="805.9" r="7.8" data-d="215"/>
-<circle cx="539.7" cy="806.0" r="7.4" data-d="216"/>
-<circle cx="373.6" cy="758.1" r="9.3" data-d="216"/>
-<circle cx="415.2" cy="398.8" r="10.5" data-d="216"/>
-<circle cx="650.3" cy="758.1" r="7.9" data-d="216"/>
-<circle cx="608.7" cy="398.9" r="9.4" data-d="216"/>
-<circle cx="512.1" cy="375.0" r="10.1" data-d="217"/>
-<circle cx="373.7" cy="422.7" r="10.7" data-d="218"/>
-<circle cx="650.2" cy="422.9" r="9.2" data-d="219"/>
-<circle cx="484.4" cy="375.0" r="10.1" data-d="219"/>
-<circle cx="539.7" cy="375.0" r="10.6" data-d="219"/>
-<circle cx="456.7" cy="806.0" r="8.5" data-d="221"/>
-<circle cx="567.3" cy="806.0" r="7.3" data-d="221"/>
-<circle cx="456.8" cy="375.0" r="10.2" data-d="224"/>
-<circle cx="567.2" cy="375.0" r="10.4" data-d="224"/>
-<circle cx="318.4" cy="710.0" r="9.8" data-d="226"/>
-<circle cx="387.6" cy="782.0" r="8.3" data-d="227"/>
-<circle cx="705.6" cy="710.1" r="7.3" data-d="227"/>
-<circle cx="304.6" cy="686.2" r="9.4" data-d="227"/>
-<circle cx="636.5" cy="782.0" r="7.2" data-d="227"/>
-<circle cx="318.5" cy="470.7" r="10.6" data-d="228"/>
-<circle cx="719.4" cy="686.3" r="7.4" data-d="228"/>
-<circle cx="332.2" cy="734.1" r="8.9" data-d="229"/>
-<circle cx="705.6" cy="470.7" r="8.6" data-d="229"/>
-<circle cx="429.1" cy="806.0" r="8.0" data-d="229"/>
-<circle cx="691.8" cy="734.0" r="7.1" data-d="229"/>
-<circle cx="595.0" cy="806.0" r="7.0" data-d="229"/>
-<circle cx="387.5" cy="399.0" r="10.4" data-d="230"/>
-<circle cx="636.4" cy="399.0" r="9.2" data-d="230"/>
-<circle cx="332.3" cy="446.7" r="10.6" data-d="231"/>
-<circle cx="691.7" cy="446.8" r="9.4" data-d="232"/>
-<circle cx="429.1" cy="375.0" r="10.2" data-d="232"/>
-<circle cx="595.0" cy="375.0" r="9.4" data-d="233"/>
-<circle cx="346.2" cy="758.1" r="8.6" data-d="234"/>
-<circle cx="677.9" cy="758.0" r="7.6" data-d="235"/>
-<circle cx="346.2" cy="422.8" r="10.5" data-d="237"/>
-<circle cx="678.0" cy="422.9" r="8.9" data-d="238"/>
-<circle cx="498.2" cy="829.9" r="7.2" data-d="238"/>
-<circle cx="525.8" cy="829.9" r="7.6" data-d="238"/>
-<circle cx="401.5" cy="806.0" r="7.9" data-d="240"/>
-<circle cx="622.6" cy="806.0" r="7.0" data-d="241"/>
-<circle cx="470.5" cy="829.8" r="7.4" data-d="241"/>
-<circle cx="553.5" cy="829.7" r="6.9" data-d="241"/>
-<circle cx="525.9" cy="351.1" r="9.7" data-d="242"/>
-<circle cx="498.2" cy="351.0" r="9.8" data-d="242"/>
-<circle cx="359.9" cy="782.0" r="8.8" data-d="243"/>
-<circle cx="401.4" cy="375.0" r="10.2" data-d="244"/>
-<circle cx="664.2" cy="782.0" r="6.9" data-d="244"/>
-<circle cx="622.7" cy="375.0" r="9.1" data-d="244"/>
-<circle cx="470.5" cy="351.0" r="9.8" data-d="245"/>
-<circle cx="553.5" cy="351.1" r="9.4" data-d="245"/>
-<circle cx="360.0" cy="399.0" r="10.3" data-d="246"/>
-<circle cx="664.1" cy="399.0" r="8.8" data-d="246"/>
-<circle cx="442.9" cy="829.9" r="7.4" data-d="247"/>
-<circle cx="581.1" cy="829.8" r="6.8" data-d="248"/>
-<circle cx="290.8" cy="710.2" r="9.0" data-d="250"/>
-<circle cx="442.9" cy="351.0" r="9.9" data-d="251"/>
-<circle cx="304.6" cy="734.0" r="9.3" data-d="251"/>
-<circle cx="733.1" cy="710.2" r="6.9" data-d="251"/>
-<circle cx="581.1" cy="351.0" r="9.9" data-d="251"/>
-<circle cx="719.4" cy="734.2" r="6.8" data-d="252"/>
-<circle cx="290.9" cy="470.8" r="10.4" data-d="252"/>
-<circle cx="277.0" cy="686.1" r="9.2" data-d="253"/>
-<circle cx="733.1" cy="470.7" r="8.1" data-d="253"/>
-<circle cx="304.7" cy="446.8" r="10.4" data-d="253"/>
-<circle cx="747.0" cy="686.2" r="7.0" data-d="254"/>
-<circle cx="719.4" cy="446.7" r="8.3" data-d="254"/>
-<circle cx="373.7" cy="806.0" r="8.5" data-d="254"/>
-<circle cx="318.5" cy="758.2" r="8.5" data-d="254"/>
-<circle cx="650.3" cy="806.0" r="6.6" data-d="255"/>
-<circle cx="705.5" cy="758.0" r="6.6" data-d="255"/>
-<circle cx="415.2" cy="829.8" r="7.5" data-d="256"/>
-<circle cx="608.6" cy="829.8" r="7.1" data-d="257"/>
-<circle cx="318.4" cy="422.7" r="11.0" data-d="257"/>
-<circle cx="705.5" cy="422.7" r="8.4" data-d="258"/>
-<circle cx="263.2" cy="662.4" r="10.1" data-d="258"/>
-<circle cx="760.9" cy="662.3" r="7.0" data-d="259"/>
-<circle cx="415.2" cy="351.0" r="9.9" data-d="260"/>
-<circle cx="608.8" cy="351.0" r="9.5" data-d="260"/>
-<circle cx="332.1" cy="782.0" r="8.8" data-d="261"/>
-<circle cx="512.1" cy="853.7" r="6.7" data-d="261"/>
-<circle cx="691.6" cy="782.0" r="6.4" data-d="262"/>
-<circle cx="249.3" cy="590.5" r="9.8" data-d="262"/>
-<circle cx="484.4" cy="853.8" r="6.8" data-d="263"/>
-<circle cx="539.6" cy="853.8" r="6.6" data-d="263"/>
-<circle cx="774.7" cy="590.4" r="7.4" data-d="263"/>
-<circle cx="332.3" cy="399.0" r="10.1" data-d="264"/>
-<circle cx="691.7" cy="398.9" r="8.3" data-d="264"/>
-<circle cx="512.0" cy="327.1" r="9.3" data-d="265"/>
-<circle cx="249.3" cy="638.4" r="10.1" data-d="266"/>
-<circle cx="484.4" cy="327.0" r="9.4" data-d="267"/>
-<circle cx="539.6" cy="327.0" r="9.9" data-d="267"/>
-<circle cx="249.3" cy="542.6" r="10.0" data-d="267"/>
-<circle cx="456.6" cy="853.7" r="6.9" data-d="267"/>
-<circle cx="774.7" cy="638.3" r="6.9" data-d="267"/>
-<circle cx="567.3" cy="853.7" r="6.3" data-d="267"/>
-<circle cx="774.6" cy="542.6" r="7.6" data-d="268"/>
-<circle cx="387.6" cy="829.8" r="7.4" data-d="268"/>
-<circle cx="636.4" cy="829.9" r="6.3" data-d="268"/>
-<circle cx="346.1" cy="806.0" r="8.3" data-d="270"/>
-<circle cx="456.7" cy="327.1" r="9.4" data-d="271"/>
-<circle cx="677.9" cy="806.0" r="6.7" data-d="271"/>
-<circle cx="567.3" cy="327.1" r="8.9" data-d="271"/>
-<circle cx="277.0" cy="734.2" r="8.5" data-d="274"/>
-<circle cx="429.1" cy="853.7" r="6.9" data-d="274"/>
-<circle cx="595.0" cy="853.9" r="6.1" data-d="275"/>
-<circle cx="747.0" cy="734.1" r="6.2" data-d="275"/>
-<circle cx="263.1" cy="710.2" r="8.8" data-d="275"/>
-<circle cx="760.7" cy="710.2" r="6.4" data-d="276"/>
-<circle cx="276.9" cy="446.9" r="10.8" data-d="276"/>
-<circle cx="290.8" cy="758.0" r="8.3" data-d="276"/>
-<circle cx="263.2" cy="470.8" r="10.1" data-d="276"/>
-<circle cx="733.1" cy="758.0" r="6.2" data-d="277"/>
-<circle cx="747.0" cy="446.8" r="7.8" data-d="277"/>
-<circle cx="235.5" cy="614.3" r="9.6" data-d="277"/>
-<circle cx="235.4" cy="566.5" r="10.5" data-d="277"/>
-<circle cx="760.7" cy="470.7" r="7.7" data-d="277"/>
-<circle cx="429.0" cy="327.0" r="9.4" data-d="278"/>
-<circle cx="788.5" cy="614.5" r="6.8" data-d="278"/>
-<circle cx="594.9" cy="327.1" r="8.6" data-d="278"/>
-<circle cx="788.4" cy="566.3" r="7.7" data-d="278"/>
-<circle cx="290.8" cy="422.8" r="10.0" data-d="278"/>
-<circle cx="249.2" cy="686.1" r="9.6" data-d="279"/>
-<circle cx="733.2" cy="422.8" r="7.9" data-d="279"/>
-<circle cx="774.6" cy="686.1" r="6.5" data-d="279"/>
-<circle cx="249.2" cy="494.8" r="10.6" data-d="280"/>
-<circle cx="774.6" cy="494.6" r="7.6" data-d="281"/>
-<circle cx="304.6" cy="782.0" r="8.0" data-d="281"/>
-<circle cx="719.3" cy="782.0" r="6.0" data-d="281"/>
-<circle cx="360.0" cy="829.9" r="7.3" data-d="282"/>
-<circle cx="664.0" cy="829.7" r="6.4" data-d="282"/>
-<circle cx="304.7" cy="399.0" r="10.6" data-d="283"/>
-<circle cx="401.4" cy="853.7" r="6.8" data-d="284"/>
-<circle cx="719.4" cy="398.9" r="7.9" data-d="284"/>
-<circle cx="622.5" cy="853.8" r="5.8" data-d="284"/>
-<circle cx="235.5" cy="662.2" r="9.1" data-d="285"/>
-<circle cx="235.5" cy="518.7" r="9.9" data-d="286"/>
-<circle cx="788.5" cy="662.4" r="6.5" data-d="286"/>
-<circle cx="525.8" cy="877.8" r="6.0" data-d="286"/>
-<circle cx="498.1" cy="877.9" r="6.2" data-d="286"/>
-<circle cx="788.5" cy="518.7" r="7.1" data-d="287"/>
-<circle cx="401.4" cy="327.0" r="9.3" data-d="287"/>
-<circle cx="622.6" cy="327.1" r="8.2" data-d="288"/>
-<circle cx="318.5" cy="806.0" r="7.7" data-d="288"/>
-<circle cx="470.5" cy="877.8" r="6.3" data-d="288"/>
-<circle cx="553.5" cy="877.8" r="5.9" data-d="289"/>
-<circle cx="705.5" cy="806.0" r="6.3" data-d="289"/>
-<circle cx="221.6" cy="590.4" r="9.6" data-d="290"/>
-<circle cx="318.4" cy="374.9" r="9.6" data-d="291"/>
-<circle cx="802.3" cy="590.4" r="7.3" data-d="291"/>
-<circle cx="705.5" cy="374.9" r="7.8" data-d="291"/>
-<circle cx="221.8" cy="638.4" r="9.2" data-d="293"/>
-<circle cx="443.0" cy="877.8" r="6.3" data-d="294"/>
-<circle cx="581.2" cy="877.6" r="5.6" data-d="294"/>
-<circle cx="221.7" cy="542.6" r="9.6" data-d="294"/>
-<circle cx="802.3" cy="638.4" r="6.5" data-d="295"/>
-<circle cx="802.3" cy="542.5" r="6.7" data-d="295"/>
-<circle cx="373.7" cy="853.8" r="6.7" data-d="296"/>
-<circle cx="650.3" cy="853.8" r="5.5" data-d="296"/>
-<circle cx="332.2" cy="829.9" r="7.6" data-d="298"/>
-<circle cx="249.2" cy="734.0" r="8.3" data-d="298"/>
-<circle cx="691.6" cy="830.0" r="5.9" data-d="298"/>
-<circle cx="263.2" cy="758.0" r="8.0" data-d="299"/>
-<circle cx="774.5" cy="734.1" r="5.8" data-d="299"/>
-<circle cx="760.8" cy="758.1" r="5.8" data-d="299"/>
-<circle cx="249.3" cy="446.7" r="10.3" data-d="300"/>
-<circle cx="235.5" cy="710.2" r="8.5" data-d="300"/>
-<circle cx="774.6" cy="446.9" r="7.2" data-d="301"/>
-<circle cx="263.2" cy="422.8" r="9.6" data-d="301"/>
-<circle cx="788.4" cy="710.1" r="6.5" data-d="301"/>
-<circle cx="415.1" cy="877.9" r="6.2" data-d="301"/>
-<circle cx="235.6" cy="470.7" r="9.7" data-d="302"/>
-<circle cx="760.9" cy="422.9" r="7.2" data-d="302"/>
-<circle cx="277.1" cy="782.0" r="7.6" data-d="302"/>
-<circle cx="608.6" cy="877.9" r="6.0" data-d="302"/>
-<circle cx="747.0" cy="782.1" r="5.5" data-d="303"/>
-<circle cx="788.5" cy="470.7" r="7.0" data-d="303"/>
-<circle cx="277.0" cy="399.0" r="9.4" data-d="304"/>
-<circle cx="208.0" cy="614.5" r="9.1" data-d="304"/>
-<circle cx="221.7" cy="686.3" r="8.6" data-d="305"/>
-<circle cx="747.0" cy="398.9" r="7.2" data-d="305"/>
-<circle cx="207.7" cy="566.4" r="10.1" data-d="305"/>
-<circle cx="816.1" cy="614.5" r="6.3" data-d="305"/>
-<circle cx="802.2" cy="686.3" r="6.5" data-d="306"/>
-<circle cx="816.1" cy="566.5" r="6.4" data-d="306"/>
-<circle cx="221.6" cy="494.6" r="9.6" data-d="306"/>
-<circle cx="802.4" cy="494.5" r="6.7" data-d="307"/>
-<circle cx="290.6" cy="806.0" r="7.9" data-d="307"/>
-<circle cx="733.2" cy="806.0" r="6.0" data-d="308"/>
-<circle cx="346.2" cy="853.6" r="6.6" data-d="309"/>
-<circle cx="290.9" cy="375.1" r="9.0" data-d="310"/>
-<circle cx="511.9" cy="901.9" r="6.1" data-d="310"/>
-<circle cx="677.7" cy="853.9" r="6.0" data-d="310"/>
-<circle cx="733.3" cy="375.0" r="7.0" data-d="310"/>
-<circle cx="539.5" cy="901.6" r="6.1" data-d="311"/>
-<circle cx="484.4" cy="901.7" r="6.1" data-d="311"/>
-<circle cx="387.6" cy="877.8" r="6.2" data-d="311"/>
-<circle cx="207.9" cy="662.4" r="8.7" data-d="312"/>
-<circle cx="636.4" cy="877.9" r="6.0" data-d="312"/>
-<circle cx="208.0" cy="518.6" r="9.2" data-d="312"/>
-<circle cx="816.1" cy="662.5" r="5.8" data-d="313"/>
-<circle cx="816.1" cy="518.6" r="6.5" data-d="313"/>
-<circle cx="456.7" cy="901.7" r="5.6" data-d="314"/>
-<circle cx="567.3" cy="901.7" r="6.0" data-d="314"/>
-<circle cx="304.6" cy="829.8" r="6.8" data-d="315"/>
-<circle cx="719.4" cy="829.9" r="6.0" data-d="316"/>
-<circle cx="194.0" cy="590.4" r="9.0" data-d="317"/>
-<circle cx="829.9" cy="590.4" r="6.5" data-d="318"/>
-<circle cx="429.0" cy="901.9" r="6.1" data-d="320"/>
-<circle cx="594.8" cy="901.8" r="6.0" data-d="321"/>
-<circle cx="194.0" cy="638.4" r="9.3" data-d="321"/>
-<circle cx="194.0" cy="542.7" r="9.6" data-d="321"/>
-<circle cx="829.9" cy="638.4" r="6.3" data-d="322"/>
-<circle cx="235.5" cy="758.0" r="7.7" data-d="322"/>
-<circle cx="830.0" cy="542.8" r="6.0" data-d="322"/>
-<circle cx="221.7" cy="734.1" r="8.4" data-d="323"/>
-<circle cx="788.5" cy="758.0" r="6.0" data-d="323"/>
-<circle cx="359.9" cy="877.7" r="6.0" data-d="323"/>
-<circle cx="802.3" cy="734.1" r="5.9" data-d="324"/>
-<circle cx="249.4" cy="782.0" r="7.9" data-d="324"/>
-<circle cx="235.5" cy="422.8" r="8.7" data-d="324"/>
-<circle cx="664.0" cy="878.0" r="6.0" data-d="324"/>
-<circle cx="221.7" cy="446.8" r="8.9" data-d="324"/>
-<circle cx="774.6" cy="782.1" r="6.0" data-d="324"/>
-<circle cx="788.4" cy="422.8" r="6.7" data-d="325"/>
-<circle cx="802.2" cy="446.8" r="6.1" data-d="325"/>
-<circle cx="318.5" cy="854.0" r="7.0" data-d="325"/>
-<circle cx="705.5" cy="853.8" r="6.0" data-d="326"/>
-<circle cx="207.8" cy="710.0" r="8.0" data-d="326"/>
-<circle cx="816.1" cy="710.0" r="6.0" data-d="327"/>
-<circle cx="207.8" cy="470.7" r="9.5" data-d="327"/>
-<circle cx="263.1" cy="805.9" r="7.6" data-d="328"/>
-<circle cx="816.1" cy="470.7" r="6.5" data-d="328"/>
-<circle cx="760.7" cy="806.0" r="6.0" data-d="328"/>
-<circle cx="401.4" cy="901.7" r="6.1" data-d="328"/>
-<circle cx="622.5" cy="901.6" r="6.1" data-d="329"/>
-<circle cx="194.0" cy="686.1" r="8.1" data-d="331"/>
-<circle cx="829.8" cy="686.0" r="6.0" data-d="332"/>
-<circle cx="180.2" cy="614.5" r="8.5" data-d="332"/>
-<circle cx="194.1" cy="494.7" r="8.6" data-d="332"/>
-<circle cx="180.2" cy="566.5" r="8.7" data-d="332"/>
-<circle cx="843.6" cy="614.4" r="6.0" data-d="333"/>
-<circle cx="829.9" cy="494.5" r="5.8" data-d="333"/>
-<circle cx="843.8" cy="566.5" r="5.6" data-d="333"/>
-<circle cx="277.0" cy="829.8" r="6.4" data-d="334"/>
-<circle cx="746.9" cy="830.0" r="6.0" data-d="335"/>
-<circle cx="332.3" cy="877.8" r="5.5" data-d="337"/>
-<circle cx="691.6" cy="877.9" r="6.0" data-d="338"/>
-<circle cx="180.2" cy="662.2" r="8.0" data-d="339"/>
-<circle cx="373.6" cy="901.7" r="6.1" data-d="339"/>
-<circle cx="650.3" cy="901.7" r="6.0" data-d="339"/>
-<circle cx="843.6" cy="662.3" r="6.1" data-d="339"/>
-<circle cx="290.7" cy="853.8" r="5.8" data-d="342"/>
-<circle cx="733.2" cy="854.0" r="5.9" data-d="343"/>
-<circle cx="207.9" cy="758.0" r="7.0" data-d="346"/>
-<circle cx="221.7" cy="782.0" r="6.6" data-d="346"/>
-<circle cx="816.1" cy="758.0" r="6.0" data-d="347"/>
-<circle cx="802.3" cy="782.0" r="6.0" data-d="347"/>
-<circle cx="194.0" cy="734.0" r="7.7" data-d="348"/>
-<circle cx="829.8" cy="734.0" r="6.0" data-d="348"/>
-<circle cx="235.5" cy="805.9" r="6.1" data-d="349"/>
-<circle cx="788.4" cy="806.0" r="6.0" data-d="350"/>
-<circle cx="139.2" cy="585.8" r="8.0" data-d="372"/>
-<circle cx="139.2" cy="612.3" r="8.0" data-d="373"/>
-<circle cx="884.7" cy="585.7" r="8.0" data-d="373"/>
-<circle cx="884.7" cy="612.4" r="7.9" data-d="374"/>
-<circle cx="139.2" cy="638.9" r="8.1" data-d="375"/>
-<circle cx="884.8" cy="639.0" r="8.0" data-d="376"/>
+<main>
+<!-- THE PAGE, four views (css/home.css, js/home.js): the opening card ("hey X0", a long think, the answer); one still card
+     whose drawing changes as the page is scrolled, the words beside it changing with it; the invitation and its form;
+     and the wall (quotes, the lab, the team), one large picture to a screen with small words set round it, over the foot. -->
+<section class="view" aria-label="X0 Bot">
+  <h1 class="sr">X0 Bot: a team of bots to do the hard things</h1>
+  <a class="mark" href="/" aria-label="X0 Bot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="107 154 809 777" role="img" aria-label="X0 Bot">
+<defs>
+  <radialGradient id="fb-head" cx="38%" cy="20%" r="95%"><stop offset="0" stop-color="#2b2b2e"/><stop offset=".32" stop-color="#101011"/><stop offset=".7" stop-color="#050505"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <linearGradient id="fb-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fb-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fb-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a161b"/><stop offset=".5" stop-color="#34090d"/><stop offset="1" stop-color="#160305"/></linearGradient>
+  <radialGradient id="fb-glow" cx="50%" cy="100%" r="75%"><stop offset="0" stop-color="#ff4a4a" stop-opacity=".34"/><stop offset="1" stop-color="#ff4a4a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fb-streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fb-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a9a" stop-opacity=".55"/><stop offset=".25" stop-color="#ff7070" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+  <filter id="fb-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+  <clipPath id="fb-headclip"><rect x="178" y="326" width="668" height="578" rx="286" ry="262"/></clipPath>
+  <clipPath id="fb-glassclip"><path d="M290 498 H734 Q754 498 754 518 V586 Q754 682 658 682 H366 Q270 682 270 586 V518 Q270 498 290 498 Z"/></clipPath>
+</defs>
+<!-- antennae -->
+<g fill="none" stroke="#050505" stroke-linecap="round">
+  <path d="M362 356 C362 300 300 276 303 214" stroke-width="24"/>
+  <path d="M662 356 C668 270 728 190 800 184 C816 183 827 192 832 206" stroke-width="24"/>
 </g>
-<path class="ant ant-l" data-bx="362.0" data-by="365.5" d="M300.5 183.5 L307.5 183.5 L311.5 185.5 L314.5 188.5 L318.5 199.5 L318.5 204.5 L314.5 215.5 L306.5 222.5 L306.5 232.5 L310.5 245.5 L319.5 260.5 L358.5 303.5 L364.5 312.5 L371.5 327.5 L376.5 344.5 L376.5 354.5 L372.5 361.5 L367.5 364.5 L364.5 365.5 L356.5 364.5 L351.5 361.5 L348.5 357.5 L346.5 350.5 L347.5 349.5 L347.5 332.5 L342.5 314.5 L332.5 296.5 L311.5 267.5 L301.5 247.5 L298.5 235.5 L297.5 221.5 L293.5 218.5 L288.5 208.5 L289.5 195.5 L292.5 189.5 Z"/>
-<path class="ant ant-r" data-bx="662.0" data-by="366.5" d="M792.5 178.5 L808.5 179.5 L814.5 181.5 L824.5 187.5 L832.5 197.5 L838.5 198.5 L845.5 203.5 L851.5 215.5 L851.5 226.5 L847.5 234.5 L842.5 237.5 L836.5 238.5 L825.5 232.5 L821.5 226.5 L818.5 215.5 L820.5 205.5 L824.5 199.5 L818.5 192.5 L813.5 189.5 L807.5 187.5 L790.5 187.5 L776.5 191.5 L760.5 199.5 L743.5 211.5 L726.5 227.5 L712.5 244.5 L696.5 270.5 L689.5 286.5 L681.5 313.5 L678.5 333.5 L678.5 353.5 L676.5 358.5 L673.5 362.5 L665.5 366.5 L658.5 366.5 L652.5 363.5 L647.5 356.5 L646.5 346.5 L653.5 314.5 L661.5 292.5 L669.5 275.5 L690.5 243.5 L714.5 217.5 L737.5 199.5 L766.5 184.5 L779.5 180.5 Z"/>
-<g class="visor"><path d="M286.5 500.5 L741.5 501.5 L748.5 506.5 L749.5 510.5 L749.5 626.5 L745.5 640.5 L735.5 654.5 L740.5 660.5 L739.5 666.5 L736.5 669.5 L732.5 670.5 L726.5 666.5 L725.5 662.5 L723.5 662.5 L717.5 666.5 L700.5 672.5 L667.5 677.5 L666.5 678.5 L671.5 683.5 L671.5 688.5 L667.5 693.5 L661.5 693.5 L657.5 690.5 L656.5 683.5 L660.5 679.5 L656.5 678.5 L643.5 680.5 L643.5 690.5 L636.5 694.5 L632.5 693.5 L629.5 690.5 L627.5 682.5 L623.5 682.5 L617.5 683.5 L615.5 691.5 L610.5 694.5 L604.5 693.5 L599.5 685.5 L590.5 685.5 L588.5 691.5 L583.5 695.5 L576.5 694.5 L571.5 686.5 L562.5 687.5 L561.5 690.5 L556.5 694.5 L550.5 694.5 L544.5 688.5 L535.5 688.5 L529.5 694.5 L522.5 694.5 L516.5 688.5 L507.5 688.5 L502.5 694.5 L498.5 695.5 L492.5 693.5 L488.5 688.5 L480.5 688.5 L476.5 693.5 L469.5 695.5 L463.5 692.5 L460.5 687.5 L453.5 686.5 L448.5 693.5 L442.5 695.5 L438.5 694.5 L434.5 690.5 L434.5 687.5 L432.5 685.5 L425.5 685.5 L421.5 694.5 L412.5 696.5 L406.5 691.5 L405.5 683.5 L397.5 682.5 L395.5 692.5 L392.5 695.5 L385.5 696.5 L382.5 695.5 L378.5 690.5 L379.5 681.5 L375.5 679.5 L368.5 679.5 L368.5 690.5 L364.5 694.5 L359.5 695.5 L355.5 694.5 L351.5 690.5 L350.5 685.5 L354.5 678.5 L351.5 676.5 L323.5 672.5 L301.5 663.5 L295.5 671.5 L288.5 672.5 L284.5 670.5 L281.5 665.5 L281.5 658.5 L286.5 652.5 L278.5 640.5 L274.5 626.5 L274.5 509.5 L278.5 503.5 Z" fill="url(#vg)"/><g clip-path="url(#vclip)"><rect class="gloss" x="14" y="460" width="150" height="276" fill="url(#gloss)" transform="skewX(-22)"/></g></g>
-</svg></div>
-
-    </div>
-  </div>
-  <!-- the card opens up into these: a desktop and a phone, and the stories they play (js/main.js THE STAGE) -->
-  <div class="work" id="work" aria-label="X0 Bot at work: tasks, dinner and a chat">
-  <div class="show-box">
-  <div class="devices" data-noglitch>
-
-    <div class="monitor">
-      <div class="bezel"><div class="screen mail-screen" id="mailScreen">
-        <div class="mail" id="mail">
-          <div class="m-title"><i></i><i></i><i></i><span>Inbox · hello@leafandco.in</span></div>
-          <div class="m-tool"><span class="m-search">Search mail</span><span class="m-me">L</span></div>
-          <div class="m-body">
-            <nav class="m-side">
-              <span class="m-compose">Compose</span>
-              <span class="m-acct">leafandco.in</span>
-              <span class="m-nav on">Inbox <b class="m-count" id="mailCountSide">45</b></span>
-              <span class="m-nav">Starred</span><span class="m-nav">Snoozed</span><span class="m-nav">Sent</span>
-              <span class="m-nav">Drafts</span><span class="m-nav">Archive</span>
-              <span class="m-label">Labels</span>
-              <span class="m-nav"><i class="dot needs"></i>Needs you</span>
-              <span class="m-nav"><i class="dot reply"></i>Replied</span>
-            </nav>
-            <div class="m-list">
-              <div class="m-head"><b>Inbox</b><span><b id="mailCount">45</b> unread</span></div>
-              <div class="m-rows" id="mailRows"></div>
-            </div>
-          </div>
-          <div class="setup" id="setup"></div>
-          <div class="scene2" id="scene2"></div>
-          <div class="scene3" id="scene3"></div>
-          <div class="scene4" id="scene4"></div>
-        </div>
-      </div></div>
-      <div class="neck"></div><div class="foot"></div>
-    </div>
-
-    <div class="phone">
-      <div class="phone-shell"><div class="screen app-screen" id="appScreen">
-        <div class="app" id="app">
-          <div class="p-status"><b>9:58</b><span class="p-island"></span><span class="p-icons"><i></i><i></i><i></i></span></div>
-          <div class="p-who">
-            <span class="p-face" id="pFace"></span>
-            <div class="p-pill"><b>X0 Bot</b><span class="p-state"><i class="p-pulse"></i><span id="pState">Reading your inbox…</span></span></div>
-          </div>
-          <div class="p-feed" id="pFeed"></div>
-        </div>
-      </div></div>
-    </div>
-
-  </div>
-  </div>
-  <div class="tabs" id="workTabs" role="group" aria-label="Stories">
-      <button type="button" class="tab" data-story="tasks" aria-label="Tasks"><i></i></button>
-      <button type="button" class="tab" data-story="food" aria-label="Food"><i></i></button>
-      <button type="button" class="tab" data-story="chat" aria-label="Chat"><i></i></button>
-      <button type="button" class="tab" data-story="arrive" aria-label="Arrived"><i></i></button>
-    </div>
-  </div>
-  <p class="sr" id="filmsay" aria-live="polite"></p>
-</section>
-</div>
-
-<!-- THE WALL (#wall), the page's last view, with its foot in it, on the page's own paper: the bot in the middle and round it three dotted orbits, like a dial,
-     with round badges travelling clockwise along them, all drawn in the site's dots and turning with the field. Over or
-     held, a badge grows and a founders' note is written beside it by hand (js/wall.js). -->
-<section id="wall" class="wall" aria-label="The founders' wall">
-  <canvas class="wall-cv" aria-hidden="true"></canvas>
-  <div class="wall-core">
-  </div>
-  <!-- a badge, opened: a small card where it stood, its picture or its pixels on top and its words under (js/wall.js) -->
-  <div class="wall-card" aria-live="polite">
-    <div class="wc-media"><img alt="" decoding="async"><canvas aria-hidden="true"></canvas></div>
-    <div class="wc-body"><h3 class="wc-t"></h3><p class="wc-p"></p><span class="wc-by"></span></div>
-  </div>
-  <!-- the page's foot, in the same view: X in one corner and 0 in the other, in dots, the bot looking over the 0, and the links between them (js/wall.js) -->
-  <footer class="sf">
-    <canvas class="sf-glyph" data-glyph="X" aria-hidden="true"></canvas>
-    <div class="sf-mid">
-      <div class="wall-plats" aria-label="X0 Bot for every device">
-      <a href="/download" data-place="wall" class="wp" aria-label="iPhone and Mac"><svg viewBox="0 0 24 24"><path d="M16.2 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-.9-2.5-3.7zM14 5.9c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.7-1.3z" fill="currentColor"/></svg></a>
-      <a href="https://play.google.com/store/apps/details?id=com.tulmi.app" data-place="wall" class="wp" aria-label="Android"><svg viewBox="0 0 24 24"><path d="M6 10.5h12V18a1 1 0 0 1-1 1h-1v2.2a1.2 1.2 0 0 1-2.4 0V19h-3.2v2.2a1.2 1.2 0 0 1-2.4 0V19H7a1 1 0 0 1-1-1zM3.2 10.5a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zm15.2 0a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zM6.1 9.6a6 6 0 0 1 11.8 0zm3.3-2.1a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4zm5.2 0a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4zM7.6 3.2l1.3 2.1M16.4 3.2l-1.3 2.1" fill="currentColor" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/></svg></a>
-      <a href="https://apps.microsoft.com/detail/9n3gx0xhq7mx" data-place="wall" class="wp" aria-label="Windows"><svg viewBox="0 0 24 24"><path d="M3 5.3l7.5-1v7.2H3zm8.5-1.2L21 2.8v8.7h-9.5zM3 12.5h7.5v7.2l-7.5-1zm8.5 0H21v8.7l-9.5-1.3z" fill="currentColor"/></svg></a>
-      <a href="https://api.x0bot.com/downloads/Tailzu.AppImage" data-place="wall" class="wp" aria-label="Linux"><svg viewBox="0 0 24 24"><path d="M12 2.5c-2.3 0-3.6 1.9-3.6 4.4 0 1.5.4 2.5-.7 4.3-1.2 1.9-2.7 3.9-2.7 6.3 0 .7.2 1.3.5 1.8l-1.3.9c-.5.4-.2 1.3.5 1.3h3.4c.6 0 1-.3 1.3-.7.8.3 1.7.4 2.6.4s1.8-.1 2.6-.4c.3.4.7.7 1.3.7h3.4c.7 0 1-.9.5-1.3l-1.3-.9c.3-.5.5-1.1.5-1.8 0-2.4-1.5-4.4-2.7-6.3-1.1-1.8-.7-2.8-.7-4.3 0-2.5-1.3-4.4-3.6-4.4zm-1.4 3.6a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm2.8 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM12 8.6l1.3.9-1.3.8-1.3-.8zm0 4c1.8 0 3 1.7 3 4s-1.2 3.5-3 3.5-3-1.2-3-3.5 1.2-4 3-4z" fill="currentColor" fill-rule="evenodd"/></svg></a>
+<circle cx="304" cy="202" r="21" fill="#050505"/><circle cx="837" cy="218" r="22" fill="#050505"/>
+<circle cx="298" cy="195" r="6" fill="#fff" opacity=".22"/><circle cx="831" cy="211" r="6" fill="#ff6a6a" opacity=".5"/>
+<!-- ears -->
+<rect x="126" y="566" width="80" height="96" rx="30" fill="#050505"/><rect x="818" y="566" width="80" height="96" rx="30" fill="#050505"/>
+<!-- head: deep black, soft-touch, one soft light from upper left -->
+<rect x="178" y="326" width="668" height="578" rx="286" ry="262" fill="url(#fb-head)"/>
+<g clip-path="url(#fb-headclip)">
+  <ellipse cx="430" cy="372" rx="250" ry="70" fill="url(#fb-sheen)" filter="url(#fb-soft)"/>
+</g>
+<rect x="179.5" y="327.5" width="665" height="575" rx="285" ry="261" fill="none" stroke="url(#fb-rim)" stroke-width="3"/>
+<!-- glasses: faint red glass set into the face -->
+<path d="M289 490 H735 Q762 490 762 517 V586 Q762 690 658 690 H366 Q262 690 262 586 V517 Q262 490 289 490 Z" fill="#000"/>
+<path d="M290 498 H734 Q754 498 754 518 V586 Q754 682 658 682 H366 Q270 682 270 586 V518 Q270 498 290 498 Z" fill="url(#fb-glass)"/>
+<g clip-path="url(#fb-glassclip)">
+  <rect x="270" y="498" width="484" height="184" fill="url(#fb-glow)"/>
+  <rect x="300" y="470" width="120" height="250" fill="url(#fb-streak)" transform="skewX(-22) translate(250 0)"/>
+  <rect x="520" y="470" width="44" height="250" fill="url(#fb-streak)" transform="skewX(-22) translate(250 0)" opacity=".6"/>
+</g>
+<path d="M290.5 499.5 H733.5 Q752.5 499.5 752.5 518.5 V585.5 Q752.5 680.5 657.5 680.5 H366.5 Q271.5 680.5 271.5 585.5 V518.5 Q271.5 499.5 290.5 499.5 Z" fill="none" stroke="url(#fb-edge)" stroke-width="3"/>
+</svg></a>
+  <div class="card" id="card">
+    <div class="cam" id="cam">
+      <div class="typebox" id="box" aria-hidden="true">
+        <span class="plus">+</span>
+        <span class="ty"><span id="ty"></span><i class="caret"></i></span>
+        <span class="send" id="send"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
-      <nav class="sf-links" aria-label="Footer"><a href="https://apps.apple.com/app/id6784811357" data-place="footer">iPhone</a><a href="https://play.google.com/store/apps/details?id=com.tulmi.app" data-place="footer">Android</a><a href="https://apps.microsoft.com/detail/9n3gx0xhq7mx" data-place="footer">Windows</a><a href="https://api.x0bot.com/downloads/Tailzu.dmg" data-place="footer">Mac</a><a href="https://api.x0bot.com/downloads/Tailzu.AppImage" data-place="footer">Linux</a><i aria-hidden="true"></i><a href="#faq" data-sheet="faq">FAQ</a><a href="/support" data-sheet="/support">Support</a><a href="/pricing" data-sheet="/pricing">Pricing</a><a href="/privacy" data-sheet="/privacy">Privacy</a><a href="/terms" data-sheet="/terms">Terms</a></nav>
-      <p class="sf-small">X0 Bot &copy; 2026<i class="sf-dot" aria-hidden="true"></i>CRAFTED BY <a href="https://xooteq.com">XOOTEQ LAB</a></p>
+      <div class="reply" id="reply">
+        <span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p class="bubble">Here, at your service.</p>
+      </div>
     </div>
-    <canvas class="sf-glyph" data-glyph="0" data-peek aria-hidden="true"></canvas>
-  </footer>
+  </div>
+  <a class="down" href="#meanwhile">Scroll</a>
 </section>
 
+<section class="run" id="meanwhile" aria-label="Meanwhile">
+  <div class="stage2">
+    <a class="brand" href="/">X0 Bot</a>
+    <div class="words">
+      <article class="say on">
+        <h2>Your attention is the rare part.</h2>
+        <p>The inbox doesn't need it. Neither does the calendar. They only need someone careful, every day.</p>
+        <p>That someone is us now. What you have left goes to the work that is yours alone.</p>
+      </article>
+      <article class="say">
+        <h2>Good ideas need room.</h2>
+        <p>Nobody has their best idea while chasing an invoice. It arrives when your head is finally quiet.</p>
+        <p>So we chase the invoice, answer the mail and fix the bug. The quiet is yours.</p>
+      </article>
+      <article class="say">
+        <h2>Not everything deserves you.</h2>
+        <p>Replies, bookings, reminders, follow-ups. It is real work and it has to be done. It doesn't have to be done by you.</p>
+        <p>Hand it over once. It stays handled.</p>
+      </article>
+      <article class="say">
+        <h2>Do the work you'd be proud of.</h2>
+        <p>The company you keep meaning to start. The book. The people you love. The idea you have put off for a year.</p>
+        <p>Everything else is taken care of. The day is yours.</p>
+      </article>
+    </div>
+    <div class="deck-wrap"><div class="deck" id="deck">
+      
+      <figure class="rc" data-medium="Cut paper"><div class="ra"><img src="/media/home/card_bed.jpg" alt="Cut paper: someone asleep in bed, one arm hanging off the edge, the sun in the window."><i class="red disc" aria-hidden="true"></i></div></figure>
+      <figure class="rc" data-medium="Pencil"><div class="ra"><img src="/media/home/card_float.jpg" alt="Pencil drawing from above: someone floating on their back in calm water, arms spread."><i class="red bar" aria-hidden="true"></i></div></figure>
+      <figure class="rc" data-medium="Ink"><div class="ra"><img src="/media/home/card_sofa.jpg" alt="Ink cartoon: someone asleep on a sofa with a book on their chest and a cat on their legs."><i class="red block" aria-hidden="true"></i></div></figure>
+      <figure class="rc" data-medium="Pixels"><div class="ra"><img class="px" src="/media/home/card_bike.png" alt="Pixel art: someone coasting downhill on a bicycle with both legs stuck out."><i class="red slash" aria-hidden="true"></i></div></figure>
+    </div></div>
+  </div>
+</section>
 
-</div>
+<section class="v3" id="handled" aria-label="Join the tribe">
+  <div class="frame">
+    <div class="f-left">
+      <div class="f-say">
+        <small class="rise">Xooteq Lab</small>
+        <h2 class="k1 rise">Join the tribe.</h2>
+        <p class="k2 rise">We make X0 a little better every day, and the best ideas come from the people who use it. Tell us what you need, or just say hello.</p>
+      </div>
+      <form class="k3 join rise" id="join" novalidate>
+        <label class="fld"><input name="name" type="text" autocomplete="name" placeholder=" " required><span>Name</span></label>
+        <label class="fld"><input name="email" type="email" autocomplete="email" placeholder=" " required><span>Email</span></label>
+        <label class="fld wide"><textarea name="message" rows="3" placeholder=" " required></textarea><span>Message</span></label>
+        <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="join-foot">
+          <p id="joinsay" role="status" aria-live="polite">Goes straight to the lab.</p>
+          <button type="submit">Send<i aria-hidden="true">&rarr;</i></button>
+        </div>
+      </form>
+    </div>
+    <div class="f-right">
+      <video src="/media/home/calm_loop.mp4" poster="/media/home/calm_poster.jpg" autoplay loop muted playsinline aria-label="A face in profile, eyes closed, threads of light across the cheek."></video>
+    </div>
+  </div>
+</section>
+
+<section class="wallrun grouped" id="wall" aria-label="From the team">
+  <div class="wallst">
+    <div class="blk" id="blk"></div>
+    <div class="wstep" data-black="l" data-p="55" hidden></div>
+    <div class="k4 wq wg" aria-label="Quotes">
+      <div class="k5 wt big"><blockquote>&ldquo;Civilization advances by extending the number of important operations which we can perform without thinking about them.&rdquo;</blockquote><cite>Alfred North Whitehead</cite></div>
+      <div class="k6 wt"><blockquote>&ldquo;The best way to predict the future is to invent it.&rdquo;</blockquote><cite>Alan Kay</cite></div>
+      <div class="k7 wt"><blockquote>&ldquo;Any sufficiently advanced technology is indistinguishable from magic.&rdquo;</blockquote><cite>Arthur C. Clarke</cite></div>
+      <div class="k8 wt"><blockquote>&ldquo;I have no special talents. I am only passionately curious.&rdquo;</blockquote><cite>Albert Einstein</cite></div>
+      <figure class="k9 wt med blockm"><img src="/media/home/sun.jpg" alt="A figure walking across dunes under a low sun, cloth streaming behind." loading="lazy"><figcaption class="vw vw-l" aria-hidden="true">Words</figcaption></figure>
+      <div class="k10 wt"><blockquote>&ldquo;Curiosity is one of the permanent and certain characteristics of a vigorous mind.&rdquo;</blockquote><cite>Samuel Johnson</cite></div>
+    </div>
+    <div class="wstep" data-black="r" data-p="50" hidden></div>
+    <div class="k11 wq wg" aria-label="From Xooteq Lab">
+      <figure class="k12 wt med blockm"><video src="/media/home/walk_loop.mp4" poster="/media/home/walk_poster.jpg" autoplay loop muted playsinline aria-label="A woman walking past, blurred by motion."></video><figcaption class="vw" aria-hidden="true">Lab</figcaption></figure>
+      <div class="k13 wt big"><h3>Made at Xooteq Lab.</h3><p>A small lab with one job: bots that take the regular work off your day. We work on X0 every day, and we live with each change ourselves before it reaches you.</p><cite>Xooteq Lab</cite></div>
+      <div class="k14 wt"><h3>FunTech.</h3><p>Our word for what we make. Tools that do real work and are still a pleasure to use. If it feels like a chore, it isn't finished.</p><cite>Xooteq Lab</cite></div>
+      <div class="k15 wt"><h3>The long game.</h3><p>A team of bots for everyone, the way everyone has a phone. It is a large idea for a small lab. We are building it anyway.</p><cite>Xooteq Lab</cite></div>
+    </div>
+    <div class="wstep" data-black="r" data-p="48" hidden></div>
+    <div class="k16 wq wg" aria-label="From the X0 Bot team">
+      <div class="k17 wt"><h3>Less busywork.</h3><p>Most of what fills a day isn't hard. It is only endless. That part is ours now.</p><cite>The X0 Bot team</cite></div>
+      <div class="k18 wt"><h3>Why by hand?</h3><p>Every bot began with someone here asking why they were still doing a thing by hand. We protect that question.</p><cite>The X0 Bot team</cite></div>
+      <div class="k19 wt"><h3>The quiet morning.</h3><p>The first build crashed every night for weeks. One morning it didn't. Nobody said a word for a while.</p><cite>The X0 Bot team</cite></div>
+      <div class="k20 wt"><h3>What's next.</h3><p>Mail, then food, then code, then meetings. Each time one works, someone asks what's next. The list never gets shorter, and we like it that way.</p><cite>The X0 Bot team</cite></div>
+      <div class="k21 wt"><h3>Bad weeks.</h3><p>Some weeks nothing works, and a feature we loved gets cut. The answer tends to arrive just after we nearly gave up.</p><cite>The X0 Bot team</cite></div>
+      <figure class="k22 wt med blockm"><img src="/media/home/storm.jpg" alt="A man leading a loaded camel through a sandstorm." loading="lazy"><figcaption class="vw vw-t" aria-hidden="true">Team</figcaption></figure>
+      <div class="k23 wt"><h3>Chai.</h3><p>We will argue for twenty minutes over the shade of a button, then go for chai together. Whoever is free picks up what is broken.</p><cite>The X0 Bot team</cite></div>
+      <div class="k24 wt"><h3>Your minutes.</h3><p>Each thing a bot handles gives a few minutes back to you. Spend them on dinner with your family, or on the idea you keep putting off.</p><cite>The X0 Bot team</cite></div>
+    </div>
+    <footer class="wfoot">
+      <nav aria-label="Footer">
+        <a href="https://apps.apple.com/app/id6784811357" data-place="footer">iPhone</a><a href="https://play.google.com/store/apps/details?id=com.tulmi.app" data-place="footer">Android</a><a href="https://apps.microsoft.com/detail/9n3gx0xhq7mx" data-place="footer">Windows</a><a href="https://api.x0bot.com/downloads/Tailzu.dmg" data-place="footer">Mac</a><a href="https://api.x0bot.com/downloads/Tailzu.AppImage" data-place="footer">Linux</a>
+        <a href="#faq" data-sheet="faq">FAQ</a><a href="/support" data-sheet="/support">Support</a><a href="/pricing" data-sheet="/pricing">Pricing</a><a href="/privacy" data-sheet="/privacy">Privacy</a><a href="/terms" data-sheet="/terms">Terms</a>
+      </nav>
+      <p>X0 Bot &copy; 2026 &middot; Crafted by <a href="https://xooteq.com">Xooteq Lab</a></p>
+    </footer>
+  </div>
+</section>
+
 <!-- THE CARD the footer's links open on screen (js/sheet.js): Support, Pricing, Privacy and Terms are read from the
      pages themselves (their <main>), so they are never out of date; the FAQ is the list below. -->
 <div class="sheet" id="sheet" data-noglitch role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
@@ -664,9 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <details><summary>Can I cancel any time?</summary><p>Yes. Cancel from the App Store, Google Play or your receipt email; the plan runs to the end of the period you paid for.</p></details>
 </template>
 </main>
-<p class="sr" id="say" aria-live="polite"></p>
-<!-- Blip, drawn by the desktop app's own renderer, for the small bots on the first three views (js/minis.js) -->
-<script src="/js/blip/blip.js" defer></script>
-<script type="module" src="/js/main.js"></script>
+
+<script type="module" src="/js/home.js"></script>
 </body>
 </html>

@@ -30,7 +30,14 @@ step, no framework, no dependencies. Served by nginx on the VPS, deployed on eve
 ## Layout
 
 ```
-index.html              the page: markup for the film, the views and the bands, the tag manager inline, a <noscript> fallback; loads js/main.js
+index.html              the page: markup for its four views (the opening card, the art card, the invitation and its form, the wall),
+                        the tag manager inline, a <noscript> fallback; loads js/home.js
+css/home.css            the whole page's look, view by view; the `.k…` classes at its end are each piece's place, size and pace
+js/home.js              the opening card's film, the art card's scroll, the form (to Xooteq Mail's forms service), the wall
+js/sheet.js             the card the foot's links open (FAQ, Support, Pricing, Privacy, Terms)
+media/home/             the page's pictures and clips: the four drawings, the profile clip, the two wall stills, the walking clip
+                        BELOW, down to media/meet/: the page before this one. Not loaded any more; kept until the new page is
+                        settled, then to delete (js/util.js stays: sheet.js's neighbour, still imported)
 js/                     the page's script, one ES module per part (no build step; the CSP allows scripts from this origin)
   main.js               the opening film ("hey X0", the reply, the face), the work view's three stories, its finale and the line beside it,
                         the meeting story with its reminders; `sayer` swaps the work view's line; imports stage.js first
@@ -74,6 +81,11 @@ README.md               how the page behaves, what to run after a change, how pu
 
 | Looking for | Where |
 |---|---|
+| The opening card ("hey X0", the think, the answer) and how long it thinks | `js/home.js` (`ASK`, `THINK`, `HOLD`), `.card` in `css/home.css` |
+| The art card: the four drawings, their red shapes, the words beside them | markup `#meanwhile` in `index.html`, `js/home.js` (view 2), `.deck`, `.rc`, `.red` in `css/home.css` |
+| The form and where it posts | markup `#join`, `js/home.js` (`FORM_URL`), `.join` in `css/home.css`; `connect-src` in `vercel.json` |
+| The wall: quotes, lab, team, their pictures and where each piece sits | markup `#wall`, `js/home.js` (view 4), `.wg`, `.wt`, `.vw` and the `.k…` classes in `css/home.css` |
+| The foot's links | markup `.wfoot` in `index.html`; the cards they open are `js/sheet.js` |
 | The handwritten line beside the film | markup `.hand` in `#stage`, styles `.hand`, `.hw`, `.hand-mark` in `css/site.css` |
 | The film: the typing, the reply, the face assembling, the hand-over scroll | `js/main.js` (THE OPENING FILM; `LINE`), markup `#stage`, styles `css/site.css` |
 | The face (the app icon as vector) | the `<svg id="icon">` inside `#endmark` in `index.html`; reused as a picture by `js/main.js` (`faceSrc`) |
@@ -98,9 +110,8 @@ README.md               how the page behaves, what to run after a change, how pu
 
 ## How it fits together
 
-- The browser loads `index.html`; `js/main.js` imports `js/stage.js`, which starts the fabric (grain, water, words, glitch)
-  and its one frame loop, then plays the film in the white card, scrolls once to the work view, plays its four stories when
-  it comes into sight. The rest is an ordinary page.
+- The browser loads `index.html` and `js/home.js`: the opening card plays by itself, the art card and the wall follow the
+  scroll, and the form posts to Xooteq Mail's forms service. The rest is an ordinary page.
 - Everything dynamic belongs to the backend: nginx (from `vercel.json`'s rewrites) sends `/v1/...`, `/download`, the installers and the
   backend's pages to `api.x0bot.com`, so the site never handles accounts, payments or large files itself.
 - Meta's pixel and its Conversions API copy are the backend's too (`META_PIXEL_ID`, `META_CAPI_TOKEN` in its `.env`).

@@ -1,0 +1,101 @@
+// The home page: the opening card's film, the art card's scroll, the form, and the wall. The foot's cards are sheet.js.
+import "./sheet.js";
+
+const card = document.getElementById("card"), cam = document.getElementById("cam"), box = document.getElementById("box");
+const ty = document.getElementById("ty"), send = document.getElementById("send"), reply = document.getElementById("reply");
+const ASK = "hey X0", THINK = 2800, HOLD = 3600;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let timers = [];
+const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+const wide = (cut) => { cam.classList.toggle("cut", !!cut); cam.style.transform = "none"; if (cut) { cam.offsetWidth; cam.classList.remove("cut"); } };
+// aim the camera: the point (x, y) of the card to the middle, at scale s
+const shoot = (x, y, s) => { cam.style.transform = `translate(${card.clientWidth / 2 - x * s}px, ${card.clientHeight / 2 - y * s}px) scale(${s})`; };
+const centre = (s) => shoot(card.clientWidth / 2, card.clientHeight / 2, s);
+
+function run() {
+  timers.forEach(clearTimeout); timers = [];
+  box.classList.remove("out", "ready"); send.classList.remove("press"); ty.textContent = "";
+  reply.classList.remove("in", "spoken", "gone"); wide(true);
+  at(300, () => box.classList.add("in"));
+  at(1100, () => {
+    const t = box.querySelector(".ty");
+    shoot(box.offsetLeft + t.offsetLeft + 26, card.clientHeight / 2, innerWidth < 760 ? 1.5 : 2.05);
+    let d = 450;
+    [...ASK].forEach((ch, i) => { d += 110 + Math.random() * 130 + (ch === " " ? 120 : 0); at(d, () => { ty.textContent = ASK.slice(0, i + 1); box.classList.add("ready"); }); });
+    at(d + 520, () => send.classList.add("press"));
+    at(d + 720, () => box.classList.add("out"));
+    at(d + 1090, () => { wide(true); reply.classList.add("in"); });
+    at(d + 1320, () => centre(innerWidth < 760 ? 1.15 : 1.75));
+    at(d + 1090 + THINK, () => reply.classList.add("spoken"));
+    at(d + 1090 + THINK + HOLD, () => reply.classList.add("gone"));
+    at(d + 1090 + THINK + HOLD + 300, () => wide());
+    at(d + 1090 + THINK + HOLD + 1500, run);
+  });
+}
+if (reduced) { reply.classList.add("in", "spoken"); } else run();
+
+// ---- view 2: the scroll moves one position through the four cards; each rests, then slides out as the next slides in ----
+const sec = document.getElementById("meanwhile"), cards = [...sec.querySelectorAll(".rc")], says = [...sec.querySelectorAll(".say")];
+const N = cards.length;
+const io = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+let pos = 0, want = 0, raf = 0, shown = -1;
+function target() {
+  const r = sec.getBoundingClientRect(), room = r.height - innerHeight;
+  const p = room > 0 ? Math.min(1, Math.max(0, -r.top / room)) : 0, x = p * (N - 1), i = Math.min(N - 2, Math.floor(x));
+  return i + io(Math.min(1, Math.max(0, (x - i - .3) / .4)));   // rest, move, rest
+}
+function draw() {
+  cards.forEach((c, i) => {
+    const d = i - pos;   // 0 in the card, -1 gone out of its top, 1 waiting under it
+    c.style.transform = `translate3d(0, ${d * 100}%, 0)`;
+    c.classList.toggle("in", Math.abs(d) < .015);
+    c.style.visibility = Math.abs(d) > 1.05 ? "hidden" : "visible";
+  });
+  const k = Math.round(pos);
+  if (k !== shown) { shown = k; says.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("past", i < k); }); }
+}
+function tick() {
+  raf = 0; want = target();
+  pos += (want - pos) * (reduced ? 1 : .11);
+  if (Math.abs(want - pos) < .0005) pos = want; else raf = requestAnimationFrame(tick);
+  draw();
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick);
+pos = target(); draw();
+const v3 = document.getElementById("handled");
+new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { v3.classList.add("on"); io.disconnect(); } }), { threshold: .3 }).observe(v3);
+// ---- the form: posted to Xooteq Mail's forms service, as the Xooteq site does (forms.xooteq.online) ----
+const FORM_URL = "https://forms.xooteq.online/s/xooteq_UKrWWjx0dMB_";
+const join = document.getElementById("join"), joinsay = document.getElementById("joinsay");
+const tell = (t, bad) => { joinsay.textContent = t; joinsay.classList.toggle("bad", !!bad); };
+join.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(join)), btn = join.querySelector("button");
+  if (f.company) return;   // a field people never see: only a script fills it
+  if (!f.name.trim() || !f.message.trim()) return tell("Your name and a few words, please.", true);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return tell("That email doesn't look right.", true);
+  btn.disabled = true; tell("Sending…");
+  try {
+    const res = await fetch(FORM_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ _subject: "X0 Bot site: join the tribe", name: f.name.trim(), email: f.email.trim(), message: f.message.trim(), source: "x0bot.com" }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.ok === false) throw new Error();
+    join.classList.add("sent"); tell("Received. Welcome in. We'll write back soon.");
+  } catch (_) { btn.disabled = false; tell("It didn't go through. Please try again in a moment.", true); }
+});
+// ---- view 4: the wall. The scroll picks the message; the black slides to that message's side and share, and its
+// picture and words take the two sides. On a narrow screen the split runs top and bottom instead. ----
+const wsec = document.getElementById("wall"), blk = document.getElementById("blk");
+const wsteps = [...wsec.querySelectorAll(".wstep")], wms = [...wsec.querySelectorAll(".wm")], wqs = [...wsec.querySelectorAll(".wq")];
+let wk = -1;
+function wlay() { wk = -1; wshow(); }
+function wshow() {
+  const r = wsec.getBoundingClientRect(), room = r.height - innerHeight;
+  const p = room > 0 ? Math.min(1, Math.max(0, -r.top / room)) : 0, k = Math.min(wsteps.length - 1, Math.floor(p * wsteps.length));
+  if (k === wk) return; wk = k;
+  const s = wsteps[k], q = +s.dataset.p, tall = innerWidth <= 820, near = s.dataset.black === "l";
+  blk.style.inset = tall ? (near ? `0 0 ${100 - q}% 0` : `${100 - q}% 0 0 0`) : (near ? `0 ${100 - q}% 0 0` : `0 0 0 ${100 - q}%`);
+  wqs.forEach((t, i) => t.classList.toggle("on", i === k));
+}
+addEventListener("scroll", wshow, { passive: true }); addEventListener("resize", wlay); wlay();

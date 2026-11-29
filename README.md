@@ -4,10 +4,13 @@ No build, no framework, no dependencies. One static page, and the API behind
 it for the backend's pages and the downloads.
 
 ```
-index.html            the page: markup (the film, the views, the bots, the close), the tag manager inline, a <noscript> fallback; loads js/main.js
+index.html            the page: markup for its four views, the tag manager inline, a <noscript> fallback; loads js/home.js
+css/home.css          everything the page looks like
+js/home.js            the opening card, the art card's scroll, the form, the wall; js/sheet.js is the card the foot's links open
+media/home/           the page's pictures and clips
 media/face.svg        Blip's face, the mark in the mast (the film's vector icon, on its own)
 js/                   the page's script: paper/ (grain, water, words, glitch: the fabric), stage.js (the fabric's loop, the hand and the scroll on the water, the key), main.js (the film and the views), minis.js and blip/ (the small bots)
-css/site.css          everything the page looks like
+css/site.css          the look of the page before this one (not loaded; see The page)
 media/meet/           three short muted clips of people on a video call, for the meeting card (Mixkit, free stock video)
 api/                  Meta's pixel as Vercel served it; unused on the VPS (see Meta's pixel)
 vercel.json           rewrites to the API, headers, the home page's CSP, caching: the one place they are written
@@ -21,88 +24,30 @@ favicon.ico, favicon-32x32.png, favicon.svg, apple-touch-icon.png, icon-192.png,
 
 ## The page
 
-One sheet of paper, the fabric, under an ordinary page that scrolls: textured
-off-white paper, a field of tiny words in the world's scripts that the water
-moves, and the page's own words flickering into 0/1 under the pointer
-(`js/paper/`). The pointer and the scroll both disturb the water
-(`js/stage.js`). Nothing on it has a title: each view shows rather than says.
+Four views, mostly black and white, on an ordinary page that scrolls (`css/home.css`, `js/home.js`). Nothing is drawn
+by script: the pictures and clips are files in `media/home/`.
 
-1. **The opening** (`#hero`). "A team of bots / to do the hard things", centred,
-   a line under it, and two ways in: "Take me home" (the key) and "See it work"
-   (down to the film). Under them, X0 itself rising over the horizon
-   (`js/hero.js`): the peeking bot, huge, in its own dithered dots; on a visit
-   only its antennae are up at first, then it comes up slowly and its eye
-   follows the pointer. In front of it the team goes by without end, each bot at
-   its own pace, now and then hopping, waving or looking up at it. It turns
-   with the field: drawn twice, ink on the paper and light on the dark, laid
-   together through a map of the field under it, every frame.
-2. **Two cards** (`#duo`, `js/duo.js`): the view is held while it is scrolled
-   through and two cards come in from the right, one after the other, "I PLAN" and
-   "I DO", each a short film (`media/duo/`, cut from the
-   owner's clips) drawn live as green dots.
-3. **The film** (`#stage`). One small white card and a camera; the card stands
-   on the bottom of the window and opens up into a box with a desktop and a phone in it. One
-   conversation, in four parts, named in the tabs under the box (Tasks, Food,
-   Chat, Arrived), which show how far each has got and jump to one:
-   - **Tasks**: "hey X0" and "Here, at your service.", then two things asked in
-     passing and answered in a word ("Move my 4 pm to Friday.", "Tell Rahul
-     yes for Sunday."), not followed through.
-   - **Food**: the card opens into the screens. "I'm hungry." is said; the bot
-     (the real one, drawn like the small bots) walks in along the bottom of the
-     desktop and does the choosing under a deck of food cards: flicks the pizza
-     away, picks the burger, fries and cold coffee one by one, "Done."; and on
-     the phone, "Order placed", arriving in 31 minutes.
-   - **Chat**: back in the card, one more thing asked ("Book a cab for 9
-     tomorrow."), then "Is everything sorted?" and its answer, "All is handled.
-     Have a peaceful dinner, we'll meet soon."
-   - **Arrived**: the card fades into the phone, alone in the middle and standing
-     up out of the box; "Your food has arrived", and the bot's face puts itself
-     together on its screen.
-   It starts when it is scrolled to; the card comes back with the face at the
-   end and it all goes round again.
-4. **The founders' wall, with the foot in the same view** (`#wall`, `.sf`,
-   `js/wall.js`), on the page's own paper and field: the bot in the middle with
-   the four platforms under its feet, and round it three dotted orbits, like a
-   dial, with round badges travelling clockwise along them (stills from the
-   owner's travel clips in `media/wall/`, and patterns drawn live, all in the
-   site's dots). Everything turns with the field, drawn twice and laid together
-   through it like the opening. A scroll pulls on it (the badges lag and spring
-   back), a gentle one slows it and a hard one throws it anticlockwise before it
-   eases back. Over a badge, or holding it, it stops and grows, and a founders'
-   note is written beside it by hand with an arrow to it. Along the bottom of
-   the same view, the foot: an X in one corner and a 0 in the other, in the same
-   dots, the peeking bot looking over the 0, and between them the links and one
-   small line (©, CRAFTED BY XOOTEQ LAB). FAQ, Support, Pricing, Privacy and
-   Terms open on a card on screen, not a page (`#sheet`, `js/sheet.js`): the
-   four pages are read live from their own `<main>`, so they never go stale;
-   the FAQ is the `<template id="faqList">` in `index.html` (one `<details>`
-   per question). The device links still go straight to the download.
+1. **The opening.** One white card in the middle of a white page. "hey X0" is typed and sent, the three dots think for
+   a few seconds, and the answer comes: "Here, at your service." It plays again after a pause. With motion reduced the
+   answer simply stands there.
+2. **The art card** (`#meanwhile`). The view holds while it is scrolled through. One white card stays still on the
+   right; the drawing inside it slides out as the next slides in, and its one red shape is drawn once it has arrived.
+   The words on the left change with it. Red is used nowhere else.
+3. **Join the tribe** (`#handled`). A black sheet in a hairline frame: the invitation and a small form (name, email,
+   message) on the left, a clip on the right. The form posts to Xooteq Mail's forms service (`forms.xooteq.online`, the
+   key in `js/home.js` is public), which is why that host is in the page's `connect-src`.
+4. **The wall** (`#wall`). Three held screens: the quotes, the lab, the team. Each has one large dark picture or clip
+   with a word set along it, and small text placed round it; a pale panel slides to a new side between screens. The
+   foot's links stay along the bottom and open the same cards as before (`js/sheet.js`). On a phone the wall is not
+   held: the three screens follow one another down the page and the foot ends it.
 
-With reduced motion the film and the stories show their last frame.
+Every position, size and order that used to be an inline style is a small class at the end of `css/home.css` (`.k1`,
+`.k2` …), because the page's policy allows no inline styles.
 
-**The dark half** (`#shade`, drawn in `js/stage.js`): the fabric is light paper
-with dark words in some places and dark with light words in others, and the
-two merge softly. Each view says where its dark is (`SHADE`: the film along
-the bottom, under the card; the plans going dark into the close; the close
-dark), the views are blended across their seams, and the result is drawn into
-a small canvas laid over the fabric as a difference with warm white, so paper,
-grain and words all turn over together. The mast goes dark when the top of
-the window is.
-
-**The small Blip** (`js/minis.js`): one little Blip on a skateboard, in the
-film, once the card has opened into the desktop and the phone: he drops onto the
-box's edge and rides the top edges of the two boxes, flips off their ends, turns
-round in the air and jumps the gap between them (and up onto the phone when it
-stands up out of the box at the end); he ollies over the pointer. Over the card
-itself there is none. On one canvas over the page that never takes the pointer,
-running, and with reduced motion there are none. He is drawn by the desktop
-app's own renderer, `js/blip/blip.js`, copied from TAILZU-DESKTOP
-`src/shared/blip.js` with one addition, the peeking bot's `ball()` (where its
-antenna's ball was drawn, for the opening's glow): keep it when copying anew; its moves, which the app compiles at run time from its
-catalog, are sampled once into `js/blip/moves.js` by
-`node scripts/gen-blip-moves.mjs` (run it again when the catalog or the
-renderer changes, after copying `blip.js` anew). `js/blip/kit.js` puts those
-moves back into the renderer, for the small bots and the food story's Blip alike.
+The page before this one (the fabric, the film, the devices, the founders' wall) is no longer loaded. Its files are
+still here (`css/site.css`, `js/main.js`, `js/stage.js`, `js/hero.js`, `js/duo.js`, `js/wall.js`, `js/minis.js`,
+`js/game.js`, `js/tone.js`, `js/paper/`, `js/blip/`, `media/duo/`, `media/meet/`, `media/wall/`, `media/face.svg`) until
+the new page is settled, and are then to be deleted. `js/sheet.js` and `js/util.js` are still in use.
 
 ## The download is always a link
 
