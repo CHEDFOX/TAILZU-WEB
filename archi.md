@@ -81,7 +81,9 @@ README.md               how the page behaves, what to run after a change, how pu
 
 | Looking for | Where |
 |---|---|
-| The opening card ("hey X0", the think, the answer) and how long it thinks | `js/home.js` (`ASK`, `THINK`, `HOLD`), `.card` in `css/home.css` |
+| The opening card ("hey X0", the think, the answer, "let's go home") and how long it thinks | `js/home.js` (`ASK`, `HOME`, `THINK`, `HOLD`), `.card` in `css/home.css` |
+| The mast: the face, and the key that appears in the card and rises into it | markup `.mast` in `index.html`, `js/home.js` (`handOver`, `keyRest`), `.mast`, `.key` in `css/home.css` |
+| The device marks under the opening card | markup `.plats` in `index.html` |
 | The art card: the four drawings, their red shapes, the words beside them | markup `#meanwhile` in `index.html`, `js/home.js` (view 2), `.deck`, `.rc`, `.red` in `css/home.css` |
 | The form and where it posts | markup `#join`, `js/home.js` (`FORM_URL`), `.join` in `css/home.css`; `connect-src` in `vercel.json` |
 | The wall: quotes, lab, team, their pictures and where each piece sits | markup `#wall`, `js/home.js` (view 4), `.wg`, `.wt`, `.vw` and the `.k…` classes in `css/home.css` |

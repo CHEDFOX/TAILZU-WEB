@@ -86,12 +86,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </noscript>
 
-<main>
-<!-- THE PAGE, four views (css/home.css, js/home.js): the opening card ("hey X0", a long think, the answer); one still card
-     whose drawing changes as the page is scrolled, the words beside it changing with it; the invitation and its form;
-     and the wall (quotes, the lab, the team), one large picture to a screen with small words set round it, over the foot. -->
-<section class="view" aria-label="X0 Bot">
-  <h1 class="sr">X0 Bot: a team of bots to do the hard things</h1>
+<header class="mast">
   <a class="mark" href="/" aria-label="X0 Bot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="107 154 809 777" role="img" aria-label="X0 Bot">
 <defs>
   <radialGradient id="fb-head" cx="38%" cy="20%" r="95%"><stop offset="0" stop-color="#2b2b2e"/><stop offset=".32" stop-color="#101011"/><stop offset=".7" stop-color="#050505"/><stop offset="1" stop-color="#000"/></radialGradient>
@@ -130,6 +125,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </g>
 <path d="M290.5 499.5 H733.5 Q752.5 499.5 752.5 518.5 V585.5 Q752.5 680.5 657.5 680.5 H366.5 Q271.5 680.5 271.5 585.5 V518.5 Q271.5 499.5 290.5 499.5 Z" fill="none" stroke="url(#fb-edge)" stroke-width="3"/>
 </svg></a>
+  <a class="key" id="key" href="/download" data-place="mast"><b>Take me home</b></a>
+</header>
+
+<main>
+<!-- THE PAGE, four views (css/home.css, js/home.js): the opening card ("hey X0", a long think, the answer); one still card
+     whose drawing changes as the page is scrolled, the words beside it changing with it; the invitation and its form;
+     and the wall (quotes, the lab, the team), one large picture to a screen with small words set round it, over the foot. -->
+<section class="view" aria-label="X0 Bot">
+  <h1 class="sr">X0 Bot: a team of bots to do the hard things</h1>
   <div class="card" id="card">
     <div class="cam" id="cam">
       <div class="typebox" id="box" aria-hidden="true">
@@ -143,12 +147,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </div>
-  <a class="down" href="#meanwhile">Scroll</a>
+  <nav class="plats" aria-label="Get X0 Bot"><a data-place="hero" href="/download" aria-label="iPhone and Mac"><svg viewBox="0 0 24 24"><path d="M16.2 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-.9-2.5-3.7zM14 5.9c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.7-1.3z" fill="currentColor"/></svg></a><a data-place="hero" href="https://play.google.com/store/apps/details?id=com.tulmi.app" aria-label="Android"><svg viewBox="0 0 24 24"><path d="M6 10.5h12V18a1 1 0 0 1-1 1h-1v2.2a1.2 1.2 0 0 1-2.4 0V19h-3.2v2.2a1.2 1.2 0 0 1-2.4 0V19H7a1 1 0 0 1-1-1zM3.2 10.5a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zm15.2 0a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zM6.1 9.6a6 6 0 0 1 11.8 0zm3.3-2.1a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4zm5.2 0a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4zM7.6 3.2l1.3 2.1M16.4 3.2l-1.3 2.1" fill="currentColor" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/></svg></a><a data-place="hero" href="https://apps.microsoft.com/detail/9n3gx0xhq7mx" aria-label="Windows"><svg viewBox="0 0 24 24"><path d="M3 5.3l7.5-1v7.2H3zm8.5-1.2L21 2.8v8.7h-9.5zM3 12.5h7.5v7.2l-7.5-1zm8.5 0H21v8.7l-9.5-1.3z" fill="currentColor"/></svg></a><a data-place="hero" href="https://api.x0bot.com/downloads/Tailzu.AppImage" aria-label="Linux"><svg viewBox="0 0 24 24"><path d="M12 2.5c-2.3 0-3.6 1.9-3.6 4.4 0 1.5.4 2.5-.7 4.3-1.2 1.9-2.7 3.9-2.7 6.3 0 .7.2 1.3.5 1.8l-1.3.9c-.5.4-.2 1.3.5 1.3h3.4c.6 0 1-.3 1.3-.7.8.3 1.7.4 2.6.4s1.8-.1 2.6-.4c.3.4.7.7 1.3.7h3.4c.7 0 1-.9.5-1.3l-1.3-.9c.3-.5.5-1.1.5-1.8 0-2.4-1.5-4.4-2.7-6.3-1.1-1.8-.7-2.8-.7-4.3 0-2.5-1.3-4.4-3.6-4.4zm-1.4 3.6a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm2.8 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM12 8.6l1.3.9-1.3.8-1.3-.8zm0 4c1.8 0 3 1.7 3 4s-1.2 3.5-3 3.5-3-1.2-3-3.5 1.2-4 3-4z" fill="currentColor" fill-rule="evenodd"/></svg></a></nav>
 </section>
 
 <section class="run" id="meanwhile" aria-label="Meanwhile">
   <div class="stage2">
-    <a class="brand" href="/">X0 Bot</a>
     <div class="words">
       <article class="say on">
         <h2>Your attention is the rare part.</h2>
@@ -212,35 +215,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wstep" data-black="l" data-p="55" hidden></div>
     <div class="k4 wq wg" aria-label="Quotes">
       <div class="k5 wt big"><blockquote>&ldquo;Civilization advances by extending the number of important operations which we can perform without thinking about them.&rdquo;</blockquote><cite>Alfred North Whitehead</cite></div>
-      <div class="k6 wt"><blockquote>&ldquo;The best way to predict the future is to invent it.&rdquo;</blockquote><cite>Alan Kay</cite></div>
-      <div class="k7 wt"><blockquote>&ldquo;Any sufficiently advanced technology is indistinguishable from magic.&rdquo;</blockquote><cite>Arthur C. Clarke</cite></div>
-      <div class="k8 wt"><blockquote>&ldquo;I have no special talents. I am only passionately curious.&rdquo;</blockquote><cite>Albert Einstein</cite></div>
+      <div class="k6 wt inv"><blockquote>&ldquo;The best way to predict the future is to invent it.&rdquo;</blockquote><cite>Alan Kay</cite></div>
+      <div class="k7 wt inv"><blockquote>&ldquo;I have no special talents. I am only passionately curious.&rdquo;</blockquote><cite>Albert Einstein</cite></div>
+      <div class="k8 wt inv"><blockquote>&ldquo;The most profound technologies are those that disappear.&rdquo;</blockquote><cite>Mark Weiser</cite></div>
       <figure class="k9 wt med blockm"><img src="/media/home/sun.jpg" alt="A figure walking across dunes under a low sun, cloth streaming behind." loading="lazy"><figcaption class="vw vw-l" aria-hidden="true">Words</figcaption></figure>
-      <div class="k10 wt"><blockquote>&ldquo;Curiosity is one of the permanent and certain characteristics of a vigorous mind.&rdquo;</blockquote><cite>Samuel Johnson</cite></div>
+      <div class="k10 wt"><blockquote>&ldquo;Any sufficiently advanced technology is indistinguishable from magic.&rdquo;</blockquote><cite>Arthur C. Clarke</cite></div>
+      <div class="k11 wt"><blockquote>&ldquo;Time is what we want most, but what we use worst.&rdquo;</blockquote><cite>William Penn</cite></div>
+      <div class="k12 wt"><blockquote>&ldquo;Curiosity is one of the permanent and certain characteristics of a vigorous mind.&rdquo;</blockquote><cite>Samuel Johnson</cite></div>
+      <div class="k13 wt"><blockquote>&ldquo;Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.&rdquo;</blockquote><cite>Antoine de Saint-Exup&eacute;ry</cite></div>
     </div>
     <div class="wstep" data-black="r" data-p="50" hidden></div>
-    <div class="k11 wq wg" aria-label="From Xooteq Lab">
-      <figure class="k12 wt med blockm"><video src="/media/home/walk_loop.mp4" poster="/media/home/walk_poster.jpg" autoplay loop muted playsinline aria-label="A woman walking past, blurred by motion."></video><figcaption class="vw" aria-hidden="true">Lab</figcaption></figure>
-      <div class="k13 wt big"><h3>Made at Xooteq Lab.</h3><p>A small lab with one job: bots that take the regular work off your day. We work on X0 every day, and we live with each change ourselves before it reaches you.</p><cite>Xooteq Lab</cite></div>
-      <div class="k14 wt"><h3>FunTech.</h3><p>Our word for what we make. Tools that do real work and are still a pleasure to use. If it feels like a chore, it isn't finished.</p><cite>Xooteq Lab</cite></div>
-      <div class="k15 wt"><h3>The long game.</h3><p>A team of bots for everyone, the way everyone has a phone. It is a large idea for a small lab. We are building it anyway.</p><cite>Xooteq Lab</cite></div>
+    <div class="k14 wq wg" aria-label="From Xooteq Lab">
+      <figure class="k15 wt med blockm"><video id="labclip" src="/media/home/walk_loop.mp4" poster="/media/home/walk_poster.jpg" muted playsinline preload="auto" aria-label="A woman walking past, blurred by motion."></video><figcaption class="vw" aria-hidden="true">Lab</figcaption></figure>
+      <div class="k16 wt big"><h3>Made at Xooteq Lab.</h3><p>A small lab with one job: bots that take the regular work off your day. We work on X0 every day, and we live with each change ourselves before it reaches you.</p><cite>Xooteq Lab</cite></div>
+      <div class="k17 wt"><h3>Every day.</h3><p>X0 changes a little every day. Most days you won't notice. That is the point.</p><cite>Xooteq Lab</cite></div>
+      <div class="k18 wt"><h3>FunTech.</h3><p>Our word for what we make. Tools that do real work and are still a pleasure to use. If it feels like a chore, it isn't finished.</p><cite>Xooteq Lab</cite></div>
+      <div class="k19 wt"><h3>The long game.</h3><p>A team of bots for everyone, the way everyone has a phone. It is a large idea for a small lab. We are building it anyway.</p><cite>Xooteq Lab</cite></div>
+      <div class="k20 wt"><h3>Your yes.</h3><p>A bot never books, pays or messages anyone until you say so. That came before everything else we built.</p><cite>Xooteq Lab</cite></div>
+      <div class="k21 wt"><h3>Yours.</h3><p>What you tell X0 stays yours. We don't sell it or train other people's models on it, and you can take it out or delete it whenever you like.</p><cite>Xooteq Lab</cite></div>
     </div>
     <div class="wstep" data-black="r" data-p="48" hidden></div>
-    <div class="k16 wq wg" aria-label="From the X0 Bot team">
-      <div class="k17 wt"><h3>Less busywork.</h3><p>Most of what fills a day isn't hard. It is only endless. That part is ours now.</p><cite>The X0 Bot team</cite></div>
-      <div class="k18 wt"><h3>Why by hand?</h3><p>Every bot began with someone here asking why they were still doing a thing by hand. We protect that question.</p><cite>The X0 Bot team</cite></div>
-      <div class="k19 wt"><h3>The quiet morning.</h3><p>The first build crashed every night for weeks. One morning it didn't. Nobody said a word for a while.</p><cite>The X0 Bot team</cite></div>
-      <div class="k20 wt"><h3>What's next.</h3><p>Mail, then food, then code, then meetings. Each time one works, someone asks what's next. The list never gets shorter, and we like it that way.</p><cite>The X0 Bot team</cite></div>
-      <div class="k21 wt"><h3>Bad weeks.</h3><p>Some weeks nothing works, and a feature we loved gets cut. The answer tends to arrive just after we nearly gave up.</p><cite>The X0 Bot team</cite></div>
-      <figure class="k22 wt med blockm"><img src="/media/home/storm.jpg" alt="A man leading a loaded camel through a sandstorm." loading="lazy"><figcaption class="vw vw-t" aria-hidden="true">Team</figcaption></figure>
-      <div class="k23 wt"><h3>Chai.</h3><p>We will argue for twenty minutes over the shade of a button, then go for chai together. Whoever is free picks up what is broken.</p><cite>The X0 Bot team</cite></div>
-      <div class="k24 wt"><h3>Your minutes.</h3><p>Each thing a bot handles gives a few minutes back to you. Spend them on dinner with your family, or on the idea you keep putting off.</p><cite>The X0 Bot team</cite></div>
+    <div class="k22 wq wg" aria-label="From the X0 Bot team">
+      <div class="k23 wt"><h3>Less busywork.</h3><p>Most of what fills a day isn't hard. It is only endless. That part is ours now.</p><cite>The X0 Bot team</cite></div>
+      <div class="k24 wt"><h3>Why by hand?</h3><p>Every bot began with someone here asking why they were still doing a thing by hand. We protect that question.</p><cite>The X0 Bot team</cite></div>
+      <div class="k25 wt"><h3>What's next.</h3><p>Mail, then food, then code, then meetings. Each time one works, someone asks what's next. The list never gets shorter, and we like it that way.</p><cite>The X0 Bot team</cite></div>
+      <div class="k26 wt"><h3>Bad weeks.</h3><p>Some weeks nothing works, and a feature we loved gets cut. The answer tends to arrive just after we nearly gave up.</p><cite>The X0 Bot team</cite></div>
+      <div class="k27 wt"><h3>Say it once.</h3><p>If you have to explain a thing to a bot twice, we built it wrong. We go back and fix it.</p><cite>The X0 Bot team</cite></div>
+      <div class="k28 wt"><h3>Small first.</h3><p>We ship the small version, live with it for a while, and only then earn the next one.</p><cite>The X0 Bot team</cite></div>
+      <figure class="k29 wt med blockm"><img src="/media/home/storm.jpg" alt="A man leading a loaded camel through a sandstorm." loading="lazy"><figcaption class="vw vw-t" aria-hidden="true">Team</figcaption></figure>
+      <div class="k30 wt inv"><h3>The quiet morning.</h3><p>The first build crashed every night for weeks. One morning it didn't. Nobody said a word for a while.</p><cite>The X0 Bot team</cite></div>
+      <div class="k31 wt inv"><h3>Coffee.</h3><p>We will argue for twenty minutes over the shade of a button, then go for coffee together. Whoever is free picks up what is broken.</p><cite>The X0 Bot team</cite></div>
+      <div class="k32 wt inv"><h3>Your minutes.</h3><p>Each thing a bot handles gives a few minutes back to you. Spend them on dinner with your family, or on the idea you keep putting off.</p><cite>The X0 Bot team</cite></div>
+      <div class="k33 wt inv"><h3>Boring on purpose.</h3><p>The best thing anyone says about a bot is that they forgot it was there.</p><cite>The X0 Bot team</cite></div>
+      <div class="k34 wt inv"><h3>Plain words.</h3><p>We write the way we talk. If a sentence needs a manual, the sentence goes.</p><cite>The X0 Bot team</cite></div>
+      <div class="k35 wt inv"><h3>The last tenth.</h3><p>Getting it to work is the quick part. Getting it to feel right takes nearly all of the time.</p><cite>The X0 Bot team</cite></div>
     </div>
     <footer class="wfoot">
-      <nav aria-label="Footer">
-        <a href="https://apps.apple.com/app/id6784811357" data-place="footer">iPhone</a><a href="https://play.google.com/store/apps/details?id=com.tulmi.app" data-place="footer">Android</a><a href="https://apps.microsoft.com/detail/9n3gx0xhq7mx" data-place="footer">Windows</a><a href="https://api.x0bot.com/downloads/Tailzu.dmg" data-place="footer">Mac</a><a href="https://api.x0bot.com/downloads/Tailzu.AppImage" data-place="footer">Linux</a>
-        <a href="#faq" data-sheet="faq">FAQ</a><a href="/support" data-sheet="/support">Support</a><a href="/pricing" data-sheet="/pricing">Pricing</a><a href="/privacy" data-sheet="/privacy">Privacy</a><a href="/terms" data-sheet="/terms">Terms</a>
-      </nav>
+      <nav aria-label="Footer"><a href="#faq" data-sheet="faq">FAQ</a><a href="/support" data-sheet="/support">Support</a><a href="/pricing" data-sheet="/pricing">Pricing</a><a href="/privacy" data-sheet="/privacy">Privacy</a><a href="/terms" data-sheet="/terms">Terms</a></nav>
       <p>X0 Bot &copy; 2026 &middot; Crafted by <a href="https://xooteq.com">Xooteq Lab</a></p>
     </footer>
   </div>

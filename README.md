@@ -24,20 +24,23 @@ favicon.ico, favicon-32x32.png, favicon.svg, apple-touch-icon.png, icon-192.png,
 
 ## The page
 
-Four views, mostly black and white, on an ordinary page that scrolls (`css/home.css`, `js/home.js`). Nothing is drawn
+Four views, mostly black and white, on an ordinary page that scrolls (`css/home.css`, `js/home.js`), under a mast
+that stays put: the face on the left, the key home on the right. Nothing is drawn
 by script: the pictures and clips are files in `media/home/`.
 
 1. **The opening.** One white card in the middle of a white page. "hey X0" is typed and sent, the three dots think for
-   a few seconds, and the answer comes: "Here, at your service." It plays again after a pause. With motion reduced the
-   answer simply stands there.
+   a few seconds, and the answer comes: "Here, at your service." Then "let's go home" is typed and sent, the key appears
+   in the card, black and empty, the page moves on to the next view by itself, and the key rises to its place in the
+   mast and is named: Take me home (`/download`). It plays once; the card then rests on the answer. Someone who scrolls
+   on first, or has motion reduced, simply has the key in the mast. At the foot of this view, every device as a mark.
 2. **The art card** (`#meanwhile`). The view holds while it is scrolled through. One white card stays still on the
-   right; the drawing inside it slides out as the next slides in, and its one red shape is drawn once it has arrived.
+   right, the words stand in white on a black block that runs in from the left edge; the drawing inside it slides out as the next slides in, and its one red shape is drawn once it has arrived.
    The words on the left change with it. Red is used nowhere else.
 3. **Join the tribe** (`#handled`). A black sheet in a hairline frame: the invitation and a small form (name, email,
    message) on the left, a clip on the right. The form posts to Xooteq Mail's forms service (`forms.xooteq.online`, the
    key in `js/home.js` is public), which is why that host is in the page's `connect-src`.
 4. **The wall** (`#wall`). Three held screens: the quotes, the lab, the team. Each has one large dark picture or clip
-   with a word set along it, and small text placed round it; a pale panel slides to a new side between screens. The
+   with a word set along it, and small text placed round it; a black panel slides to a new side between screens, and the text on it is white. The lab's clip plays through once when its screen arrives and rests on its last frame. The
    foot's links stay along the bottom and open the same cards as before (`js/sheet.js`). On a phone the wall is not
    held: the three screens follow one another down the page and the foot ends it.
 

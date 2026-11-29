@@ -3,7 +3,7 @@ import "./sheet.js";
 
 const card = document.getElementById("card"), cam = document.getElementById("cam"), box = document.getElementById("box");
 const ty = document.getElementById("ty"), send = document.getElementById("send"), reply = document.getElementById("reply");
-const ASK = "hey X0", THINK = 2800, HOLD = 3600;
+const ASK = "hey X0", HOME = "let\u2019s go home", THINK = 2800, HOLD = 2400;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let timers = [];
 const at = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -12,27 +12,46 @@ const wide = (cut) => { cam.classList.toggle("cut", !!cut); cam.style.transform 
 const shoot = (x, y, s) => { cam.style.transform = `translate(${card.clientWidth / 2 - x * s}px, ${card.clientHeight / 2 - y * s}px) scale(${s})`; };
 const centre = (s) => shoot(card.clientWidth / 2, card.clientHeight / 2, s);
 
-function run() {
-  timers.forEach(clearTimeout); timers = [];
-  box.classList.remove("out", "ready"); send.classList.remove("press"); ty.textContent = "";
-  reply.classList.remove("in", "spoken", "gone"); wide(true);
-  at(300, () => box.classList.add("in"));
-  at(1100, () => {
-    const t = box.querySelector(".ty");
-    shoot(box.offsetLeft + t.offsetLeft + 26, card.clientHeight / 2, innerWidth < 760 ? 1.5 : 2.05);
-    let d = 450;
-    [...ASK].forEach((ch, i) => { d += 110 + Math.random() * 130 + (ch === " " ? 120 : 0); at(d, () => { ty.textContent = ASK.slice(0, i + 1); box.classList.add("ready"); }); });
-    at(d + 520, () => send.classList.add("press"));
-    at(d + 720, () => box.classList.add("out"));
-    at(d + 1090, () => { wide(true); reply.classList.add("in"); });
-    at(d + 1320, () => centre(innerWidth < 760 ? 1.15 : 1.75));
-    at(d + 1090 + THINK, () => reply.classList.add("spoken"));
-    at(d + 1090 + THINK + HOLD, () => reply.classList.add("gone"));
-    at(d + 1090 + THINK + HOLD + 300, () => wide());
-    at(d + 1090 + THINK + HOLD + 1500, run);
-  });
+// ---- the film, once: "hey X0", the think, the answer; then "let's go home" is sent, the key appears empty in the card,
+// the page moves on to the next view, and the key rises to its place in the mast and is named ----
+const key = document.getElementById("key"), next = document.getElementById("meanwhile");
+let handed = false;
+function keyRest() { handed = true; key.classList.add("show", "said"); key.style.transform = "none"; }
+function typeOut(text, close, then) {
+  const t = box.querySelector(".ty");
+  if (close) shoot(box.offsetLeft + t.offsetLeft + 26, card.clientHeight / 2, innerWidth < 760 ? 1.5 : 2.05); else centre(innerWidth < 760 ? 1 : 1.12);
+  let d = 450;
+  [...text].forEach((ch, i) => { d += 100 + Math.random() * 120 + (ch === " " ? 110 : 0); at(d, () => { ty.textContent = text.slice(0, i + 1); box.classList.add("ready"); }); });
+  at(d + 520, () => send.classList.add("press"));
+  at(d + 720, () => box.classList.add("out"));
+  at(d + 1090, then);
 }
-if (reduced) { reply.classList.add("in", "spoken"); } else run();
+function handOver() {
+  const r = card.getBoundingClientRect();
+  if (handed) return;
+  if (r.bottom < 120 || r.top > innerHeight - 120) return keyRest();   // the card is off the screen: no flight to show
+  handed = true;
+  const k = key.getBoundingClientRect(), there = `translate(${r.left + r.width / 2 - (k.left + k.width / 2)}px, ${r.top + r.height / 2 - (k.top + k.height / 2)}px)`;
+  key.classList.add("cut"); key.style.transform = there + " scale(.7)"; key.offsetWidth; key.classList.remove("cut");
+  key.classList.add("show"); key.style.transform = there + " scale(1.15)";
+  at(1300, () => { if (scrollY < innerHeight * .4) scrollTo({ top: next.offsetTop, behavior: "smooth" }); key.style.transform = "none"; });
+  at(2500, () => key.classList.add("said"));
+  at(2600, () => { wide(true); reply.classList.remove("gone"); reply.classList.add("in", "spoken"); });   // the card rests on the answer
+}
+function run() {
+  at(300, () => box.classList.add("in"));
+  at(1100, () => typeOut(ASK, true, () => {
+    wide(true); reply.classList.add("in");
+    at(230, () => centre(innerWidth < 760 ? 1.15 : 1.75));
+    at(THINK, () => reply.classList.add("spoken"));
+    at(THINK + HOLD, () => reply.classList.add("gone"));
+    at(THINK + HOLD + 300, () => { wide(true); box.classList.remove("out", "ready"); send.classList.remove("press"); ty.textContent = ""; box.classList.add("in"); });
+    at(THINK + HOLD + 900, () => typeOut(HOME, false, () => { wide(true); handOver(); }));
+  }));
+}
+if (reduced) { reply.classList.add("in", "spoken"); keyRest(); } else run();
+// someone who scrolls on before the film gets there still has the key
+addEventListener("scroll", () => { if (!handed && scrollY > innerHeight * .5) keyRest(); }, { passive: true });
 
 // ---- view 2: the scroll moves one position through the four cards; each rests, then slides out as the next slides in ----
 const sec = document.getElementById("meanwhile"), cards = [...sec.querySelectorAll(".rc")], says = [...sec.querySelectorAll(".say")];
@@ -86,7 +105,10 @@ join.addEventListener("submit", async (e) => {
 });
 // ---- view 4: the wall. The scroll picks the message; the black slides to that message's side and share, and its
 // picture and words take the two sides. On a narrow screen the split runs top and bottom instead. ----
-const wsec = document.getElementById("wall"), blk = document.getElementById("blk");
+const wsec = document.getElementById("wall"), blk = document.getElementById("blk"), labclip = document.getElementById("labclip");
+let labPlayed = false;
+function playLab() { if (labPlayed) return; labPlayed = true; labclip.currentTime = 0; const p = labclip.play(); if (p) p.catch(() => {}); }
+if (innerWidth <= 820) new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { playLab(); o.disconnect(); } }), { threshold: .4 }).observe(labclip);
 const wsteps = [...wsec.querySelectorAll(".wstep")], wms = [...wsec.querySelectorAll(".wm")], wqs = [...wsec.querySelectorAll(".wq")];
 let wk = -1;
 function wlay() { wk = -1; wshow(); }
@@ -97,5 +119,6 @@ function wshow() {
   const s = wsteps[k], q = +s.dataset.p, tall = innerWidth <= 820, near = s.dataset.black === "l";
   blk.style.inset = tall ? (near ? `0 0 ${100 - q}% 0` : `${100 - q}% 0 0 0`) : (near ? `0 ${100 - q}% 0 0` : `0 0 0 ${100 - q}%`);
   wqs.forEach((t, i) => t.classList.toggle("on", i === k));
+  if (!tall && wqs[k].contains(labclip)) playLab();
 }
 addEventListener("scroll", wshow, { passive: true }); addEventListener("resize", wlay); wlay();
