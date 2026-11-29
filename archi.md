@@ -83,6 +83,7 @@ README.md               how the page behaves, what to run after a change, how pu
 |---|---|
 | The opening card ("hey X0", the think, the answer, "let's go home") and how long it thinks | `js/home.js` (`ASK`, `HOME`, `THINK`, `HOLD`), `.card` in `css/home.css` |
 | The mast: the face, and the key that appears in the card and rises into it | markup `.mast` in `index.html`, `js/home.js` (`handOver`, `keyRest`), `.mast`, `.key` in `css/home.css` |
+| The face showing on any ground (black over white, white over black, the glasses red on both) | `.mark` (the head, laid on in `difference`) and `.mark-glass` in `index.html` and `css/home.css` |
 | The device marks under the opening card | markup `.plats` in `index.html` |
 | The art card: the four drawings, their red shapes, the words beside them | markup `#meanwhile` in `index.html`, `js/home.js` (view 2), `.deck`, `.rc`, `.red` in `css/home.css` |
 | The form and where it posts | markup `#join`, `js/home.js` (`FORM_URL`), `.join` in `css/home.css`; `connect-src` in `vercel.json` |

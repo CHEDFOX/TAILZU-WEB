@@ -213,10 +213,14 @@ body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.
 }
 /* ---- the mast: the face and the key home, fixed over every view ---- */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.mast { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none;
-  padding: max(14px, 2vh) max(clamp(16px, 3vw, 44px), env(safe-area-inset-right, 0px)) 0 max(clamp(30px, 3.6vw, 56px), env(safe-area-inset-left, 0px)); }
-.mast > * { pointer-events: auto; }
-.mast .mark { position: static; width: 46px; filter: drop-shadow(0 0 1px rgba(255, 255, 255, .6)); }
+/* The mast holds nothing in place itself: each piece is fixed on its own, so the face can take its colour from whatever
+   is under it. The head is a white shape laid on in "difference": black over white, white over black. The glasses sit
+   over it, untouched, so they stay red on both. */
+.mast .mark, .mast .mark-glass { position: fixed; z-index: 30; top: max(14px, 2vh); left: max(clamp(30px, 3.6vw, 56px), env(safe-area-inset-left, 0px)); width: 46px; }
+.mast .mark { mix-blend-mode: difference; }
+.mast .mark-glass { z-index: 31; pointer-events: none; }
+.mast svg { display: block; width: 100%; height: auto; }
+.mast .key { position: fixed; z-index: 30; top: calc(max(14px, 2vh) + 1px); right: max(clamp(16px, 3vw, 44px), env(safe-area-inset-right, 0px)); }
 /* the key: it first appears, empty, in the middle of the opening card, then rises to its place here and is named */
 .key { display: inline-flex; align-items: center; justify-content: center; min-width: 148px; height: 42px; padding: 0 22px; border-radius: 999px; background: #0B0B0B; color: #fff; text-decoration: none;
   font: 600 14px/1 var(--sans); letter-spacing: -.01em; box-shadow: 0 0 0 1px rgba(255, 255, 255, .24), 0 16px 26px -18px rgba(0, 0, 0, .7);
