@@ -66,13 +66,13 @@ pos = target(); draw();
 const v3 = document.getElementById("handled");
 new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { v3.classList.add("on"); io.disconnect(); } }), { threshold: .3 }).observe(v3);
 // ---- the form: posted to Xooteq Mail's forms service, as the Xooteq site does (forms.xooteq.online) ----
-const FORM_URL = "https://forms.xooteq.online/s/xooteq_UKrWWjx0dMB_";
+const FORM_URL = "https://forms.xooteq.online/s/x0_D230kZjZZ4tC";
 const join = document.getElementById("join"), joinsay = document.getElementById("joinsay");
 const tell = (t, bad) => { joinsay.textContent = t; joinsay.classList.toggle("bad", !!bad); };
 join.addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(join)), btn = join.querySelector("button");
-  if (f.company) return;   // a field people never see: only a script fills it
+  if (f.botcheck) return;   // a field people never see: only a script fills it
   if (!f.name.trim() || !f.message.trim()) return tell("Your name and a few words, please.", true);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return tell("That email doesn't look right.", true);
   btn.disabled = true; tell("Sending…");
