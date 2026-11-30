@@ -260,25 +260,19 @@ body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.
   .words .say h2 { font-size: clamp(24px, 6.8vw, 32px); margin-bottom: 8px; } .words .say p { font-size: 13px; max-width: none; margin-bottom: .5em; }
   .deck-wrap { width: min(86%, calc((100svh - 330px) * .72)); }
 }
-/* ---- view 2: the black sheet in slices. The title is one strip, each paragraph another, each as long as its own words, with
-   a gap between; they wipe in from the left edge one after another, and the last stands a little way off the edge. ---- */
-.words { width: min(100%, 40vw); padding: 0; background: none; }
-.say { translate: none; }
-.say.past { translate: none; }
-.words .say > * { display: block; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 0 10px; background: #0B0B0B;
-  clip-path: inset(0 100% 0 0); transition: clip-path .5s cubic-bezier(.7, 0, .3, 1); }
-.words .say.on > * { clip-path: inset(0 0 0 0); transition: clip-path .85s cubic-bezier(.2, .8, .2, 1); }
-.words .say.on > :nth-child(1) { transition-delay: .2s; } .words .say.on > :nth-child(2) { transition-delay: .34s; } .words .say.on > :nth-child(3) { transition-delay: .48s; }
-.words .say h2 { margin-bottom: 22px; padding: 16px clamp(22px, 2.4vw, 36px) 13px var(--pad2); }
-.words .say p { max-width: calc(34ch + var(--pad2)); padding: 13px clamp(20px, 2vw, 30px) 13px var(--pad2); }
-.words .say p + p { margin-left: clamp(28px, 4.4vw, 72px); padding-left: clamp(20px, 2vw, 30px); }
+/* ---- view 2: the black is one tall band down the left side, like the wall's, not a box. It is a different width for
+   each drawing and slides to it as the page is scrolled; the words sit small inside it, and the drawing has the rest. ---- */
+.stage2 { --bw: 27vw; }
+.stage2::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--bw); background: #0B0B0B; transition: width 1.15s cubic-bezier(.7, 0, .2, 1); }
+.words { position: relative; width: calc(var(--bw) - var(--pad2) - clamp(20px, 2.4vw, 36px)); margin-left: 0; padding: 0; background: none; transition: width 1.15s cubic-bezier(.7, 0, .2, 1); }
+.words .say h2 { margin-bottom: 16px; font-size: clamp(24px, 2.3vw, 38px); line-height: .96; }
+.words .say p { max-width: none; font-size: clamp(12.5px, .88vw, 14.5px); }
 @media (max-width: 820px) {
-  .words { width: auto; padding: 0; margin-right: 0; }
-  .words .say h2 { margin-bottom: 12px; padding: 12px 18px 10px var(--pad2); }
-  .words .say p { margin-bottom: 8px; padding: 10px 16px 10px var(--pad2); max-width: 100%; }
-  .words .say p + p { margin-left: 22px; padding-left: 16px; }
+  .stage2::before { content: none; }
+  .words { width: auto; margin-left: calc(-1 * var(--pad2)); margin-right: calc(-1 * var(--pad2)); padding: 18px var(--pad2); background: #0B0B0B; transition: none; }
+  .words .say h2 { margin-bottom: 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .words .say > * { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .stage2::before, .words { transition: none; } }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .cam { transition: none; } }
 
