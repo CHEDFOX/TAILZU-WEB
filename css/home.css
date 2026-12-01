@@ -241,11 +241,11 @@ body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.
 .mast .key { background: #0B0B0B; color: #fff; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }   /* black, with a white edge: the edge is all that shows on white, and it is what shows the key on black */
 .key:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 /* ---- view 2, a poster. No card: each drawing is enlarged until it runs off the top, the bottom and the right of the
-   screen, straight on the paper, and changes by sliding out as the next slides in. The title is very large, in the
+   screen, straight on the white page, and changes by sliding out as the next slides in. The title is very large, in the
    tight heavy sans the page's other headings use, with one word in an italic serif; it stands in a different place
    for each drawing (low, high, middle, high) and where it crosses the drawing's ink it turns white. A few small lines
    of text stand apart from it. The red mark is printed by hand, with a rough edge, once the drawing has arrived. ---- */
-.run { --bg: #F4F2EC; }
+.run { --bg: #FFFFFF; }
 .stage2 { --pad2: max(clamp(20px, 4vw, 60px), env(safe-area-inset-left, 0px)); display: block; background: var(--bg); }
 .plate { position: absolute; right: -3vw; top: 52%; translate: 0 -50%; width: min(62vw, 106svh); }
 .stage2 .deck-wrap { width: 100%; margin: 0; box-shadow: none; }
