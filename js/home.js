@@ -101,7 +101,7 @@ function turns() {
 const pinForm = () => { formView.style.top = Math.min(0, innerHeight - formView.offsetHeight) + "px"; };
 pinForm(); addEventListener("resize", pinForm);
 const bkbg = document.getElementById("bkbg"), bkrider = document.getElementById("bkrider");
-let lastY = scrollY, carrying = 0, rodeOff = false, leaving = 0;
+let lastY = scrollY, carrying = 0, rodeOff = false, leaving = 0, held = -1;
 function rideBack() {                         // the world moves again and she rides in from the right
   if (!rodeOff) return; rodeOff = false;
   bkrider.classList.remove("gone"); bkrider.classList.add("wait"); bkrider.offsetWidth;
@@ -110,15 +110,16 @@ function rideBack() {                         // the world moves again and she r
   setTimeout(() => bkrider.classList.remove("in"), 950);
 }
 addEventListener("scroll", () => {
+  if (held >= 0) { if (Math.abs(scrollY - held) > 1) scrollTo({ top: held, behavior: "auto" }); lastY = held; return; }   // the page does not move while she rides out
   const y = scrollY, down = y > lastY; lastY = y;
   const T = turns(), bike = T[4];              // the step from the last drawing to the form
   if (rodeOff && !down && y <= bike[0] + 4 && performance.now() > leaving) rideBack();   // not while she is still on her way out
   if (performance.now() < carrying) return;
   if (!reduced && !rodeOff && down && y > bike[0] + 6 && y < bike[1] - 4) {
-    rodeOff = true; carrying = performance.now() + 1900; leaving = carrying;
+    rodeOff = true; carrying = performance.now() + 2300; leaving = carrying; held = bike[0];
     bkbg.pause(); bkrider.classList.remove("in"); bkrider.classList.add("gone");   // the camera stops; she rides out of the picture
     scrollTo({ top: bike[0], behavior: "auto" });
-    setTimeout(() => scrollTo({ top: bike[1], behavior: "smooth" }), 880);
+    setTimeout(() => { held = -1; scrollTo({ top: bike[1], behavior: "smooth" }); }, 1180);   // only once she is out of the picture
     return;
   }
   let to = -1;
