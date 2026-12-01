@@ -81,15 +81,23 @@ function tick() {
   draw();
 }
 const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-// one scroll is enough to change views: once the page is moved past the last drawing, it carries on by itself until
-// the next view covers the screen; moved back up from there, it returns by itself to the last drawing
-const nextView = document.getElementById("handled");
+// one small scroll is enough to change views. There are two such steps: from the last drawing to the form, and from
+// the form (once the whole of it has been seen) to the wall. Moved a little past the start of a step, the page
+// carries on by itself to its end; moved back up from the end, it returns by itself to the start.
+const nextView = document.getElementById("handled"), wallView = document.getElementById("wall");
 let lastY = scrollY, carrying = 0;
 addEventListener("scroll", () => {
   const y = scrollY, down = y > lastY; lastY = y;
   if (performance.now() < carrying) return;
-  const hold = sec.offsetTop + (sec.offsetHeight - innerHeight) * .771, full = nextView.offsetTop;
-  const to = down && y > hold + 6 && y < full - 4 ? full : !down && y < full - 6 && y > hold + 4 ? hold : -1;
+  const steps = [
+    [sec.offsetTop + (sec.offsetHeight - innerHeight) * .771, nextView.offsetTop],
+    [nextView.offsetTop + Math.max(0, nextView.offsetHeight - innerHeight), wallView.offsetTop],
+  ];
+  let to = -1;
+  for (const [from, end] of steps) {
+    if (down && y > from + 6 && y < end - 4) to = end;
+    else if (!down && y < end - 6 && y > from + 4) to = from;
+  }
   if (to < 0) return;
   carrying = performance.now() + 1000;
   scrollTo({ top: to, behavior: reduced ? "auto" : "smooth" });
