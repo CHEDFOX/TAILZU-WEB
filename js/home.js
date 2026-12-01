@@ -55,7 +55,7 @@ addEventListener("scroll", () => { if (!handed && scrollY > innerHeight * .5) ke
 
 // ---- view 2: the scroll moves one position through the four cards; each rests, then slides out as the next slides in ----
 const sec = document.getElementById("meanwhile"), cards = [...sec.querySelectorAll(".rc")], says = [...sec.querySelectorAll(".say")];
-const N = cards.length, stage2 = sec.querySelector(".stage2"), BAND = [27, 34, 23, 31];   // the black band's width for each drawing
+const N = cards.length, stage2 = sec.querySelector(".stage2"), titles = [...sec.querySelectorAll(".t2")], echoes = [...sec.querySelectorAll(".echo")], BAND = [25, 32, 21, 29];   // the black band's width for each drawing
 const io = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 let pos = 0, want = 0, raf = 0, shown = -1;
 function target() {
@@ -71,7 +71,8 @@ function draw() {
     c.style.visibility = Math.abs(d) > 1.05 ? "hidden" : "visible";
   });
   const k = Math.round(pos);
-  if (k !== shown) { shown = k; stage2.style.setProperty("--bw", BAND[k] + "vw"); says.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("past", i < k); }); }
+  if (k !== shown) { shown = k; stage2.style.setProperty("--bw", BAND[k] + "vw"); [says, titles].forEach((set) => set.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("past", i < k); })); }
+  echoes.forEach((e, i) => e.classList.toggle("on", Math.abs(i - pos) < .015));
 }
 function tick() {
   raf = 0; want = target();
