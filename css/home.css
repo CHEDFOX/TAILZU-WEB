@@ -254,9 +254,16 @@ body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.
 .stage2 { --pad2: max(clamp(20px, 4vw, 60px), env(safe-area-inset-left, 0px)); display: block; background: var(--bg); }
 .plate { position: absolute; right: -3vw; top: 52%; translate: 0 -50%; width: min(62vw, 106svh); }
 .stage2 .deck-wrap { width: 100%; margin: 0; box-shadow: none; }
-.stage2 .deck { aspect-ratio: 1; background: var(--bg); }
+.stage2 .deck { aspect-ratio: 1; background: var(--bg); }   /* the drawing's own frame: what leaves it is cut off at its edge */
 .stage2 .rc { background: var(--bg); }
 .stage2 .ra { width: 100%; } .ra img { mix-blend-mode: multiply; }
+.ra video { display: block; width: 100%; aspect-ratio: 1; mix-blend-mode: multiply; image-rendering: pixelated; }
+/* the last drawing in two layers: the world, a film that can be stopped, and the rider over it. Leaving this screen, the
+   world stops and she rides out of the picture down the road; coming back, she rides in again from the right. */
+.ra .bkrider { position: absolute; inset: 0; mix-blend-mode: normal; transition: transform 1s cubic-bezier(.45, 0, .85, .55); }
+.ra .bkrider.gone { transform: translate(-112%, 24%); }
+.ra .bkrider.wait { transition: none; transform: translate(105%, -22%); }
+.ra .bkrider.in { transition: transform .9s cubic-bezier(.15, .6, .3, 1); }
 .red { background: none; overflow: visible; } .red :is(rect, circle) { fill: var(--red); }
 .defs { position: absolute; width: 0; height: 0; }
 .copy { position: absolute; inset: 0; pointer-events: none; }
