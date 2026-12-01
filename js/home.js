@@ -60,7 +60,8 @@ const io = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 let pos = 0, want = 0, raf = 0, shown = -1;
 function target() {
   const r = sec.getBoundingClientRect(), room = r.height - innerHeight;
-  const p = room > 0 ? Math.min(1, Math.max(0, -r.top / room)) : 0, x = p * (N - 1), i = Math.min(N - 2, Math.floor(x));
+  const p = room > 0 ? Math.min(1, Math.max(0, -r.top / room)) : 0, x = Math.min(1, p / .78) * (N - 1), i = Math.min(N - 2, Math.floor(x));
+  sec.style.setProperty("--dim", (Math.min(1, Math.max(0, (p - .8) / .2)) * .55).toFixed(3));   // the last fifth of the scroll is the next view coming over
   return i + io(Math.min(1, Math.max(0, (x - i - .3) / .4)));   // rest, move, rest
 }
 function draw() {

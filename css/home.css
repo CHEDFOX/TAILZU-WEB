@@ -246,7 +246,11 @@ body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.
    label in a wide technical face, the title in heavy wide capitals with its opening words reversed in a box and one
    word scrawled over it by hand, then a few plain lines. The block is laid on in "difference", so it is black on the
    page and turns white where it crosses the drawing's ink. Hairlines run out of the box's edges across the view. ---- */
-.run { --bg: #FFFFFF; }
+.run { --bg: #FFFFFF; height: 540svh; }
+/* leaving this view: the last drawing holds while the next view rises over it as one black sheet with rounded
+   shoulders, and the drawing dims under it, so there is no hard line between the white and the black */
+.stage2::after { content: ""; position: absolute; inset: 0; z-index: 5; background: #000; opacity: var(--dim, 0); pointer-events: none; }
+.v3 { position: relative; z-index: 4; margin-top: -100svh; border-radius: clamp(20px, 2.6vw, 36px) clamp(20px, 2.6vw, 36px) 0 0; box-shadow: 0 -34px 70px -30px rgba(0, 0, 0, .45); }
 .stage2 { --pad2: max(clamp(20px, 4vw, 60px), env(safe-area-inset-left, 0px)); display: block; background: var(--bg); }
 .plate { position: absolute; right: -3vw; top: 52%; translate: 0 -50%; width: min(62vw, 106svh); }
 .stage2 .deck-wrap { width: 100%; margin: 0; box-shadow: none; }
