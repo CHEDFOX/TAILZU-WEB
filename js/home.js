@@ -60,8 +60,8 @@ const io = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 let pos = 0, want = 0, raf = 0, shown = -1;
 function target() {
   const r = sec.getBoundingClientRect(), room = r.height - innerHeight;
-  const p = room > 0 ? Math.min(1, Math.max(0, -r.top / room)) : 0, x = Math.min(1, p / .78) * (N - 1), i = Math.min(N - 2, Math.floor(x));
-  sec.style.setProperty("--dim", (Math.min(1, Math.max(0, (p - .8) / .2)) * .55).toFixed(3));   // the last fifth of the scroll is the next view coming over
+  const p = room > 0 ? Math.min(1, Math.max(0, -r.top / room)) : 0, x = Math.min(1, p / .74) * (N - 1), i = Math.min(N - 2, Math.floor(x));
+  sec.style.setProperty("--dim", (Math.min(1, Math.max(0, (p - .775) / .225)) * .55).toFixed(3));   // the last fifth of the scroll is the next view coming over
   return i + io(Math.min(1, Math.max(0, (x - i - .3) / .4)));   // rest, move, rest
 }
 function draw() {
@@ -81,6 +81,19 @@ function tick() {
   draw();
 }
 const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+// one scroll is enough to change views: once the page is moved past the last drawing, it carries on by itself until
+// the next view covers the screen; moved back up from there, it returns by itself to the last drawing
+const nextView = document.getElementById("handled");
+let lastY = scrollY, carrying = 0;
+addEventListener("scroll", () => {
+  const y = scrollY, down = y > lastY; lastY = y;
+  if (performance.now() < carrying) return;
+  const hold = sec.offsetTop + (sec.offsetHeight - innerHeight) * .771, full = nextView.offsetTop;
+  const to = down && y > hold + 6 && y < full - 4 ? full : !down && y < full - 6 && y > hold + 4 ? hold : -1;
+  if (to < 0) return;
+  carrying = performance.now() + 1000;
+  scrollTo({ top: to, behavior: reduced ? "auto" : "smooth" });
+}, { passive: true });
 addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick);
 pos = target(); draw();
 const v3 = document.getElementById("handled");
