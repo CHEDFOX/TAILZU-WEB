@@ -81,25 +81,36 @@ function tick() {
   draw();
 }
 const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-// one small scroll is enough to change views. There are two such steps: from the last drawing to the form, and from
-// the form (once the whole of it has been seen) to the wall. Moved a little past the start of a step, the page
-// carries on by itself to its end; moved back up from the end, it returns by itself to the start.
-const nextView = document.getElementById("handled"), wallView = document.getElementById("wall");
+// THE PAGE TURNS. Every change of screen takes one short scroll: from the opening to the first drawing, from one
+// drawing to the next, from the last drawing to the form, from the form (once the whole of it has been seen) to the
+// wall, and from one screen of the wall to the next. Moved a little past where a screen rests, the page carries on by
+// itself to where the next one rests; moved back up, it returns. On a phone the wall is an ordinary page and is left alone.
+const formView = document.getElementById("handled"), wallView = document.getElementById("wall"), WALL = wallView.querySelectorAll(".wstep").length;
+function turns() {
+  const vh = innerHeight, top = sec.offsetTop, room = sec.offsetHeight - vh;
+  const art = [0, .74 / 3, .74 * 2 / 3, .771].map((f) => top + room * f);
+  const formTop = top + sec.offsetHeight - vh, formEnd = formTop + Math.max(0, formView.offsetHeight - vh);   // the form's own place, whatever it is stuck to
+  const list = [[0, art[0]], [art[0], art[1]], [art[1], art[2]], [art[2], art[3]], [art[3], formTop], [formEnd, wallView.offsetTop]];
+  if (innerWidth > 820) {
+    const wroom = wallView.offsetHeight - vh; let from = wallView.offsetTop;
+    for (let k = 1; k < WALL; k++) { const to = wallView.offsetTop + wroom * (k + .08) / WALL; list.push([from, to]); from = to; }
+  }
+  return list;
+}
+// the form stays where it is while the wall comes up over it; taller than the screen (a phone), it is first read to its end
+const pinForm = () => { formView.style.top = Math.min(0, innerHeight - formView.offsetHeight) + "px"; };
+pinForm(); addEventListener("resize", pinForm);
 let lastY = scrollY, carrying = 0;
 addEventListener("scroll", () => {
   const y = scrollY, down = y > lastY; lastY = y;
   if (performance.now() < carrying) return;
-  const steps = [
-    [sec.offsetTop + (sec.offsetHeight - innerHeight) * .771, nextView.offsetTop],
-    [nextView.offsetTop + Math.max(0, nextView.offsetHeight - innerHeight), wallView.offsetTop],
-  ];
   let to = -1;
-  for (const [from, end] of steps) {
+  for (const [from, end] of turns()) {
     if (down && y > from + 6 && y < end - 4) to = end;
     else if (!down && y < end - 6 && y > from + 4) to = from;
   }
   if (to < 0) return;
-  carrying = performance.now() + 1000;
+  carrying = performance.now() + 900;
   scrollTo({ top: to, behavior: reduced ? "auto" : "smooth" });
 }, { passive: true });
 addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick);

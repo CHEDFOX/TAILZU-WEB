@@ -293,6 +293,12 @@ body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.
   .t2 p { max-width: none; font-size: 13.5px; line-height: 1.45; margin-bottom: .5em; } .t2 h2 + p { margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .t2, .t2 h2 b, .t2 h2 em { transition: none; } }
+/* ---- every screen comes up over the one before, which stays where it is: the opening under the first drawing, the form
+   under the wall (the last drawing under the form is above, with view 2) ---- */
+.view { position: sticky; top: 0; z-index: 0; }
+.run { z-index: 1; box-shadow: 0 -30px 60px -34px rgba(0, 0, 0, .28); }
+.v3 { position: sticky; top: 0; }
+.wallrun { z-index: 5; box-shadow: 0 -34px 70px -30px rgba(0, 0, 0, .6); }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .cam { transition: none; } }
 
