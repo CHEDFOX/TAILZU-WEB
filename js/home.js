@@ -55,7 +55,7 @@ addEventListener("scroll", () => { if (!handed && scrollY > innerHeight * .5) ke
 
 // ---- view 2: the scroll moves one position through the four cards; each rests, then slides out as the next slides in ----
 const sec = document.getElementById("meanwhile"), cards = [...sec.querySelectorAll(".rc")], says = [...sec.querySelectorAll(".say")];
-const N = cards.length, titles = [...sec.querySelectorAll(".t2")];   // the black band's width for each drawing
+const N = cards.length, titles = [...sec.querySelectorAll(".t2")], rws = [...sec.querySelectorAll(".rw")], st2 = sec.querySelector(".stage2");   // the black band's width for each drawing
 const io = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 let pos = 0, want = 0, raf = 0, shown = -1;
 function target() {
@@ -69,6 +69,7 @@ function draw() {
     const d = i - pos;   // 0 in the card, -1 gone out of its top, 1 waiting under it
     c.style.transform = `translate3d(0, ${d * 100}%, 0)`;
     c.classList.toggle("in", Math.abs(d) < .015);
+    rws[i].classList.toggle("on", Math.abs(d) < .015);   // the word is brushed on once its drawing has landed
     c.style.visibility = Math.abs(d) > 1.05 ? "hidden" : "visible";
   });
   const k = Math.round(pos);
@@ -81,6 +82,10 @@ function tick() {
   draw();
 }
 const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+// the two inks part a little with the pointer, as if the word were on the wall and the drawing a step in front of it
+if (matchMedia("(pointer: fine)").matches && !reduced) st2.addEventListener("pointermove", (e) => {
+  st2.style.setProperty("--mx", (e.clientX / innerWidth * 2 - 1).toFixed(3)); st2.style.setProperty("--my", (e.clientY / innerHeight * 2 - 1).toFixed(3));
+}, { passive: true });
 // THE PAGE TURNS. Every change of screen takes one short scroll: from the opening to the first drawing, from one
 // drawing to the next, from the last drawing to the form, from the form (once the whole of it has been seen) to the
 // wall, and from one screen of the wall to the next. Moved a little past where a screen rests, the page carries on by
