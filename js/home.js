@@ -106,7 +106,18 @@ function turns() {
 const pinForm = () => { formView.style.top = Math.min(0, innerHeight - formView.offsetHeight) + "px"; };
 pinForm(); addEventListener("resize", pinForm);
 const bkbg = document.getElementById("bkbg"), bkrider = document.getElementById("bkrider");
-let lastY = scrollY, carrying = 0, rodeOff = false, leaving = 0, held = -1;
+let lastY = scrollY, carrying = 0, rodeOff = false, leaving = 0, held = -1, aim = scrollY, settleT = 0;
+// a scroll that comes while the page is still carrying itself is not lost: once the carry ends, if the page has been
+// moved off where it was going, it goes on to the next resting place in that direction (or back to the last)
+function settle() {
+  settleT = 0;
+  if (held >= 0 || performance.now() < carrying) return;
+  const y = scrollY; if (Math.abs(y - aim) <= 6) return;
+  for (const [from, end] of turns()) if (y > from + 4 && y < end - 4) {
+    const to = y > aim ? end : from; aim = to; carrying = performance.now() + 900;
+    scrollTo({ top: to, behavior: reduced ? "auto" : "smooth" }); return;
+  }
+}
 function rideBack() {                         // the world moves again and she rides in from the right
   if (!rodeOff) return; rodeOff = false;
   bkrider.classList.remove("gone"); bkrider.classList.add("wait"); bkrider.offsetWidth;
@@ -119,12 +130,12 @@ addEventListener("scroll", () => {
   const y = scrollY, down = y > lastY; lastY = y;
   const T = turns(), bike = T[4];              // the step from the last drawing to the form
   if (rodeOff && !down && y <= bike[0] + 4 && performance.now() > leaving) rideBack();   // not while she is still on her way out
-  if (performance.now() < carrying) return;
+  if (performance.now() < carrying) { if (!settleT) settleT = setTimeout(settle, carrying - performance.now() + 40); return; }
   if (!reduced && !rodeOff && down && y > bike[0] + 6 && y < bike[1] - 4) {
     rodeOff = true; carrying = performance.now() + 2300; leaving = carrying; held = bike[0];
     bkbg.pause(); bkrider.classList.remove("in"); bkrider.classList.add("gone");   // the camera stops; she rides out of the picture
     scrollTo({ top: bike[0], behavior: "auto" });
-    setTimeout(() => { held = -1; scrollTo({ top: bike[1], behavior: "smooth" }); }, 1180);   // only once she is out of the picture
+    setTimeout(() => { held = -1; aim = bike[1]; scrollTo({ top: bike[1], behavior: "smooth" }); }, 1180);   // only once she is out of the picture
     return;
   }
   let to = -1;
@@ -133,7 +144,7 @@ addEventListener("scroll", () => {
     else if (!down && y < end - 6 && y > from + 4) to = from;
   }
   if (to < 0) return;
-  carrying = performance.now() + 900;
+  carrying = performance.now() + 900; aim = to;
   scrollTo({ top: to, behavior: reduced ? "auto" : "smooth" });
 }, { passive: true });
 addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick);
