@@ -16,13 +16,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      until it is set. -->
 <script src="/site-events.js" async></script>
 <title>Mail — X0 Bot</title>
-<meta name="description" content="Description to come.">
+<meta name="description" content="X0 Bot answers your business email in your company's voice: it reads each message, writes the reply and waits before sending, so you stay in charge.">
 <link rel="canonical" href="https://x0bot.com/mail">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="X0 Bot">
 <meta property="og:url" content="https://x0bot.com/mail">
 <meta property="og:title" content="Mail — X0 Bot">
-<meta property="og:description" content="Description to come.">
+<meta property="og:description" content="X0 Bot answers your business email in your company's voice: it reads each message, writes the reply and waits before sending, so you stay in charge.">
 <meta property="og:image" content="https://x0bot.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://x0bot.com/favicon.ico" sizes="48x48">
@@ -65,7 +65,89 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="key" id="key" href="/download" data-place="mast"><b>Take me home</b></a>
 </header>
 
-<main id="main"><h1>Mail</h1></main>
+<main id="main" data-page="mail">
+
+  <!-- 1. the envelope: it opens, Blip climbs out, drops, and the words come. js/mail.js draws him on the two canvases (the first sits inside the envelope, the second in front of it). -->
+  <section class="view v1" id="top" aria-labelledby="mail-h1">
+    <div class="scene" id="scene">
+      <svg class="env env-back" viewBox="30 70 740 460" aria-hidden="true" focusable="false">
+        <ellipse class="shade" cx="305" cy="514" rx="270" ry="9"/>
+        <path class="ln ground" d="M20 510H780"/>
+        <rect class="ln inside" x="85" y="250" width="440" height="260"/>
+        <polygon class="ln flap-in" id="flap-back" points="85,250 525,250 305,250"/>
+      </svg>
+      <canvas class="cv cv-in" id="cv-in" aria-hidden="true"></canvas>
+      <svg class="env env-front" viewBox="30 70 740 460" aria-hidden="true" focusable="false">
+        <rect class="ln paper" x="85" y="250" width="440" height="260"/>
+        <path class="ln fold" d="M85 250L275 395M525 250L335 395"/>
+        <path class="ln" d="M85 510L305 366L525 510"/>
+        <polygon class="ln paper" id="flap-front" points="85,250 525,250 305,410"/>
+      </svg>
+      <canvas class="cv cv-out" id="cv-out" aria-hidden="true"></canvas>
+    </div>
+    <div class="words" id="words">
+      <p class="lab">Mail</p>
+      <h1 id="mail-h1">Your inbox, answered in your voice.</h1>
+      <p class="sub">X0 reads what comes in, writes the reply the way your company would, and waits before it sends. You stay in charge.</p>
+    </div>
+    <button class="replay" id="replay" type="button" hidden>Replay</button>
+    <a class="cue" id="cue" href="#enroll"><span class="lab">Scroll</span><svg viewBox="0 0 12 28" aria-hidden="true" focusable="false"><path d="M6 0V26M1 21L6 27L11 21"/></svg></a>
+  </section>
+
+  <!-- 2. enrolling -->
+  <section class="view v2" id="enroll" aria-labelledby="enroll-h2">
+    <div class="split">
+      <div class="say">
+        <p class="lab">01 &mdash; Set up</p>
+        <h2 id="enroll-h2">Four small steps, once.</h2>
+        <ul class="plain">
+          <li>Your own domain, on X0&rsquo;s mail server.</li>
+          <li>The voice is yours to edit, and it learns from your corrections.</li>
+          <li>Start with drafts. Switch to sends when you trust it.</li>
+        </ul>
+      </div>
+      <div class="clip" data-clip="enroll"></div>
+    </div>
+  </section>
+
+  <!-- 3. the flow: a dark sheet in a hairline frame; the card stays white -->
+  <section class="view v3" id="flow" aria-labelledby="flow-h2">
+    <div class="sheet">
+      <div class="split">
+        <div class="say">
+          <p class="lab">02 &mdash; Every day</p>
+          <h2 id="flow-h2">It answers. You overrule.</h2>
+        </div>
+        <div class="clip clip-peek" data-clip="flow">
+          <canvas class="cv cv-peek" id="cv-peek" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. the ease -->
+  <section class="view v4" id="ease" aria-labelledby="ease-h2">
+    <div class="wide">
+      <p class="lab">03 &mdash; What you stop doing</p>
+      <h2 class="sr" id="ease-h2">What you stop doing</h2>
+      <ul class="ease">
+        <li><p class="e-t">Answering the same question twice.</p><p class="e-n">Order changes, opening hours, where is my parcel.</p></li>
+        <li><p class="e-t">Sorting the noise.</p><p class="e-n">Newsletters, robots and bulk mail are left alone.</p></li>
+        <li><p class="e-t">Worrying about the risky ones.</p><p class="e-n">Money, legal and complaints always come to you as drafts.</p></li>
+        <li><p class="e-t">Rewriting for tone.</p><p class="e-n">Shorter, warmer, more formal: one tap.</p></li>
+        <li><p class="e-t">Watching the inbox.</p><p class="e-n">Urgent mail reaches your phone.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. the close -->
+  <section class="view v5" id="close" aria-labelledby="close-h2">
+    <canvas class="cv cv-stand" id="cv-stand" aria-hidden="true"></canvas>
+    <h2 id="close-h2">Let it take the mail.</h2>
+    <a class="pill" href="/download" data-place="close">Take me home</a>
+  </section>
+
+</main>
 
 <footer class="foot">
   <nav aria-label="Footer"><a href="/mail">Mail</a><a href="/code">Code</a><a href="/studio">Studio</a><a href="/faq">FAQ</a><a href="/support">Support</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
