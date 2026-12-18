@@ -13,7 +13,8 @@
 // rather than guess: a literal path, ":name", ":name*", ":name(regex)" and a bare
 // "(regex)"; rewrites to the API at the same path, or to one of this repo's own
 // functions under /api (which the API now serves itself, at the source path);
-// redirects bound to a host; headers by path.
+// redirects bound to a host; headers by path; and "cleanUrls": true, Vercel's
+// "X.html is served at /X, and /X.html is a 308 to /X" (index.html stays at "/").
 import fs from "node:fs";
 
 const at = (f) => new URL(f, import.meta.url);
@@ -30,6 +31,11 @@ const DEFAULT_CACHE = "public, max-age=0, must-revalidate";
 
 const vercel = JSON.parse(fs.readFileSync(at("../vercel.json"), "utf8"));
 const fail = (msg) => { console.error(`deploy/nginx.mjs: ${msg}`); process.exit(1); };
+// Vercel's cleanUrls: the one top-level setting beyond routes and headers that this site uses.
+if (vercel.cleanUrls !== undefined && typeof vercel.cleanUrls !== "boolean") fail(`cleanUrls must be true or false, not ${JSON.stringify(vercel.cleanUrls)}`);
+const CLEAN = vercel.cleanUrls === true;
+// What a location tries for a file: with clean URLs, /mail is mail.html when there is no file called mail.
+const TRY = CLEAN ? "$uri $uri.html" : "$uri";
 
 // ---- a vercel.json path, as a regex nginx and JavaScript both read ----
 function toRegex(source) {
@@ -94,8 +100,11 @@ function publicFiles(dir = "", out = []) {
   return out;
 }
 const FILES = publicFiles();
+// With clean URLs a page is asked for without its ".html" (the file's own name redirects), so that is the path its headers must be matched on.
+const PAGES = CLEAN ? FILES.filter((f) => f.endsWith(".html") && f !== "/index.html") : [];
+const cleanOf = (f) => f.slice(0, -".html".length);
 // Vercel merges every header rule that matches a path; nginx answers from one location. So no file may match two.
-for (const f of FILES) {
+for (const f of [...FILES, ...PAGES.map(cleanOf)]) {
   const hits = fileRules.filter((r) => new RegExp(r.re).test(f));
   if (hits.length > 1) fail(`${f} matches two header rules (${hits.map((h) => h.source).join(", ")}); nginx would apply only one`);
 }
@@ -150,7 +159,7 @@ function rewriteLocations(list) {
   return list.map((r) => `    # vercel.json: rewrite ${r.source}\n    location ${r.literal ? `= ${r.source}` : `~ ${r.re}`} {\n${proxy()}\n    }`).join("\n\n");
 }
 function fileLocations() {
-  const out = typed.map((t) => `    # ${t.path}: a type nginx does not know, as Vercel sends it\n    location = ${t.path} {\n${P}types { }\n${P}default_type ${t.type};\n${addHeaders(GLOBAL, P)}\n${addHeaders(t.headers, P)}\n${P}try_files $uri =404;\n    }`);
+  const out = typed.map((t) => `    # ${t.path}: a type nginx does not know, as Vercel sends it\n    location = ${t.path} {\n${P}types { }\n${P}default_type ${t.type};\n${addHeaders(GLOBAL, P)}\n${addHeaders(t.headers, P)}\n${P}try_files ${TRY} =404;\n    }`);
   out.push(...fileRules.map((f) => {
     const loc = isLiteral(f.source) ? `location = ${f.source}` : `location ~ ${f.re}`;
     const roots = new RegExp(f.re).test("/");
@@ -158,11 +167,12 @@ function fileLocations() {
       ...(f.type ? [`${P}types { }`, `${P}default_type ${f.type};`] : []),
       addHeaders(GLOBAL, P),
       addHeaders(f.headers, P),
-      `${P}try_files ${roots ? "$uri /index.html" : "$uri"} =404;`,
+      `${P}try_files ${roots ? "$uri /index.html" : TRY} =404;`,
     ];
     return `    # vercel.json: headers for ${f.source}\n    ${loc} {\n${lines.join("\n")}\n    }`;
   }));
-  out.push(`    # every other file: the headers for every path, and Vercel's default caching\n    location / {\n${addHeaders(GLOBAL, P)}\n${addHeaders([{ key: "Cache-Control", value: DEFAULT_CACHE }], P)}\n${P}try_files $uri =404;\n    }`);
+  out.push(...PAGES.map((f) => `    # vercel.json: cleanUrls, ${f} is served at ${cleanOf(f)}\n    location = ${f} {\n${addHeaders(GLOBAL, P)}\n${P}return 308 ${cleanOf(f)}$is_args$args;\n    }`));
+  out.push(`    # every other file: the headers for every path, and Vercel's default caching\n    location / {\n${addHeaders(GLOBAL, P)}\n${addHeaders([{ key: "Cache-Control", value: DEFAULT_CACHE }], P)}\n${P}try_files ${TRY} =404;\n    }`);
   return out.join("\n\n");
 }
 const common = `    # No access log: no visitor's address is written to disk (TAILZU-BACKEND docs/trust.md 8.3), as for the API.
