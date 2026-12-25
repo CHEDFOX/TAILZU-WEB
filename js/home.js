@@ -1,28 +1,30 @@
+import {initShowcase} from "./showcase.js";
 // The home page: the opening card's film, the art card's scroll, the form, and the wall. The foot's cards are sheet.js.
 import "./sheet.js";
+import {uses,matches} from "./uses.js";
 
 const card = document.getElementById("card"), cam = document.getElementById("cam"), box = document.getElementById("box");
 const ty = document.getElementById("ty"), send = document.getElementById("send"), reply = document.getElementById("reply");
 const ASK = "hey X0", HOME = "let\u2019s go home", THINK = 2800, HOLD = 2400;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let timers = [];
-const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+// Typing delays share the card's animation clock so opening the menu
+// or leaving the tab suspends the whole sequence together.
+const at = (ms, fn) => { cam.animate([], ms).onfinish = fn; };
 const wide = (cut) => { cam.classList.toggle("cut", !!cut); cam.style.transform = "none"; if (cut) { cam.offsetWidth; cam.classList.remove("cut"); } };
 // aim the camera: the point (x, y) of the card to the middle, at scale s
 const shoot = (x, y, s) => { cam.style.transform = `translate(${card.clientWidth / 2 - x * s}px, ${card.clientHeight / 2 - y * s}px) scale(${s})`; };
 const centre = (s) => shoot(card.clientWidth / 2, card.clientHeight / 2, s);
 
-// ---- the film, once: "hey X0", the think, the answer; then "let's go home" is sent, the key appears empty in the card,
-// the page moves on to the next view, and the key rises to its place in the mast and is named ----
-const key = document.getElementById("key"), next = document.getElementById("meanwhile");
+// ---- "hey X0", the think, the answer, then "let's go home" ----
+const key = document.getElementById("key");
 let handed = false;
 function keyRest() { handed = true; key.classList.add("show", "said"); key.style.transform = "none"; }
-function typeOut(text, close, then) {
+function typeOut(text, close, then, {press = true} = {}) {
   const t = box.querySelector(".ty");
   if (close) shoot(box.offsetLeft + t.offsetLeft + 26, card.clientHeight / 2, innerWidth < 760 ? 1.5 : 2.05); else centre(innerWidth < 760 ? 1 : 1.12);
   let d = 450;
   [...text].forEach((ch, i) => { d += 100 + Math.random() * 120 + (ch === " " ? 110 : 0); at(d, () => { ty.textContent = text.slice(0, i + 1); box.classList.add("ready"); }); });
-  at(d + 520, () => send.classList.add("press"));
+  if (press) at(d + 520, () => send.classList.add("press"));
   at(d + 720, () => box.classList.add("out"));
   at(d + 1090, then);
 }
@@ -34,25 +36,163 @@ function handOver() {
   const k = key.getBoundingClientRect(), there = `translate(${r.left + r.width / 2 - (k.left + k.width / 2)}px, ${r.top + r.height / 2 - (k.top + k.height / 2)}px)`;
   key.classList.add("cut"); key.style.transform = there + " scale(.7)"; key.offsetWidth; key.classList.remove("cut");
   key.classList.add("show"); key.style.transform = there + " scale(1.15)";
-  at(1300, () => { if (scrollY < innerHeight * .4) scrollTo({ top: next.offsetTop, behavior: "smooth" }); key.style.transform = "none"; });
+  at(1300, () => { key.style.transform = "none"; });
   at(2500, () => key.classList.add("said"));
-  at(2600, () => { wide(true); reply.classList.remove("gone"); reply.classList.add("in", "spoken"); });   // the card rests on the answer
 }
-function run() {
+function run({loop = false} = {}) {
   at(300, () => box.classList.add("in"));
   at(1100, () => typeOut(ASK, true, () => {
     wide(true); reply.classList.add("in");
-    at(230, () => centre(innerWidth < 760 ? 1.15 : 1.75));
+    at(230, () => {
+      // A landscape phone can have a wide viewport but a short, narrow card.
+      const zoom = innerWidth < 760 ? 1.15 : 1.75;
+      centre(Math.min(zoom, (card.clientWidth - 24) / reply.offsetWidth));
+    });
     at(THINK, () => reply.classList.add("spoken"));
     at(THINK + HOLD, () => reply.classList.add("gone"));
     at(THINK + HOLD + 300, () => { wide(true); box.classList.remove("out", "ready"); send.classList.remove("press"); ty.textContent = ""; box.classList.add("in"); });
-    at(THINK + HOLD + 900, () => typeOut(HOME, false, () => { wide(true); handOver(); }));
+    at(THINK + HOLD + 900, () => typeOut(HOME, false, () => {
+      wide(true);
+      if (loop) return replay();
+      // Only the standalone minimal page hands off to its mast.
+      handOver();
+      at(2600, () => reply.classList.remove("gone"));
+    }, {press: !loop}));
   }));
 }
-if (reduced) { reply.classList.add("in", "spoken"); keyRest(); } else run();
-// someone who scrolls on before the film gets there still has the key
-addEventListener("scroll", () => { if (!handed && scrollY > innerHeight * .5) keyRest(); }, { passive: true });
+function replay() {
+  // Keep the answer hidden while it resets, leaving a beat of plain white.
+  reply.classList.remove("in", "spoken");
+  box.classList.remove("in", "out", "ready");
+  send.classList.remove("press");
+  ty.textContent = "";
+  at(400, () => {
+    reply.classList.remove("gone");
+    run({loop:true});
+  });
+}
 
+const dialog=document.querySelector("#explore");
+const field=dialog.querySelector("input");
+const routes=dialog.querySelector("#routes");
+const browseUses=dialog.querySelector('.browse-uses');
+const credits=dialog.querySelector("#art-credits");
+const creditToggle=dialog.querySelector('[aria-controls="art-credits"]');
+function showCredits(show){
+  credits.hidden=!show;
+  creditToggle.setAttribute("aria-expanded",String(show));
+}
+creditToggle.onclick=()=>showCredits(credits.hidden);
+function listUses(showAll=false){
+  const empty=!field.value.trim() && showAll!==true;
+  routes.hidden=empty;
+  browseUses.hidden=!empty;
+  if(empty) return;
+  const hits=matches(field.value);
+  routes.replaceChildren();
+  if(!hits.length){
+    const note=document.createElement("p");
+    note.textContent="Try a task like “compare two quotes” or “plan a trip”.";
+    browseUses.hidden=false;
+    routes.append(note);
+  }
+  for(const item of hits){
+    const link=document.createElement("a");
+    link.href=item.url;
+    link.textContent=item.title;
+    const description=document.createElement("small");
+    description.textContent=item.headline;
+    const still=new Image();
+    still.alt="";
+    still.src="/media/chapters/"+item.slug+".webp";
+    link.prepend(still);
+    link.append(description);
+    routes.append(link);
+  }
+  routes.scrollTop=0;
+}
+function openMenu(query){
+  field.value=typeof query==="string"?query:"";
+  listUses(true);
+  dialog.showModal();
+}
+document.querySelector(".ask-guide").onclick=openMenu;
+dialog.querySelector("button").onclick=()=>dialog.close();
+dialog.onclose=()=>{
+  showCredits(false);
+  if(location.hash==="#flows" || location.hash==="#cinema") history.replaceState(null,"",location.pathname+location.search);
+};
+browseUses.onclick=()=>{field.value="";listUses(true)};
+field.oninput=()=>listUses();
+field.onkeydown=e=>{
+  if(e.key==="Escape"){
+    e.preventDefault();
+    dialog.close();
+  }
+  if(e.key==="ArrowDown" && !routes.hidden){
+    e.preventDefault();
+    routes.querySelector("a")?.focus();
+  }
+};
+field.form.onsubmit=e=>{
+  e.preventDefault();
+  const hit=matches(field.value)[0];
+  if(field.value.trim() && hit) location.assign(hit.url);
+};
+if(location.hash==="#flows" || location.hash==="#cinema") openMenu();
+const params=new URLSearchParams(location.search);
+const about=params.has("about") || ["#meanwhile","#wall","#handled"].includes(location.hash);
+if(about || params.has("minimal")){
+  document.body.classList.remove("showcase");
+  document.querySelectorAll(".opening,#screening,.horizon,#stories,.closing,#pause-story").forEach(el=>el.remove());
+}
+if(about){
+  document.querySelector(".view").remove();
+  const template=document.querySelector("#about");
+  template.replaceWith(template.content);
+  document.title="About X0 Bot";
+  keyRest();
+  initAbout();
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} else if (!params.has("minimal")){
+  const storyRoute=()=>params.has("story") || /^#(task-|after-hours)/.test(location.hash);
+  const issue=storyRoute();
+  document.querySelector(".view").remove();
+  document.querySelector(".mast").remove();
+  initShowcase(openMenu,{
+    issue, films:params.has("films"),
+    greeting:{card,run,box,ty,ask:ASK,initJoin}
+  });
+  window.addEventListener("hashchange",()=>{
+    if(issue!==storyRoute()) return location.reload();
+    if(location.hash==="#flows" || location.hash==="#cinema") openMenu();
+    else if(dialog.open) dialog.close();
+  });
+} else if (reduced) { reply.classList.add("in", "spoken"); keyRest(); } else run();
+
+function initJoin(join) {
+  // ---- the form: posted to Xooteq Mail's forms service, as the Xooteq site does (forms.xooteq.online) ----
+  const FORM_URL = "https://forms.xooteq.online/s/x0_D230kZjZZ4tC";
+  const joinsay = join.querySelector("#joinsay");
+  const tell = (t, bad) => { joinsay.textContent = t; joinsay.classList.toggle("bad", !!bad); };
+  join.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(join)), btn = join.querySelector("button");
+    if (f.botcheck) return;   // a field people never see: only a script fills it
+    if (!f.name.trim() || !f.message.trim()) return tell("Your name and a few words, please.", true);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return tell("That email doesn't look right.", true);
+    btn.disabled = true; tell("Sending…");
+    try {
+      const res = await fetch(FORM_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: "X0 Bot site: join the tribe", name: f.name.trim(), email: f.email.trim(), message: f.message.trim(), source: "x0bot.com" }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) throw new Error();
+      join.classList.add("sent"); tell("Received. Welcome in. We'll write back soon.");
+    } catch (_) { btn.disabled = false; tell("It didn't go through. Please try again in a moment.", true); }
+  });
+}
+
+function initAbout(){
 // ---- view 2: the scroll moves one position through the four cards; each rests, then slides out as the next slides in ----
 const sec = document.getElementById("meanwhile"), cards = [...sec.querySelectorAll(".rc")], says = [...sec.querySelectorAll(".say")];
 const N = cards.length, titles = [...sec.querySelectorAll(".t2")], rws = [...sec.querySelectorAll(".rw")], st2 = sec.querySelector(".stage2");   // the black band's width for each drawing
@@ -95,7 +235,7 @@ function turns() {
   const vh = innerHeight, top = sec.offsetTop, room = sec.offsetHeight - vh;
   const art = [0, .74 / 3, .74 * 2 / 3, .771].map((f) => top + room * f);
   const formTop = top + sec.offsetHeight - vh, formEnd = formTop + Math.max(0, formView.offsetHeight - vh);   // the form's own place, whatever it is stuck to
-  const list = [[0, art[0]], [art[0], art[1]], [art[1], art[2]], [art[2], art[3]], [art[3], formTop], [formEnd, wallView.offsetTop]];
+  const list = [[art[0], art[1]], [art[1], art[2]], [art[2], art[3]], [art[3], formTop], [formEnd, wallView.offsetTop]];
   if (innerWidth > 820) {
     const wroom = wallView.offsetHeight - vh; let from = wallView.offsetTop;
     for (let k = 1; k < WALL; k++) { const to = wallView.offsetTop + wroom * (k + .08) / WALL; list.push([from, to]); from = to; }
@@ -128,7 +268,7 @@ function rideBack() {                         // the world moves again and she r
 addEventListener("scroll", () => {
   if (held >= 0) { if (Math.abs(scrollY - held) > 1) scrollTo({ top: held, behavior: "auto" }); lastY = held; return; }   // the page does not move while she rides out
   const y = scrollY, down = y > lastY; lastY = y;
-  const T = turns(), bike = T[4];              // the step from the last drawing to the form
+  const T = turns(), bike = T[3];              // the step from the last drawing to the form
   if (rodeOff && !down && y <= bike[0] + 4 && performance.now() > leaving) rideBack();   // not while she is still on her way out
   if (performance.now() < carrying) { if (!settleT) settleT = setTimeout(settle, carrying - performance.now() + 40); return; }
   if (!reduced && !rodeOff && down && y > bike[0] + 6 && y < bike[1] - 4) {
@@ -151,25 +291,7 @@ addEventListener("scroll", kick, { passive: true }); addEventListener("resize", 
 pos = target(); draw();
 const v3 = document.getElementById("handled");
 new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { v3.classList.add("on"); io.disconnect(); } }), { threshold: .3 }).observe(v3);
-// ---- the form: posted to Xooteq Mail's forms service, as the Xooteq site does (forms.xooteq.online) ----
-const FORM_URL = "https://forms.xooteq.online/s/x0_D230kZjZZ4tC";
-const join = document.getElementById("join"), joinsay = document.getElementById("joinsay");
-const tell = (t, bad) => { joinsay.textContent = t; joinsay.classList.toggle("bad", !!bad); };
-join.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(join)), btn = join.querySelector("button");
-  if (f.botcheck) return;   // a field people never see: only a script fills it
-  if (!f.name.trim() || !f.message.trim()) return tell("Your name and a few words, please.", true);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return tell("That email doesn't look right.", true);
-  btn.disabled = true; tell("Sending…");
-  try {
-    const res = await fetch(FORM_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ _subject: "X0 Bot site: join the tribe", name: f.name.trim(), email: f.email.trim(), message: f.message.trim(), source: "x0bot.com" }) });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.ok === false) throw new Error();
-    join.classList.add("sent"); tell("Received. Welcome in. We'll write back soon.");
-  } catch (_) { btn.disabled = false; tell("It didn't go through. Please try again in a moment.", true); }
-});
+initJoin(document.getElementById("join"));
 // ---- view 4: the wall. The scroll picks the message; the black slides to that message's side and share, and its
 // picture and words take the two sides. On a narrow screen the split runs top and bottom instead. ----
 const wsec = document.getElementById("wall"), blk = document.getElementById("blk"), labclip = document.getElementById("labclip");
@@ -189,3 +311,6 @@ function wshow() {
   if (!tall && wqs[k].contains(labclip)) playLab();
 }
 addEventListener("scroll", wshow, { passive: true }); addEventListener("resize", wlay); wlay();
+
+
+}

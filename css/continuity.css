@@ -1,0 +1,28 @@
+/* Same-origin navigation preserves links, browser history and native back gestures. */
+@media(prefers-reduced-motion:no-preference){
+  .film-card.expanded .film-frame,.feature-shot[data-cut]{view-transition-name:x0-frame}
+  ::view-transition-group(x0-frame){
+    animation-duration:.8s;
+    animation-timing-function:cubic-bezier(.24,.76,.23,1)
+  }
+  ::view-transition-image-pair(x0-frame){
+    isolation:isolate;overflow:hidden;border-radius:clamp(13px,1.2vw,20px)
+  }
+  ::view-transition-old(x0-frame),::view-transition-new(x0-frame){
+    width:100%;height:100%;object-fit:cover;mix-blend-mode:normal
+  }
+  ::view-transition-old(x0-frame){animation:none}
+  ::view-transition-new(x0-frame){animation:arrive .2s ease .44s both}
+  ::view-transition-old(x0-frame):only-child{animation:depart .24s ease both}
+  :root:has(.feature-shot[data-cut=shore])::view-transition-old(x0-frame){object-position:37% center}
+  :root:has(.feature-shot[data-cut=vision])::view-transition-old(x0-frame){object-position:29% center}
+  :root:has(.feature-shot[data-cut=writing])::view-transition-old(x0-frame){object-position:50% 65%}
+  ::view-transition-old(root){animation:depart .24s ease both}
+  ::view-transition-new(root){animation:arrive .42s ease .43s both}
+  @keyframes depart{to{opacity:0}}
+  @keyframes arrive{from{opacity:0}}
+  .cover .intro{animation:arrive .52s ease .12s both}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
+}
