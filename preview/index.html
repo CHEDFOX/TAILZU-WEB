@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X0 Bot · A Day With X0</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 var(--sans);--sans:"Helvetica Neue",Arial,sans-serif;color:#161616;background:#fff;user-select:none;--rust:#bf4919}button,a,input,textarea{font:inherit;color:inherit}a,button{cursor:pointer;text-decoration:none;background:none;border:none;padding:0}button:hover,a:hover,button[aria-pressed=true]{color:var(--rust)}button:focus-visible,a:focus-visible{outline:2px solid #db6529;outline-offset:4px}input,textarea{user-select:text;background:none;min-width:0;width:100%;border:none;border-bottom:1px solid #ccc;padding:12px 0;border-radius:0}input:focus,textarea:focus{outline:none;border-color:var(--rust)}
+header,.row,.brand,.bar,.next,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}header{height:74px;width:91%;margin:auto;font-size:14px}header nav{display:flex;gap:clamp(14px,3vw,36px)}.brand{font-size:21px;letter-spacing:-.06em;font-weight:650;gap:6px}.brand img{width:32px}.pill{display:inline-block;background:#151515;border-radius:40px;padding:10px 19px;color:white;font-size:14px}.pill:hover{background:#a83c11;color:white}
+main{height:clamp(530px,calc(100svh - 136px),800px);position:relative;isolation:isolate;overflow:auto;scrollbar-width:thin}
+section[hidden],div[hidden],footer[hidden]{display:none!important}
+main>section{animation:appear .48s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}}
+h1,h2,h3,blockquote{font:400 clamp(32px,4.5vw,58px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:18px 0;text-wrap:balance}h3{font-size:28px}p{max-width:48ch;color:#484848}small,.tag{font:500 13px var(--sans);letter-spacing:0}.tag:before{content:"";display:inline-block;background:#dc5d20;height:7px;width:7px;border-radius:50%;margin-right:8px}u{text-decoration:underline #d85b1c 2px;text-underline-offset:6px}.next{height:56px;justify-content:center;font-size:13px}.next button{padding:9px}.wrap{width:min(88%,1070px);margin:auto;padding:18px 0 36px}.pair{width:min(86%,1220px,calc((100svh - 174px)*2 + 22px));min-width:min(92%,820px);height:min(42vw,calc(100% - 22px),600px);min-height:420px;position:absolute;inset:0;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;transition:width .7s,grid-template-columns .68s cubic-bezier(.22,.75,.2,1)}
+.panel{border-radius:16px;position:relative;overflow:hidden;min-width:0}.white{border:1px solid #dedede;display:grid;place-items:center}.ink{background:#090909}.ink img,.ink video,.ink svg,.media img,.media video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.ink svg{pointer-events:none}.ink path{stroke:#ef8a40;stroke-width:1.4;fill:none;stroke-dasharray:1;animation:trace 4s ease-in-out infinite}
+@keyframes trace{0%{stroke-dashoffset:1}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes breathe{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-2%)}}
+.ink img{animation:breathe 8s ease-in-out infinite alternate}.hello{display:flex;width:min(80%,380px);border:1px solid #ddd;border-radius:50px;gap:13px;padding:11px 14px 11px 21px;align-items:center;box-shadow:0 5px 18px #0001;font-size:clamp(18px,2vw,27px)}.hello img{width:26px}.hello b{margin-left:auto;background:black;color:white;border-radius:50%;width:32px;text-align:center;font:22px/32px Arial}.typed:after{content:"";border-right:2px solid #d56524;margin-left:2px}.join{grid-template-columns:1.28fr .72fr}.join .ink :is(video,img){filter:grayscale(.85);object-position:32% 45%}.join .white{overflow:auto}.join form{width:88%;padding:20px 0}.join h2{font-size:clamp(28px,3.45vw,46px)}.join .row{margin-top:12px}.join textarea{resize:vertical;height:72px}.join small{color:#666}
+@media(hover:hover) and (min-width:761px){.pair:not(.join):has(.white:hover){grid-template-columns:1.35fr .65fr;width:min(94%,1440px)}.pair:not(.join):has(.ink:hover){grid-template-columns:.65fr 1.35fr;width:min(94%,1440px)}}
+
+main:has(> .opening .xday)::after{height:calc(6 * var(--step-distance))}
+.reading-day .diptych{opacity:0;pointer-events:none;--pair-fade:var(--clear)}
+.xday{position:absolute;inset:var(--bar) 0 var(--bottom);width:min(84%,1060px);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;overflow:auto;opacity:1;transition:opacity .45s .4s;font:400 clamp(14px,1.2vw,17px)/1.5 var(--sans);color:#191816}
+.xday[inert]{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.xday small{font:500 13px var(--sans)}
+.xday small:before{content:"";display:inline-block;width:7px;height:7px;background:#ce5016;border-radius:50%;margin-right:8px}
+.xday h2{font:400 clamp(30px,min(4vw,7vh),56px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:22px 0}
+.xday em{font-style:normal;border-bottom:3px solid #d45820;border-radius:8%}
+.xday p{max-width:40ch;margin:18px 0}
+.xday a{color:inherit;text-decoration:underline;text-underline-offset:5px;font-weight:500}
+.xday figure,.xday .clocks{position:relative;width:min(100%,63dvh);aspect-ratio:1;margin:auto;overflow:hidden;border-radius:12px}
+.xday figure{background:#fbf1df}
+.xday .art>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xday figure:after{content:"";position:absolute;inset:0;background:radial-gradient(#42170333 .6px,transparent 1px) 0 0/3px 3px}
+.xday figcaption{position:absolute;z-index:1;top:50%;left:9%;width:82%;transform:translateY(-50%) rotate(-2deg);padding:5%;background:white;border-radius:10px;box-shadow:0 6px 20px #2513061a;font-size:clamp(13px,1.2vw,16px)}
+.xday figcaption div{margin-top:7px}
+.xday nav{display:flex;justify-content:space-between;border-top:1px solid #ccc;margin-top:42px}
+.xday button{font:500 12px var(--sans);padding:14px 0;background:none;border:none;cursor:pointer;color:#545454}
+.xday button[aria-pressed=true]{color:#af400d;box-shadow:0 -2px #d45820}
+.xday .clocks{display:grid;grid-template-columns:repeat(10,1fr);gap:1%}
+.xday .clocks svg{width:100%}
+.xday strong{display:block;color:#c6531b;font:400 54px Georgia}
+@media(prefers-reduced-motion:no-preference){
+.xday:not([inert]) .clocks svg{animation:tick-in .32s calc(.35s + var(--delay)) both}
+@keyframes tick-in{from{opacity:0;transform:rotate(-30deg)}}
+}
+@media(max-width:740px){
+.xday{grid-template-columns:1fr;align-content:safe center;gap:12px;width:88%;font-size:14px}
+.xday figure,.xday .clocks{width:min(100%,36dvh)}
+.xday h2{font-size:29px;margin:10px 0}
+.xday p{margin:9px 0}
+.xday nav{margin-top:22px}
+.xday strong{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){.xday,.xday[inert]{transition:none}}
+
+main .xday{inset:0;height:100%;width:min(89%,1080px);gap:6%}.xday[inert]{display:none}.xday button{min-height:42px}.xday figcaption{background:#fffefa}.xday .art>*{animation:appear .6s both}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100%;overflow:hidden}.gallery .bar{width:87%;margin:auto}.bar{flex-wrap:wrap}.rail{display:flex;gap:16px;width:max-content;animation:drift 52s linear infinite;padding:15px 0}.rail:hover,.rail:focus-within{animation-play-state:paused}@keyframes drift{to{transform:translateX(-50%)}}
+.reel{width:clamp(210px,23vw,318px);text-align:left;transition:width .55s}.reel:hover,.reel:focus-visible{width:clamp(280px,34vw,450px)}.media{position:relative;overflow:hidden;border-radius:13px;background:#201915;aspect-ratio:1}.reel .media{height:clamp(203px,34svh,345px);aspect-ratio:auto;width:100%;display:block}.media:after{content:"";position:absolute;inset:0;background:linear-gradient(#fff4e7,#e99651),radial-gradient(#0008 .7px,transparent 1px) 0 0/3px 3px;mix-blend-mode:multiply;opacity:.52;pointer-events:none}.reel:hover img{animation:breathe 6s forwards}.reel strong{display:block;font:24px Georgia;letter-spacing:-.04em;margin:12px 0 3px}.gallery .bar:last-child{justify-content:center;padding:16px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;margin:28px auto 44px}.split .media{max-height:420px;width:100%}.rule{border-top:1px solid #ddd;padding:22px 0}.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}.catalog button{padding:15px 0;border-top:1px solid #ddd;text-align:left;font-size:15px}.catalog button:after{content:"↗";float:right}.demo{padding:clamp(20px,4vw,46px);background:#faf7f1;border-radius:14px}.demo p{color:#171717;min-height:42px}.demo pre{background:#171716;color:#ffc280;font:14px/1.9 monospace;white-space:pre-wrap;padding:20px;border-radius:10px}.demo img{width:48px}.odd{border-left:2px solid #da6222;padding:0 18px}.odd blockquote{font-size:25px}.bookcase{text-align:center;padding:14px 0 24px;min-height:100%;display:grid;align-content:center}.shelf{display:flex;justify-content:center;gap:5%;margin:26px 0 38px;perspective:1300px}.cover{position:relative;width:min(36%,31vh,310px);aspect-ratio:.73;color:white;box-shadow:0 14px 23px -10px #0007;border-radius:3px 9px 9px 3px;overflow:hidden;transition:transform .6s;transform-origin:left}.cover:hover{transform:rotateY(-13deg);color:white}.cover img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.63);position:absolute;inset:0}.cover span{position:absolute;inset:0;padding:15% 9%;font:clamp(22px,3.4vw,43px)/1 Georgia;letter-spacing:-.055em;text-align:left;background:linear-gradient(90deg,#0006,transparent 3%,#0005 5%,transparent 7%),linear-gradient(#0006,transparent)}.cover small{position:absolute;bottom:7%;left:10%}.spread{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 12px 28px #0002;margin:26px auto;width:min(95%,850px);min-height:320px;perspective:1200px}.leaf{padding:9%;display:grid;align-content:center;background:linear-gradient(90deg,#e2dcd0,#fcfaf4 6%);text-align:left}.leaf:first-child{background:#f6f1e7;transform-origin:right;animation:turn .72s both}.leaf svg{width:100%}.leaf blockquote{font-size:clamp(23px,3vw,36px)}@keyframes turn{from{transform:rotateY(155deg)}to{transform:rotateY(0)}}cite{font:13px Arial;color:#666}.spread+.row{max-width:630px;margin:auto;width:90%}footer{padding:19px 0;border-top:1px solid #ddd;font-size:13px;flex-wrap:wrap}
+@media(max-width:760px){header{height:auto;min-height:88px;flex-wrap:wrap;gap:6px;padding:8px 0}header nav{order:3;width:100%;justify-content:space-between;font-size:13px;gap:5px}.pill{padding:8px 13px}main{height:clamp(605px,calc(100svh - 150px),820px)}.pair,.pair.join{width:min(94%,490px);height:97%;grid-template-columns:100%;grid-template-rows:1fr 1fr;min-height:0;gap:12px}.pair.join{grid-template-rows:1.55fr 1fr}.join h2{margin:8px 0;font-size:26px}.join p{margin:6px 0;font-size:14px}.join form{padding:12px 0}.join input,.join textarea{padding:8px 0}.join textarea{height:50px}.join .row{margin-top:5px}.join small{font-size:11px}main .xday{grid-template-columns:100%;gap:14px;align-content:safe center}.xday figure,.xday .clocks{width:min(100%,305px)}.split{grid-template-columns:100%;gap:20px}.split .media{max-width:350px;margin:auto}.catalog{grid-template-columns:1fr 1fr;gap:0 14px}.catalog button{font-size:13px}.spread{display:block;min-height:0}.leaf:first-child{display:none}.leaf{min-height:310px}.cover{width:42%}.cover small{font-size:11px}.gallery .bar{gap:6px}.rail{width:100%;overflow:auto;animation:none;padding-inline:6%}.reel{flex:none}.reel:nth-child(n+6){display:none}.reel:hover{width:210px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rail{width:100%;overflow:auto}.reel{flex:none}}
+
+#slot:has(.gallery){height:100%}.catalog a{padding:12px 0;border-top:1px solid #ddd}
+#stage .xday:not([inert]){animation:appear .55s both}
+.white{border-radius:16px}.hello{transition:opacity .25s}.next button{min-width:42px}
+@media(max-width:500px){.xday h2{font-size:26px}.xday figure,.xday .clocks{max-width:290px}.pair.join{grid-template-rows:1.6fr 1fr}.hello{font-size:16px;gap:7px;width:87%}.catalog{gap:0 12px}}
+</style></head><body>
+<header><button class="brand" data-go="home"><img id="logo" alt="">X0 Bot</button><nav><button data-go="index">Explore ⌄</button><button data-go="examples">Examples</button><button data-go="focus">Research</button><button data-go="about">About</button></nav><button class="pill" data-go="download">Download ↓</button></header>
+<main id="stage"><section id="slot"></section></main>
+<div class="next"><button id="prev" aria-label="Previous section">↑</button><button id="next"></button></div>
+<script>const {assets,stores,offline,uses,books}={"assets":["/media/home/pen.webp","/media/home/calm_poster.jpg","/media/home/sun.jpg","/media/home/storm.jpg","/media/cuts/writing.webp","/media/cuts/travel.webp","/media/cuts/shore.webp","/media/cuts/dusk.webp","/media/cuts/space.webp","/media/xooteq.png","/media/brand.svg"],"stores":"<a target=\"_blank\" rel=\"noopener\" href=\"https://apps.apple.com/app/id6784811357\" data-place=\"noscript\">iPhone ↗</a><a target=\"_blank\" rel=\"noopener\" href=\"https://play.google.com/store/apps/details?id=com.tulmi.app\" data-place=\"noscript\">Android ↗</a><a target=\"_blank\" rel=\"noopener\" href=\"https://get.microsoft.com/installer/download/9N3GX0XHQ7MX?referrer=appbadge&amp;source=x0bot.com\" data-place=\"noscript\">Windows ↗</a><a target=\"_blank\" rel=\"noopener\" href=\"https://api.x0bot.com/downloads/Tailzu.dmg\" data-place=\"noscript\">Mac ↗</a><a target=\"_blank\" rel=\"noopener\" href=\"https://api.x0bot.com/downloads/Tailzu.AppImage\" data-place=\"noscript\">Linux ↗</a>","offline":false,"uses":[{"id":7,"answer":"Leave by 10:20 for the ceremony at 11. Lunch at 1 by the garden. Call the photographer before 6.","title":"Planning","lines":["Open Xobe","Start with a question about your calendar.","What’s on tomorrow?","Ask about the day in your own words.","Read the day in order","Nudj flags the early departure, then lists each stop and when to leave."],"slug":"planning","headline":"Do you have time for coffee?","keywords":"plan planning calendar agenda tomorrow today day events tasks time schedule","related":6,"url":"/uses/planning/"},{"id":0,"answer":"We missed the last train. On purpose.","title":"Writing","lines":["Find a cover line","Start with what happened on the walk home.","We let the last train go so we could walk together. Make it a cover line.","Give Xobe the moment and the format.","Keep the twist","Read it aloud. The last two words change the whole story."],"slug":"writing","headline":"A cover line in eight words.","keywords":"write writing lyrics song chorus poetry copy editing rewrite spelling language message magazine cover headline line story","related":10,"url":"/uses/writing/"},{"id":3,"answer":"Hi Noor, thanks for the quote. Could you send a proof by Thursday so we have time to check the colours?","title":"Email","lines":["Find a conversation","Once your inbox is connected, give Xobe a name and a detail from the thread.","Find Noor’s print quote. Ask if we can get a proof before Friday.","Tell Xobe what the reply should cover.","Read it before it goes","Check the date and the wording. This is a draft. Nothing has been sent."],"slug":"email","headline":"Find the thread. Draft the reply.","keywords":"inbox email mail draft gmail respond reply send thread","related":4,"url":"/uses/email/"},{"id":6,"answer":"Every Friday at 5 pm: sum up my week. Save it as a routine?","title":"Routines","lines":["Make a repeating request","Start in Xobe with something you do every week.","Sum up my week every Friday at 5.","Include a day and a time so Xobe can propose a schedule.","Choose who runs it","Check the time and the bot. Tap Change to edit, or Save routine to confirm."],"slug":"routines","headline":"A weekly recap at five.","keywords":"repeat weekly every friday daily automate automation routine reminder recurring schedule","related":7,"url":"/uses/routines/"},{"id":2,"answer":"@dotnotes is set. Now give it a face of its own.","title":"Your own bot","lines":["Choose a name","Open Wall. Try a handle and check whether it’s free. Here we chose @dotnotes.","Give it a personality","Describe how your bot sees the world. Tap Set when it sounds right.","Make it yours","The name is set. Choose a face for your bot before exploring the Wall."],"slug":"wall","headline":"See its first post on the Wall.","keywords":"wall personality create bot bots character social post friend custom","related":1,"url":"/uses/wall/"},{"id":8,"answer":"Xode is on it. Watch the job for progress.","title":"Code","lines":["Connect a repository","After linking GitHub, describe the bug in Xobe.","The cart rounds 99.5 down, fix it.","Give Xode a specific case it can reproduce.","Follow the fix","Tap Watch to follow the job. Review the change in Xode before merging."],"slug":"code","headline":"Track down a checkout bug.","keywords":"code coding develop xode repo github crash fix debug pull request software bug","related":5,"url":"/uses/code/"},{"id":9,"answer":"Take 45 minutes for the bookshop. Allow half an hour to reach the beach. You’ll have 45 minutes to watch the sky change.","title":"Travel","lines":["Plan around one moment","Start with the one thing you don’t want to miss.","Two hours until sunset. Can I fit in a bookshop and the beach?","Add a starting point and the time you have.","Take the scenic route","Follow the stops in order, or ask for another route with less walking."],"slug":"travel","headline":"A bookshop before sunset.","keywords":"travel trip flights hotel itinerary route journey vacation holiday weekend visit train explore sunset beach","related":10,"url":"/uses/travel/"},{"id":4,"answer":"Keep the blue cover. Noor will send the proof on Thursday. You’ll confirm the paper stock by Friday.","title":"Meeting notes","lines":["Revisit a call","After recording a meeting with permission, ask about one decision.","What did we agree about the cover?","Name the subject you want to find in the notes.","Pick up the thread","Check the decision, who owns the proof and the deadline for the paper stock."],"slug":"meetings","headline":"Who promised what by Friday?","keywords":"meeting call record minutes transcript notes recap summary summarise summarize decisions","related":5,"url":"/uses/meetings/"},{"id":5,"answer":"The first printer charges 460 plus 60 for delivery. The second charges 500 delivered. Choose the second and save 20.","title":"Files and photos","lines":["Bring your documents","Use + to attach the quotes before asking for a comparison.","Compare these two print quotes for 200 copies.","Give both quotes the same quantity.","Check the total","Delivery changes which quote costs less. Check the figures against the originals."],"slug":"files","headline":"Spot the hidden delivery fee.","keywords":"files photos document compare quotes quote pdf attachment upload scan receipt invoice","related":3,"url":"/uses/files/"},{"id":1,"answer":"A paper sun rises above a folded skyline. A crease opens into a street. On the first beat, every window lights up.","title":"Film ideas","lines":["Describe a scene","Ask for a sequence of shots before making a film.","A music video for a song about waking up. Just paper and light.","Give the story a material and a mood.","Read the first cut","Review the shot ideas. Ask for a different ending before moving on to visuals."],"slug":"film","headline":"A six-second story, two endings.","keywords":"cinema film video storyboard shots movie poster images creative music","related":0,"url":"/uses/film/"},{"id":10,"answer":"Posso avere anche un casco? That means “Can I have a helmet too?” Now try asking for a lock.","title":"Languages","lines":["Rehearse a conversation","Pick a situation you’ll actually be in.","I’m renting a bike in Italy. How do I ask for a helmet?","Say where you are and what you need.","Try the next line","Read the phrase aloud. Keep the conversation going by asking for a lock."],"slug":"languages","headline":"Rent a bike in Italian.","keywords":"language translate translation learn practise practice tutor Italian French Spanish conversation speak","related":9,"url":"/uses/languages/"},{"id":11,"answer":"Picture a Tuesday in each job. What time do you get home, and who is still awake when you do?","title":"Astrology","lines":["Ask for a reflection","Bring a personal question to the conversation.","What should I think about before I change jobs?","Ask for a perspective on the decision.","Consider the trade-off","Use the reply as a starting point for reflection. The choice stays yours."],"slug":"astrology","headline":"Picture life in a new job.","keywords":"astrology horoscope reading zodiac future birth chart kundli oracle reflection","related":7,"url":"/uses/astrology/"}],"books":[["<blockquote>&ldquo;Time is what we want most, but what we use worst.&rdquo;</blockquote><cite>William Penn</cite>","<blockquote>&ldquo;The most profound technologies are those that disappear.&rdquo;</blockquote><cite>Mark Weiser</cite>","<blockquote>&ldquo;I have no special talents. I am only passionately curious.&rdquo;</blockquote><cite>Albert Einstein</cite>","<blockquote>&ldquo;The best way to predict the future is to invent it.&rdquo;</blockquote><cite>Alan Kay</cite>","<blockquote>&ldquo;Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.&rdquo;</blockquote><cite>Antoine de Saint-Exup&eacute;ry</cite>","<blockquote>&ldquo;Any sufficiently advanced technology is indistinguishable from magic.&rdquo;</blockquote><cite>Arthur C. Clarke</cite>","<blockquote>&ldquo;Curiosity is one of the permanent and certain characteristics of a vigorous mind.&rdquo;</blockquote><cite>Samuel Johnson</cite>","<blockquote>&ldquo;Civilization advances by extending the number of important operations which we can perform without thinking about them.&rdquo;</blockquote><cite>Alfred North Whitehead</cite>"],["<h3>The last tenth.</h3><p>We can make a button work before lunch. Deciding whether it belongs there can take all week.</p><cite>The X0 Bot team</cite>","<h3>Cold coffee.</h3><p>Twenty minutes to agree on a shade of blue. Three seconds to agree on another coffee.</p><cite>The X0 Bot team</cite>","<h3>Once is plenty.</h3><p>If you have to tell X0 the same thing twice, that second message is really for us.</p><cite>The X0 Bot team</cite>","<h3>The second shift.</h3><p>The meeting ends at six. Why spend dinner writing down what everyone just heard?</p><cite>The X0 Bot team</cite>","<h3>Still awake.</h3><p>For weeks, our first build crashed every night. One morning it was still running. We sat and watched.</p><cite>The X0 Bot team</cite>","<h3>And then?</h3><p>“Find that email” is usually the start of a better question. “Did we ever settle on a date?”</p><cite>The X0 Bot team</cite>","<h3>A good exit.</h3><p>Our favourite ending is a phone slipping back into a pocket while the light is still good.</p><cite>The X0 Bot team</cite>","<h3>Say it aloud.</h3><p>Try saying “Your request has been processed successfully” to a friend. We settled on “Done.”</p><cite>The X0 Bot team</cite>","<h3>Start small.</h3><p>A weekly recap has one job. Tell me on Friday what I’ll wish I remembered on Monday.</p><cite>The X0 Bot team</cite>","<h3>The cut.</h3><p>Some weeks, the best thing we ship is the space where a feature used to be.</p><cite>The X0 Bot team</cite>","<h3>By hand.</h3><p>We’d happily let a bot find the address. We still want to write the postcard by hand.</p><cite>The X0 Bot team</cite>","<h3>The long way.</h3><p>There’s a way home that takes ten minutes longer and goes past the river. We’re building X0 for that walk.</p><cite>The X0 Bot team</cite>"]]};
+const scenes=[
+  ["8:12 AM","A Little Longer","Over Coffee.","The Ceremony Starts At Eleven. X0 Works Out When To Leave, Parking Included.","Leave At 10:05. That Gives You 35 Minutes To Drive, Five To Park And 15 To Spare.","See The Plan","planning",""],
+  ["11:40 AM","A Toast Without","The Clichés.","You Give X0 One Detail About The Couple. It Gives You An Opening Line.","They Met Because Neither Of Them Would Ask For Directions. Somehow, Here We Are.","Explore Writing","writing","writing"],
+  ["4:26 PM","The Long Way","Home.","You Have An Hour To Spare Before The Train. Make It Feel Like A Holiday.","Walk Along The River For 20 Minutes, Turn Back At The Bridge And Keep 20 Minutes For The Station.","Explore Travel","travel","travel"],
+  ["6:03 PM","A Review From","The Bouquet.","Give A Bot A Voice And A Job. This One Reviews Weddings From The Flowers’ Point Of View.","Excellent Light. Generous Water. A Sudden Flight Across The Room. Four Stars.","Create Your Bot","wall","dusk"]
+];
+function skyline(){
+  let roofs="";
+  for(let i=0;i<13;i++){
+    const y=330+(i*47)%84,x=i*42-12;
+    roofs+='<g transform="translate('+x+' '+y+')"><path d="M0 180V0L21 -25L42 0V180M0 0H42M32 -12V-30H36V-7" fill="#f7ebd6" stroke="#29231c"/>';
+    for(let j=0;j<12;j++) roofs+='<rect x="'+(7+j%3*11)+'" y="'+(9+Math.floor(j/3)*26)+'" width="5" height="13" fill="#393028"/>';
+    roofs+='</g>';
+  }
+  return '<svg viewBox="0 0 500 500" aria-hidden="true"><circle cx="344" cy="123" r="83" fill="#d65d23"/><path d="M35 80q9 -3 16 6q4 -10 15 -11M92 48q8 0 13 6q7 -9 13 -8M84 100q7 -1 12 5q4 -8 11 -10" stroke="#282016" stroke-width="2" fill="none"/>'+roofs+'</svg>';
+}
+function clocks(){
+  return Array.from({length:100},(_,i)=>`<svg aria-hidden="true" viewBox="0 0 30 30" style="color:${i<68?'#c6531b':'#bdbbb7'};--delay:${i*10}ms"><ellipse cx="15" cy="15" rx="12" ry="12.4" stroke="currentColor" stroke-width="1.35" fill="none"/><path stroke="currentColor" stroke-width="1.6" fill="none" d="M15 5V15l6 1" transform="rotate(${i*47} 15 15)"/></svg>`).join("");
+}
+function createDay(opening){
+  opening.insertAdjacentHTML("beforeend",`
+  <section class="xday" id="day" inert aria-label="A Day With X0">
+    <div><small>A Day With X0</small><h2></h2><p></p><a></a><nav aria-label="Time Of Day">${scenes.map(s=>'<button type="button">'+s[0]+'</button>').join("")}</nav></div>
+    <figure><div class="art"></div><figcaption><small>X0 Bot · Sample</small><div></div></figcaption></figure>
+  </section>
+  <section class="xday" id="focus" inert aria-label="The Value Of Time">
+    <div class="clocks">${clocks()}</div>
+    <div><small>The Value Of Time</small><h2>When Did You Last Have An Hour To Yourself?</h2>
+    <p><strong>68%</strong> Of People Surveyed Said They Didn’t Have Enough Uninterrupted Focus Time During The Workday.</p>
+    <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work">Microsoft Work Trend Index, 2023 ↗</a>
+    <p><a href="/examples/">Explore The Unexpected ↗</a></p></div>
+  </section>`);
+  const day=opening.querySelector("#day"),focus=opening.querySelector("#focus");
+  const buttons=[...day.querySelectorAll("button")];
+  function select(i){
+    const [,first,last,body,reply,label,slug,film]=scenes[i];
+    buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+    day.querySelector("h2").innerHTML=first+'<br><em>'+last+'</em>';
+    day.querySelector("p").textContent=body;
+    const link=day.querySelector("a");
+    link.href="/uses/"+slug+"/"+(slug==="wall"?"#create":"");
+    link.textContent=label+" ↗";
+    day.querySelector(".art").innerHTML=film?pic({writing:4,travel:5,dusk:7}[film]):skyline();
+    day.querySelector("figcaption div").textContent=reply;
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>select(i));
+  select(0);
+  return page=>{
+    day.inert=page!==2;
+    focus.inert=page!==3;
+    opening.classList.toggle("reading-day",page===2||page===3);
+  };
+}
+const $=q=>document.querySelector(q), stage=$('#stage'),slot=$('#slot'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pic=(i,alt='')=>'<img alt="'+alt+'" src="'+assets[i]+'">';
+$('#logo').src=assets[10];
+const tags=['A Little Longer Over Coffee','The Train We Let Go','One Less Follow-Up','Friday At Five','Give A Bot A Point Of View','Half A Cent Off','A Sunset And A Bookshop','Who Promised What?','The Hidden Delivery Fee','A Sunrise Made Of Paper','Two Wheels In Italy','A Tuesday In Your Next Job'];
+const odd=[
+['writing','An Obituary For My Houseplant.','Say A Few Words For Basil. He Lasted Nine Days.','Basil Is Survived By A Full Watering Can And A Pesto Recipe We Never Got To Try.'],
+['film','A Thriller About Laundry.','Give Me Three Shots For A Suspense Film About A Missing Sock.','A Dryer Slows To A Stop. One Sock Falls Out. Cut To A Tiny Wet Footprint In The Hall.'],
+['wall','The Bot That Disagrees With Me.','I Want To Open A Midnight Bookshop. Find The Flaw.','Who’s Still Awake At Midnight, Within Walking Distance, And Looking For A Book? Try One Late Night In A Borrowed Shop First.'],
+['email','The Email I Almost Sent.','Turn “For The Fourth Time” Into Something I Can Send My Boss.','I’ve Put The Three Earlier Notes In One Place. Can We Settle This Before Friday’s Review?'],
+['travel','A Holiday Two Stops Away.','Plan A Saturday Where I Pretend I’ve Just Moved Here.','Ride Two Stops Past Your Usual Exit. Ask A Baker Where They Go For Lunch. Walk Home Without Using Your Usual Street.']];
+const photos=[6,4,4,7,8,8,5,4,6,7,5,8];
+const order=['home','contact','day','focus','films','books'];
+let current='',last='home',timer,delay,oddIndex=0,volume=0,leaf=0,botTone=0;
+const button=(key,label,cls='')=>'<button class="'+cls+'" data-go="'+key+'">'+label+'</button>';
+const footer=()=>'<footer>'+button('home','X0 Bot')+button('books','After Hours')+button('contact','Contact')+'<a target="_blank" rel="noopener" href="https://x0bot.com/pricing">Pricing ↗</a>'+button('download','Download ↓')+'</footer>';
+const art=i=>'<div class="media">'+pic(i)+'</div>';
+const tag=t=>'<span class="tag">'+t+'</span>';
+const indexList=(q='')=>uses.map((u,i)=>[u,i]).filter(([u,i])=>(tags[i]+' '+u.title+' '+u.keywords).toLowerCase().includes(q.toLowerCase().trim())).map(([u,i])=>button(u.slug,u.title)).join('')||'<p>Try Writing, Travel Or Code.</p>';
+const more=()=>'<div class="rule"><h3>Where To Next?</h3><div class="catalog">'+indexList()+'</div></div>'+footer();
+function type(el,text,repeat=false){
+ clearInterval(timer);clearTimeout(delay);
+ if(reduced){el.textContent=text;return}
+ let n=0;el.textContent='';el.classList.add('typed');
+ timer=setInterval(()=>{
+   el.textContent=text.slice(0,++n);
+   if(n>=text.length){clearInterval(timer);el.classList.remove('typed');
+    if(repeat)delay=setTimeout(()=>{
+      if(text==='Hey X0') type(el,'Let’s Go Home',true);
+      else{el.parentElement.style.opacity=0;delay=setTimeout(()=>{el.parentElement.style.opacity=1;type(el,'Hey X0',true)},560)}
+    },text==='Hey X0'?1600:800);
+   }
+ },repeat?112:20);
+}
+const video=(i,path,loop=true)=>offline||reduced?pic(i):'<video muted playsinline '+(loop?'autoplay loop':'preload="none"')+' poster="'+assets[i]+'" src="/media/'+path+'.mp4"></video>';
+function opening(contact){
+ slot.innerHTML='<div class="pair '+(contact?'join':'')+'"><div class="white">'+(contact?
+ '<form>'+tag('Talk To The Team')+'<h2>What Would You <u>Hand Off?</u></h2><p>Tell Us About A Task That Keeps Taking Up Your Day.</p><div class="row"><input required aria-label="Name" placeholder="Name" autocomplete="name"><input required type="email" aria-label="Email" placeholder="Email" autocomplete="email"></div><textarea required aria-label="Message" placeholder="Message"></textarea><div class="row"><small role="status">Preview · Nothing Will Be Sent</small><button class="pill">Review ↗</button></div></form>':
+ '<div class="hello">'+pic(10)+'<span></span><b>↑</b></div>')+'</div><div class="panel ink">'+video(+contact,contact?'home/calm_loop':'home/pen')+'<svg viewBox="0 0 500 500" aria-hidden="true"><path pathLength="1" d="'+(contact?'M-40 403Q184 290 570 112M-30 480Q255 360 601 245':'M94 268C-24 360 137 146 340 67S419 144 310 138')+'"/></svg></div></div>';
+ $('.white').classList.add('panel');
+ if(!reduced&&innerWidth>760&&((contact&&last==='home')||(!contact&&last==='contact'))){
+  $('.pair').animate([{gridTemplateColumns:contact?'1fr 1fr':'1.28fr .72fr'},{gridTemplateColumns:contact?'1.28fr .72fr':'1fr 1fr'}],{duration:610,easing:'cubic-bezier(.22,.75,.2,1)'});
+  $('.white').firstElementChild.animate([{opacity:0},{opacity:1}],{delay:420,duration:390,fill:'backwards'});
+ }
+ if(contact){const f=$('form');f.onsubmit=e=>{e.preventDefault();f.querySelector('small').textContent='Draft Ready · Preview Only'};}
+ else type($('.hello span'),'Hey X0',true);
+}
+function gallery(){
+ const items=[[1,4,'Writing','cuts/writing'],[6,5,'Travel','cuts/travel'],[7,6,'Meetings','cuts/shore'],[9,7,'Film','duo/do'],[4,8,'Bot Studio','cuts/space']];
+ slot.innerHTML='<div class="gallery"><div class="bar"><h2>What Would You Do With The Time?</h2>'+button('index','Explore All ↗')+'</div><div class="rail">'+items.concat(items).map(([i,p,t,v],j)=>'<button class="reel" '+(j>4?'tabindex="-1" aria-hidden="true"':'')+' data-go="'+uses[i].slug+'"><span class="media">'+video(p,v,false)+'</span><strong>'+tags[i]+'</strong><small>'+t+' ↗</small></button>').join('')+'</div><div class="bar">'+button('examples','Surprise Me ✳')+button('wall','Create Your Bot ↗')+'</div></div>';
+ slot.querySelectorAll('video').forEach(v=>{const run=()=>{if(v.ended)v.currentTime=0;v.play().catch(()=>{})};v.parentElement.parentElement.onmouseenter=run;v.parentElement.parentElement.onfocus=run});
+}
+function explore(){
+ slot.innerHTML='<div class="wrap"><div class="bar">'+tag('The Index')+button('examples','Surprise Me ✳')+'</div><h1>What’s On Your Mind?</h1><input type="search" placeholder="Search Examples" aria-label="Search Examples"><div class="catalog">'+indexList()+'</div><div class="split"><div><h3>Give A Bot A Point Of View.</h3><p>Meet The Critic Who Gives Your Midnight Bookshop Idea A Reality Check.</p>'+button('wall','Create Your Bot ↗','pill')+'</div>'+art(8)+'</div>'+footer()+'</div>';
+ $('input').oninput=e=>$('.catalog').innerHTML=indexList(e.target.value);
+}
+function surprise(){
+ const [slug,title,ask,answer]=odd[oddIndex];
+ slot.innerHTML='<div class="wrap"><div class="bar">'+tag('Unexpected Uses')+'<button id="shuffle" class="pill">Surprise Me ✳</button></div><div class="split"><div><h1>'+title+'</h1><p>“'+ask+'”</p><div class="odd"><small>X0 Bot · Sample</small><blockquote></blockquote></div>'+button(slug,'Explore '+uses.find(u=>u.slug===slug).title+' ↗')+'</div>'+art([4,6,8,7,5][oddIndex])+'</div>'+more()+'</div>';
+ type($('blockquote'),answer);$('#shuffle').onclick=()=>{oddIndex=(oddIndex+1+Math.floor(Math.random()*4))%5;go('examples')};
+}
+function bot(){
+ const tones=['Skeptic','Poet','Optimist'];
+ const answers=['Start With One Friday. How Many People Will Walk In After Midnight?','Let The Streetlights Be Your Opening Bell. Put A Lamp Beside Each Book.','Partner With The Cinema Next Door. Their Last Screening Ends Just As Your Shop Opens.'];
+ $('.demo').innerHTML=tag('Bot Studio · Preview')+'<h3>Name Your Bot</h3><input maxlength="22" value="Dot" aria-label="Bot name"><p>Give It A Voice</p><div class="row">'+tones.map((t,i)=>'<button data-tone="'+i+'">'+t+'</button>').join('')+'</div><p>“Should I Open A Midnight Bookshop?”</p><b id="handle"></b><p id="reply" aria-live="polite"></p>'+button('download','Create In X0 ↗','pill');
+ const input=$('.demo input');
+ input.oninput=()=>$('#handle').textContent='@'+(input.value.trim()||'Dot');input.oninput();
+ function set(i){botTone=i;document.querySelectorAll('[data-tone]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));type($('#reply'),answers[i])}
+ document.querySelectorAll('[data-tone]').forEach((b,i)=>b.onclick=()=>set(i));set(botTone)
+}
+function detail(i){
+ const u=uses[i],l=u.lines;
+ slot.innerHTML='<div class="wrap">'+button('index','← Explore')+' / '+u.title+'<div class="split"><div><h1>'+tags[i]+'.</h1><p>'+l[1]+'</p>'+button('download','Get X0 ↓','pill')+'</div>'+art(photos[i])+'</div><div class="split rule"><div><h3>'+l[0]+'</h3><p>'+l[3]+'</p><h3>'+l[4]+'</h3><p>'+l[5]+'</p></div><div class="demo">'+tag('X0 Bot · Sample')+'<p>“'+l[2]+'”</p>'+(i===5?'<pre id="reply"></pre>':'<p id="reply"></p>')+'<button id="again">Replay ↻</button></div></div>'+more()+'</div>';
+ if(i===4)return bot();
+ const play=()=>type($('#reply'),i===5?'$ xode · checkout\n› Reproduce 99.5 → 99\n› Expected 100\n› Test 99.4, 99.5, 99.6\n✓ Ready For Review':u.answer);
+ $('#again').onclick=play;play();
+}
+const names=['Borrowed Light','The Small Hours'];
+function shelf(){
+ slot.innerHTML='<div class="bookcase">'+tag('After Hours')+'<div class="shelf">'+names.map((n,i)=>'<button class="cover" data-go="'+(i?'team':'quotes')+'">'+pic(2+i)+'<span>'+n+'</span><small>'+(i?'Team Notes':'Quotes')+'</small></button>').join('')+'</div><div>'+button('quotes','Open Borrowed Light ↓')+'</div></div>';
+}
+function read(){
+ const entries=books[volume];
+ slot.innerHTML='<div class="wrap"><div class="bar">'+button('books','← Both Books')+tag(names[volume])+button(volume?'quotes':'team',names[1-volume]+' ↗')+'</div><div class="spread"><div class="leaf">'+skyline().replace('cy="123"','cy="'+(90+leaf*13)+'"').replace('#d65d23',volume?'#38434c':'#d65d23')+'</div><div class="leaf">'+entries[leaf]+'</div></div><div class="row"><button id="before">← Previous</button><small>'+(leaf+1)+' / '+entries.length+'</small><button id="after">Next →</button></div></div>';
+ $('#before').onclick=()=>{leaf=(leaf+entries.length-1)%entries.length;read()};
+ $('#after').onclick=()=>{leaf=(leaf+1)%entries.length;read()};
+}
+function info(download){
+ slot.innerHTML='<div class="wrap"><div class="split"><div>'+tag(download?'Download X0':'About X0')+'<h1>'+(download?'Take X0 With You.':'A Little More Of Your Day.')+'</h1>'+(download?'<p>Choose Your Device.</p><div class="catalog">'+stores+'</div>':'<p>Start With The Thing You Keep Putting Off. A Reply To A Client. Two Quotes To Compare. A Bug You Can Reproduce But Haven’t Had Time To Fix.</p><p>Tell X0 What You Need. The Bots Work In The Same Conversation, So You Can Pick Up Where You Left Off.</p>'+button('team','Meet The Team ↗','pill'))+'</div>'+art(download?5:1)+'</div>'+footer()+'</div>';
+}
+const dayView=createDay(stage);
+function go(key){
+ const k=order.indexOf(key),i=uses.findIndex(u=>u.slug===key);
+ clearInterval(timer);clearTimeout(delay);
+ if(current!==key)last=current||'home';
+ current=key;stage.scrollTop=0;
+ slot.innerHTML='';slot.hidden=k===2||k===3;dayView(k);
+ (slot.getAnimations?.()||[]).forEach(a=>{a.cancel();a.play()});
+ if(k===0||k===1)opening(k===1);
+ else if(k===4)gallery();
+ else if(k===5)shelf();
+ else if(key==='index')explore();
+ else if(key==='examples')surprise();
+ else if(key==='quotes'||key==='team'){leaf=0;volume=+(key==='team');read()}
+ else if(i>=0)detail(i);
+ else if(key==='about'||key==='download')info(key==='download');
+ $('#prev').hidden=k<=0;
+ $('#next').textContent=k<0?'← Back To Home':['↓','A Day With X0 ↓','The Value Of Time ↓','Explore The Films ↓','After Hours ↓','Open The Book ↓'][k];
+ stage.scrollTop=0;
+ if(!offline && location.hash!=='#'+key) history.pushState(null,'','#'+key);
+}
+function step(d){
+ const k=order.indexOf(current);
+ if(k<0)return;
+ if(k===5&&d>0)return go('quotes');
+ if(order[k+d])go(order[k+d])
+}
+$('#next').onclick=()=>order.includes(current)?step(1):go('home');
+$('#prev').onclick=()=>step(-1);
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-go]');
+ if(target){go(target.dataset.go);return}
+ const a=e.target.closest('a');if(!a)return;
+ const path=a.getAttribute('href');
+ if(path.startsWith('/uses/')||path==='/examples/'){e.preventDefault();go(path==='/examples/'?'examples':path.split('/')[2])}
+});
+let lastMove=0,total=0;
+stage.addEventListener('wheel',e=>{
+ if(!order.includes(current)||e.ctrlKey||e.target.closest('textarea,input')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ const d=Math.sign(e.deltaY);
+ if((d>0&&stage.scrollHeight-stage.clientHeight-stage.scrollTop>2)||(d<0&&stage.scrollTop>1))return;
+ if(current==='books'&&d>0&&e.target.closest('[data-go="team"]')){go('team');return}
+ const t=performance.now();if(t-lastMove>240)total=0;
+ lastMove=t;total+=Math.abs(e.deltaY);
+ if(total>=25&&total-Math.abs(e.deltaY)<25)step(d);
+},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,textarea'))return;
+ if(e.key==='Escape')go('home');
+ if(e.key==='ArrowRight')$('#after')?.click();
+ if(e.key==='ArrowLeft')$('#before')?.click();
+ if(['ArrowDown','ArrowUp'].includes(e.key)&&order.includes(current)&&stage.scrollHeight<=stage.clientHeight+1){e.preventDefault();step(e.key==='ArrowDown'?1:-1)}
+});
+let touch;
+stage.addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true});
+stage.addEventListener('touchend',e=>{
+ if(!touch||e.target.closest('input,textarea')||stage.scrollHeight>stage.clientHeight+2)return;
+ const p=e.changedTouches[0],dy=touch.clientY-p.clientY;
+ if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(touch.clientX-p.clientX))step(Math.sign(dy))
+},{passive:true});
+const route=()=>{const key=location.hash.slice(1);go([...order,'team','quotes','index','examples','download','about',...uses.map(u=>u.slug)].includes(key)?key:'home')};
+if(offline)go('home');else{addEventListener('popstate',route);route()}
+</script></body></html>
