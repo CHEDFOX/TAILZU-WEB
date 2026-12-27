@@ -16,10 +16,38 @@ export function initOpening({card,run,box,ty,ask,initJoin,clips}){
   const image=source.querySelector(".f-right");
   const portrait=image.querySelector("video");
   const pen=opening.querySelector(".ink video");
+  // Keep the About template and its submission handler intact.
+  contact.querySelector("h2").innerHTML='What Would You <span>Hand Off?</span>';
+  contact.querySelector(".f-say p").textContent="Tell Us About A Task That Keeps Taking Up Your Day.";
+  contact.querySelector("#joinsay").textContent="Talk To The Team";
+  const ink=pen.parentElement;
+  ink.insertAdjacentHTML("beforeend",`
+    <svg class="pen-line" width="0" height="0" viewBox="0 0 500 500" aria-hidden="true" fill="none">
+      <path pathLength="1" d="M 76 281 C 4 329 51 233 185 145 S 460 3 444 82 C 436 119 356 157 299 147"/>
+    </svg>`);
+  // One stroke per loop. Follow the actual film clock through pause and resume.
+  const stroke=ink.querySelector(".pen-line path");
+  function trace(){
+    const progress=pen.currentTime/pen.duration;
+    if(!Number.isFinite(progress)) return;
+    stroke.style.strokeDashoffset=String(1-Math.min(1,progress*2.4));
+    stroke.style.opacity=String(Math.min(1,(1-progress)*4));
+  }
+  if("requestVideoFrameCallback" in pen){
+    pen.requestVideoFrameCallback(function frame(){
+      trace();
+      pen.requestVideoFrameCallback(frame);
+    });
+  }else pen.addEventListener("timeupdate",trace);
+
   pen.poster=pen.dataset.poster;
+  for(const film of [pen,portrait]){
+    film.loop=true;
+    film.muted=true;
+    film.playsInline=true;
+  }
   portrait.autoplay=false;
   portrait.preload=saveData || reduced.matches ? "none" : "metadata";
-  portrait.muted=true;
   opening.querySelector(".greeting").append(contact);
   opening.querySelector(".ink").append(image);
   // Resolve the relative clip URL in the page, outside the inert template.
@@ -39,6 +67,7 @@ export function initOpening({card,run,box,ty,ask,initJoin,clips}){
   }
   function sync(){
     const stop=reduced.matches || saveData || document.hidden || menu.open;
+    ink.classList.toggle("film-stopped",stop);
     const showingForm=page>=1;
     if(!started){
       if(stop || showingForm){
