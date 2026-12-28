@@ -63,12 +63,12 @@ A stale hash stops that block outright: a stale script hash is a blank page.
 Every page's title, summary and shared-link card come from `js/pages/places.js`;
 `scripts/pages.mjs` writes them into the HTML. What X0 Bot is, as structured
 data, stands between `FACTS` markers in `index.html`. The backend writes none of
-it (its `sync-site.mts` was for the page before this one).
-The words are drawn by script; a crawler that runs none reads the head and
+it. `scripts/pages.mjs` also puts the day's moments into `/day` as plain words.
+The rest is drawn by script; a crawler that runs none reads the head and
 the `<noscript>` block. `pages.xml` lists the site's own pages, `sitemap.xml`
 the backend's.
 
-`/languages`, `/languages/<name>`, `/faq`, `/ai-keyboard*`, `/voice-typing*`,
+`/languages`, `/languages/<name>`, `/faq`, `/ai-assistant`, `/ai-keyboard*`, `/voice-typing*`,
 `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are the backend's (src/seo),
 served through the rewrites and canonical here. `/privacy`, `/terms`,
 `/pricing` and `/download` are served by the backend too, at these paths

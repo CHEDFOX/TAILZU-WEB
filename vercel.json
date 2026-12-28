@@ -39,6 +39,7 @@
     { "source": "/languages", "destination": "https://api.x0bot.com/languages" },
     { "source": "/languages/:slug", "destination": "https://api.x0bot.com/languages/:slug" },
     { "source": "/faq", "destination": "https://api.x0bot.com/faq" },
+    { "source": "/ai-assistant", "destination": "https://api.x0bot.com/ai-assistant" },
     { "source": "/ai-keyboard", "destination": "https://api.x0bot.com/ai-keyboard" },
     { "source": "/ai-keyboard/:device(android|iphone)", "destination": "https://api.x0bot.com/ai-keyboard/:device" },
     { "source": "/voice-typing", "destination": "https://api.x0bot.com/voice-typing" },

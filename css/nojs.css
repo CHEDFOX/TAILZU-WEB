@@ -25,8 +25,17 @@ footer {
   line-height: 1;
   margin-bottom: 24px;
 }
+.nojs h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 28px 0 0;
+}
 .nojs p {
   margin: 12px 0;
+}
+.nojs h2 + p {
+  margin-top: 4px;
 }
 .nojs ul {
   margin-top: 28px;

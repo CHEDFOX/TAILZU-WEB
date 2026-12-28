@@ -15,8 +15,11 @@
   --spring: cubic-bezier(0.2, 1.7, 0.4, 1);
   --flow: cubic-bezier(0.45, 0, 0.14, 1);
 }
+/* a window tall from the start, so the foot does not show at the top until the page is drawn */
 main {
   position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   background: #fff;
 }
 * {
