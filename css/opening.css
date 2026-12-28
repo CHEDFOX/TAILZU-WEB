@@ -1,0 +1,202 @@
+/* Two looping films share the opening frame. */
+.showcase:has(.opening){
+  --gutter:max(5.4vw,(100vw - 1392px)/2);
+  --step-distance:36px;
+}
+.opening{
+  --bottom:clamp(24px,7dvh,84px);
+  --clear:var(--pause) ease-in-out;
+  --arrive:.48s cubic-bezier(.24,.6,.28,1);
+  --fit:.58s;
+  --pause:.34s;
+  min-height:100svh;min-height:100dvh;
+  display:grid;place-items:center;
+  padding:var(--bar) var(--gutter) var(--bottom)
+}
+.diptych{
+  --gap:clamp(14px,1.4vw,24px);
+  --max-row:calc((100dvh - var(--bar) - var(--bottom))*2 + var(--gap));
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);
+  width:min(100%,var(--max-row));
+}
+.greeting,.ink{
+  position:relative;aspect-ratio:1;isolation:isolate;overflow:hidden;
+  border-radius:clamp(16px,1.45vw,25px);container-type:size;
+}
+/* Keep the original white card and its film styles from home.css. */
+.greeting{
+  background:var(--white);color:#121212;
+  box-shadow:0 0 0 1px rgba(22,20,15,.08),0 40px 80px -50px rgba(22,20,15,.45)
+}
+.opening-film{
+  position:absolute;inset:50% 0 auto;translate:0 -50%;aspect-ratio:16/9;
+  --sans:X0Sans,"Instrument Sans",system-ui,sans-serif;
+  font-family:var(--sans);letter-spacing:normal
+}
+.opening-film .card{
+  width:100%;border-radius:0;box-shadow:none;overflow:visible;
+  pointer-events:none;user-select:none
+}
+.opening-film .typebox.still,.opening-film .typebox.still .send{transition:none}
+.opening-film .typebox.still .caret{animation:none}
+.ink{background:#0a0a0a}
+.ink > video{display:block;width:100%;height:100%;object-fit:cover}
+/* The shared edge moves while the frame height and camera stay fixed. */
+@media (aspect-ratio > 9/10){
+  .opening{container-type:inline-size;grid-template-columns:minmax(0,1fr)}
+  .diptych{
+    --rest:min(100cqw,var(--max-row));
+    width:var(--rest);
+    height:calc((var(--rest) - var(--gap)) / 2);
+    grid-template-columns:1fr 1fr
+  }
+  .show-contact .diptych{grid-template-columns:1.3fr .7fr}
+  .greeting,.ink{min-width:0;aspect-ratio:auto}
+  .opening-film{inset:50% auto auto 50%;width:100cqh;translate:-50% -50%}
+  .ink > video{
+    position:absolute;right:0;top:50%;translate:0 -50%;
+    width:min(100%,110cqh);height:auto;aspect-ratio:1
+  }
+}
+@media (aspect-ratio > 9/10) and (prefers-reduced-motion:no-preference){
+  .diptych{
+    --slide:var(--fit) cubic-bezier(.22,.78,.2,1);
+    --leave:70ms;
+    transition:width var(--slide) var(--leave),grid-template-columns var(--slide) var(--leave),opacity var(--pair-fade)
+  }
+  .show-contact .diptych{
+    --slide:var(--fit) cubic-bezier(.35,.02,.2,1);
+    --leave:0s
+  }
+  @media (hover:hover) and (pointer:fine){
+    .opening:not(.show-contact) .diptych:has(> :hover),.keep-wide .diptych{
+      --leave:0s;
+      width:min(95vw,calc(var(--rest) * 1.2))
+    }
+    .opening:not(.show-contact) .diptych:has(> .greeting:hover){grid-template-columns:1.3fr .7fr}
+    .opening:not(.show-contact) .diptych:has(> .ink:hover){grid-template-columns:.7fr 1.3fr}
+    .greeting:hover .opening-film{scale:1.16}
+    .diptych:has(> .ink:hover) .opening-film{scale:.74}
+  }
+}
+@media (orientation:portrait) and (max-aspect-ratio:9/10){
+  .opening{--bottom:max(34px,env(safe-area-inset-bottom))}
+  .diptych{
+    --gap:12px;
+    --height:min(100vw - 2 * var(--gutter),max(160px,(100dvh - var(--bar) - var(--gap) - var(--bottom))/2));
+    width:min(100%,max(292px,var(--height)));grid-template-columns:minmax(0,1fr)
+  }
+  .greeting,.ink{aspect-ratio:auto}
+  .greeting{height:max(288px,var(--height))}
+  .ink{height:calc(2 * var(--height) - max(288px,var(--height)))}
+}
+
+/* A short native scroll changes the contents inside both fixed frames. */
+.ink .f-right{position:absolute;inset:0;opacity:0;pointer-events:none;background:#0a0a0a}
+.ink .f-right video{display:block;object-position:30% 44%}
+.show-contact .ink .f-right{opacity:1}
+.show-contact .ink > video{opacity:0}
+main:has(> .opening){overflow-anchor:none}
+main:has(> .opening)::after{content:"";display:block;height:calc(4 * var(--step-distance))}
+.opening{position:sticky;top:0}
+.opening-step{
+  position:absolute;bottom:0;left:50%;translate:-50% 0;
+  width:44px;height:var(--bottom);display:grid;place-items:center;padding:0;
+  border:0;background:none;color:#797979;cursor:pointer
+}
+.opening-step:hover,.opening-step:focus-visible{color:var(--ink)}
+.opening-step span{display:none}
+.show-films .opening-step{width:auto;display:flex;align-items:center;gap:8px;font:480 13px/1 var(--sans);color:#585859;white-space:nowrap}
+.show-films .opening-step span{display:block}
+.show-films .opening-step svg{width:16px}
+.show-journal .opening-step svg{rotate:180deg}
+.greeting .f-left{
+  position:absolute;inset:0;overflow:auto;align-content:safe center;
+  grid-template-columns:minmax(0,1fr);max-width:704px;margin:auto;
+  padding:min(8cqw,8cqh,52px);gap:clamp(12px,5cqh,34px);
+  opacity:0;filter:blur(7px);pointer-events:none
+}
+.show-contact .opening-film{opacity:0;filter:blur(8px)}
+.show-contact .f-left{opacity:1;filter:none;pointer-events:auto}
+.greeting .f-say h2{
+  font:550 clamp(30px,min(10.1cqw,10.1cqh),65px)/1.05 var(--sans);
+  letter-spacing:-.063em
+}
+.greeting .f-say p{
+  max-width:46ch;margin-top:clamp(9px,2.8cqh,19px);color:#555;
+  font:400 clamp(13px,2.9cqh,17px)/1.48 var(--sans);letter-spacing:-.012em
+}
+.greeting .join{
+  grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;
+  border:0;border-radius:0;background:none;padding:0;gap:0 min(5cqw,28px)
+}
+.greeting .fld{border-color:#d2d2d2}
+.greeting .fld:focus-within{border-color:var(--ink);box-shadow:0 1px var(--ink)}
+.greeting .fld :focus-visible{outline:none}
+.greeting .fld span{
+  font:450 clamp(14px,2.8cqh,17px)/1 var(--sans);letter-spacing:-.018em;
+  color:#565656;text-transform:none
+}
+.greeting .fld :is(input,textarea){font-size:16px;color:var(--ink)}
+.greeting .fld :is(input,textarea):-webkit-autofill{-webkit-text-fill-color:var(--ink)}
+.greeting .fld:focus-within span,.greeting .fld :not(:placeholder-shown) + span{color:var(--ink)}
+.greeting .fld :not(:placeholder-shown) + span{transition:none}
+.greeting .fld textarea{height:clamp(56px,14cqh,94px)}
+.greeting .join-foot{margin-top:clamp(14px,4cqh,26px)}
+.greeting .join-foot p{color:#666;letter-spacing:-.01em}
+.greeting .join-foot .bad{color:#a82a1e}
+.greeting .join button{
+  font:550 15px/1 var(--sans);letter-spacing:-.02em;text-transform:none;
+  color:var(--ink);gap:12px;min-height:42px
+}
+.greeting .join button i{background:var(--ink);color:#fff;font-size:19px}
+@container (height < 440px){
+  .greeting .f-left{padding:min(6cqh,6cqw);gap:2cqh}
+  .greeting .f-say p{font-size:13px;line-height:1.35;margin-top:8px}
+  .greeting .fld{padding-top:17px}
+  .greeting .fld span{top:22px;font-size:14px}
+  .greeting .fld:focus-within span,.greeting .fld :not(:placeholder-shown) + span{translate:0 -18px}
+  .greeting .fld :is(input,textarea){padding:4px 0 6px}
+  .greeting .fld textarea{height:12cqh;min-height:40px}
+  .greeting .join-foot{margin-top:10px;gap:10px}
+  .greeting .join-foot p{font-size:12px}
+  .greeting .join button i{width:34px;height:34px}
+}
+@container (height <= 305px){
+  .greeting .f-left{padding:13px 18px;gap:4px}
+  .greeting .f-say h2{font-size:27px}
+  .greeting .f-say p{font-size:12.5px;line-height:1.3;margin-top:6px}
+  .greeting .join-foot{margin-top:6px}
+  .greeting .join button{min-height:34px;gap:8px;font-size:14px}
+}
+/* Set the final line length before fading in, so copy never rewraps mid-dissolve. */
+@media (aspect-ratio > 9/10){
+  .greeting .f-left{
+    left:50%;right:auto;translate:-50% 0;width:130cqh;
+    padding-inline:min(8cqh,52px)
+  }
+  .greeting .f-say h2{font-size:clamp(27px,10.1cqh,65px)}
+  .greeting .join{column-gap:min(5cqh,28px)}
+}
+@media (orientation:portrait) and (max-aspect-ratio:9/10){
+  .show-contact .diptych{width:min(100%,max(390px,var(--height)))}
+  .opening-step{height:34px}
+  .opening-step svg{width:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  @media (max-aspect-ratio:9/10){
+    .diptych{transition:width var(--fit) cubic-bezier(.35,.02,.2,1),opacity var(--pair-fade)}
+  }
+  /* Clear the old layer before revealing its replacement in the resized frame. */
+  .diptych{--pair-fade:var(--arrive) var(--pause)}
+  .opening:is(.show-films,.show-journal) .diptych{--pair-fade:var(--clear)}
+  .opening-step svg{transition:rotate .65s cubic-bezier(.22,.7,.22,1)}
+  .greeting .opening-film,.greeting .f-left,.ink > video,.ink .f-right{
+    --fade:var(--clear);
+    transition:opacity var(--fade),filter var(--fade),scale var(--slide,.58s ease) var(--leave,0s)
+  }
+  .opening:not(.show-contact) :is(.opening-film,.ink > video),
+  .show-contact :is(.greeting .f-left,.ink .f-right){
+    --fade:var(--arrive) calc(var(--fit) + var(--leave,0s))
+  }
+}

@@ -171,6 +171,11 @@ function fileLocations() {
     ];
     return `    # vercel.json: headers for ${f.source}\n    ${loc} {\n${lines.join("\n")}\n    }`;
   }));
+  out.push(`    # Static walkthroughs are directory indexes on both hosts.
+    location ~ ^/uses/([a-z-]+)/?$ {
+${addHeaders(GLOBAL, P)}
+        try_files /uses/$1/index.html =404;
+    }`);
   out.push(...PAGES.map((f) => `    # vercel.json: cleanUrls, ${f} is served at ${cleanOf(f)}\n    location = ${f} {\n${addHeaders(GLOBAL, P)}\n${P}return 308 ${cleanOf(f)}$is_args$args;\n    }`));
   out.push(`    # every other file: the headers for every path, and Vercel's default caching\n    location / {\n${addHeaders(GLOBAL, P)}\n${addHeaders([{ key: "Cache-Control", value: DEFAULT_CACHE }], P)}\n${P}try_files ${TRY} =404;\n    }`);
   return out.join("\n\n");

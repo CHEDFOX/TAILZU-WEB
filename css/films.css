@@ -1,0 +1,108 @@
+/* The poster, looping video and expanded cut share a grade. */
+[data-cut=travel]{--grade:brightness(.88) contrast(1.1) saturate(.97);--wash:#27223b2e;--lettering:#ffda8e}
+[data-cut=writing]{--grade:brightness(.8) contrast(1.1) saturate(.9);--wash:#08263233;--lettering:#ffdb73}
+[data-cut=shore]{--grade:brightness(.84) contrast(1.13) saturate(.98);--wash:#18293c3c;--lettering:#ffd9b1}
+[data-cut=vision]{--grade:brightness(.92) contrast(1.07) saturate(.9);--wash:#07183325;--lettering:#bdefff}
+[data-cut=space]{--grade:brightness(.85) contrast(1.09) saturate(.78);--wash:#07173238;--lettering:#bcf4eb}
+[data-cut] video{filter:var(--grade)}
+.shot,.feature-shot[data-cut]{container-type:size}
+.shot:before,.feature-shot[data-cut]:before{
+  content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
+  background:
+    linear-gradient(transparent 54%,var(--shade,transparent)),
+    radial-gradient(ellipse at 50% 45%,transparent 34%,#0308194d 100%),
+    linear-gradient(to bottom,#0a102644,transparent 56%),var(--wash);
+}
+.shot[data-place=center]{--shade:#060508d6}
+.shot:after,.feature-shot[data-cut]:after{
+  content:"";position:absolute;z-index:3;inset:0;
+  background-image:url(/media/titles/grain.svg);
+  opacity:.08;mix-blend-mode:soft-light;pointer-events:none;
+}
+.feature-shot[data-cut=travel] .scene{object-position:50% 50%}
+.feature-shot[data-cut=writing] .scene{object-position:50% 62%}
+[data-feature=film] .reel video{filter:brightness(.9) saturate(.86)}
+.feature-shot[data-cut] #sceneToggle{z-index:4}
+
+.film-title{
+  pointer-events:none;position:absolute;z-index:2;display:block;
+  left:var(--axis,50%);top:var(--high,25%);translate:-50% -50%;
+  width:var(--size,80%);height:auto;user-select:none;
+  filter:drop-shadow(0 2px 10px #08080c2a);
+}
+[data-cut=travel] .film-title{--size:min(83cqw,clamp(91cqh,61cqw,115cqh));--high:22%}
+[data-cut=writing] .film-title{--size:min(82cqw,54cqh);--high:34%}
+/* Slide into the open sky as the narrow poster expands to widescreen. */
+[data-cut=shore] .film-title{
+  --size:min(78cqw,clamp(48cqh,38cqw,72cqh));
+  --axis:clamp(50cqw,150cqw - 90cqh,72cqw);
+  --high:clamp(10cqh,80cqw - 72cqh,29cqh);
+}
+[data-cut=vision] .film-title{--size:min(76cqw,97cqh);--high:23%}
+[data-cut=space] .film-title{--size:min(83cqw,100cqh);--high:54%}
+/* Keep the lettering clear of the stacked caption and action. */
+@media (orientation:portrait),(max-aspect-ratio:7/5) and (min-height:661px) {
+  .shot[data-cut=space] .film-title{--high:24%}
+}
+@media (max-height:460px) and (orientation:landscape) {
+  .shot[data-cut=space] .film-title{--high:53%}
+}
+/* Keep the cat's path clear. Use the open water beside the figures in
+   widescreen and fade the sand into space for the caption in portrait. */
+.showcase .shot[data-cut=shore]{background-color:#212631}
+@container reel (width > 520px) and (height > 265px){
+  .shot[data-cut=shore][data-place=center] .film-title{--axis:75%;--high:30%;--size:min(38cqw,78cqh)}
+  .shot[data-cut=shore][data-place=center] video{object-position:63% 41%}
+  .shot[data-cut=shore][data-place=center]:before{
+    background:linear-gradient(105deg,transparent 40%,#041126a8 90%),linear-gradient(transparent 40%,#090f1a70),var(--wash)
+  }
+  .subtitle[data-cut=shore]{top:50%;bottom:auto;left:50%;width:50cqw}
+  .subtitle[data-cut=shore] .request em{display:block}
+}
+@container reel (width <= 520px) and ((height > 265px) or (aspect-ratio < 6/5)){
+  .shot[data-cut=shore][data-place=center] video{
+    height:clamp(68%,100% - 75px,83%);object-position:50% 70%;
+    mask-image:linear-gradient(black 78%,transparent)
+  }
+  .shot[data-cut=shore][data-place=center] .film-title{--axis:50%;--high:7%;--size:min(66cqw,39cqh)}
+}
+/* The cat starts indoors in the longer version of Low Tide. */
+.feature-shot[data-cut=shore] .film-title{--high:18%;--axis:60%;--size:min(65cqw,73cqh)}
+@container (max-aspect-ratio:1/4){
+  .shot .film-title{opacity:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .film-title{transition:opacity .25s}
+  .shot.entering .film-title{
+    animation:var(--reveal,focus-title) 1.18s cubic-bezier(.21,.62,.23,1) backwards;
+  }
+  .shot[data-cut=writing]{--reveal:paint-title}
+  .shot[data-cut=shore]{--reveal:rise-title}
+  .shot[data-cut=vision]{--reveal:scan-title}
+  .shot[data-cut=space]{--reveal:orbit-title}
+  @keyframes focus-title{
+    from{opacity:.28;transform:scale(1.075);filter:blur(5px)}
+    55%{opacity:1}
+    to{transform:none}
+  }
+  @keyframes paint-title{
+    0%,17%{clip-path:polygon(0 0,0 0,0 0,0 0,0 0,0 0)}
+    54%{clip-path:polygon(0 0,100% 0,100% 25%,23% 47%,23% 61%,0 61%)}
+    to{clip-path:polygon(0 0,100% 0,100% 100%,23% 100%,23% 100%,0 100%)}
+  }
+  @keyframes rise-title{
+    from,20%{transform:translateY(45%);opacity:0}
+    to{transform:none;opacity:1}
+  }
+  @keyframes scan-title{
+    from,15%{opacity:0;clip-path:inset(47% 0);transform:scaleX(1.14)}
+    45%{opacity:.85;clip-path:inset(32% 0)}
+    to{opacity:1;clip-path:inset(0);transform:none}
+  }
+  @keyframes orbit-title{
+    from,15%{opacity:0;transform:translateX(-7%) skewX(-10deg)}
+    to{opacity:1;transform:none}
+  }
+}
+
+.shot[data-cut=vision] video,#moment[data-cut=vision] video{object-position:29% center}
