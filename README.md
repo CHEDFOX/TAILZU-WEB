@@ -30,7 +30,8 @@ swipe or one arrow key goes to the next whole screen.
   beside a hand that turns a pen. The whole block is the way in, and grows into the page behind it. One scroll down is
   *Around town* (`/#town`): a short story in a 3D town. It is Mia's birthday, you forgot, and there are twelve hours to put
   it right: the cake, the table, a wrong time, when to leave, and "happy birthday" in Italian. Large blocks in the town turn
-  to show each answer, and what is sorted is kept in a row under the words. Then how it ends, the download, and the way to
+  to show each answer; the words under it stay short and small, with a small block filled for each thing sorted, and it ends in white
+  fireworks. Then how it ends, the download, and the way to
   the day.
 - **A day with X0** (`/day`). Eleven moments of one day on one screen that turns from phone to computer and back. At ten
   past twelve X0 tidies a desktop: scroll through the five things you say, press one, or just watch. It stops and asks before

@@ -89,7 +89,7 @@ function still(cv, id) {
     W = 1600 * k,
     H = 1000 * k,
     x = (w - W) / 2 - (tall ? (fx - 0.5) * W : 0),
-    y = tall ? h * 0.8 - H : 0;
+    y = tall ? h * 0.88 - H : 0;
   g.fillStyle = tone;
   g.fillRect(0, 0, w, h);
   if (im.complete && im.width) {

@@ -1,11 +1,11 @@
 /* Around town: it is Mia's birthday, you forgot, and there are twelve hours to put it right.
-   Each stop is the next thing that could still go wrong. The town shows it, the words stand on the ground in front, and what is sorted is kept in a row of blocks. */
+   Each stop is the next thing that could still go wrong. The town shows it, a few small words stand on the ground in front, and a small block is filled for each thing that is sorted. */
 import { $, ss, cl, calm, env, picture, size, bars } from "../common.js";
 import { to as addr } from "../where.js";
 import { DAY } from "./places.js";
 
 /* id: the still for browsers without 3D; stop: where the camera rests; turn: how far along the street the answer comes; sign: which blocks, and which of their faces
-   asks and which answers; then: what X0 says, line by line; flip: after how many of those lines the blocks turn (0: before the first); kept: what goes in the row */
+   asks and which answers; then: what X0 says, line by line; flip: after how many of those lines the blocks turn (0: before the first); kept: what the small block says to a screen reader */
 const STORY = [
   {
     id: "cake",
@@ -13,8 +13,8 @@ const STORY = [
     turn: 1.34,
     sign: "roof",
     ask: 0,
-    you: "It’s Mia’s birthday. I forgot.",
-    then: ["You have twelve hours. The bakery can make her lemon cake by noon. Order it?"],
+    you: "I forgot Mia’s birthday.",
+    then: ["Shall I order her cake?"],
     kept: "a cake",
   },
   {
@@ -23,16 +23,16 @@ const STORY = [
     turn: 2.47,
     sign: "hotel",
     ask: 0,
-    you: "Yes. And a table for two at nine, by the lake.",
-    then: ["The hotel was full. I asked nicely. They’ll put one on the pier."],
+    you: "Yes. And a table at nine.",
+    then: ["The hotel was full. I asked nicely."],
     kept: "a table",
   },
   {
     id: "time",
     stop: 3.815,
     turn: 3.6,
-    you: "They sent a confirmation. Is it right?",
-    then: ["No. It says 8:00, you said 9:00. I wrote back. It’s fixed."],
+    you: "Is the booking right?",
+    then: ["No, it said 8:00. Fixed."],
     kept: "9:00",
   },
   {
@@ -41,8 +41,8 @@ const STORY = [
     turn: 4.4,
     sign: "lake",
     ask: 0,
-    you: "I’m still at work. When do I leave?",
-    then: ["Now. It’s 22 minutes by the lake road. The cake is already there."],
+    you: "When do I leave?",
+    then: ["Mia is there. So is the cake."],
     kept: "on time",
   },
   {
@@ -51,8 +51,8 @@ const STORY = [
     turn: 5.3,
     sign: "lake",
     ask: 2,
-    you: "She grew up in Italy. Say happy birthday for me.",
-    then: [bars + "Tanti auguri, Mia.", "Next year I’ll tell you two weeks before."],
+    you: "Say happy birthday in Italian.",
+    then: [bars + "Tanti auguri, Mia.", "I’ll remind you next year."],
     flip: 1,
     kept: "next year",
   },
@@ -60,12 +60,12 @@ const STORY = [
 /* when each set of blocks is built, as the camera comes near */
 const BUILT = { roof: [0.98, 1.12], hotel: [1.82, 2.12], lake: [4.0, 4.2] };
 
-/* What is being said: the question stands large, and steps up and back when the answer comes. */
+/* What is being said: what you say, and under it what X0 answers. */
 function talk(box) {
   const put = (cls, who, html) => {
     const p = document.createElement("p");
     p.className = cls;
-    p.innerHTML = `<b>${who}</b>${html}`;
+    p.innerHTML = `<b>${who}</b><span>${html}</span>`;
     box.append(p);
     return p;
   };
@@ -84,7 +84,7 @@ function talk(box) {
       asked = put("asked", "You", html);
     },
     say(html) {
-      asked?.classList.add("small");
+      asked?.classList.add("was");
       drop(found);
       found = put("found", "X0", html);
     },
@@ -97,12 +97,12 @@ function talk(box) {
 
 /** root: where the street goes; end: how it ends; go(): the pager. */
 export function aroundTown(root, end, go, get) {
-  root.innerHTML = `<div id="stage"><canvas id="town" aria-hidden="true"></canvas><h2 class="sr">Around town: you forgot a birthday</h2><div class="said" role="status"></div><nav id="clues" aria-label="What is sorted"></nav></div><div id="beats"></div>`;
+  root.innerHTML = `<div id="stage"><canvas id="town" aria-hidden="true"></canvas><h2 class="sr">Around town: you forgot a birthday</h2><div class="said" role="status"></div><nav id="sorted" aria-label="What is sorted"></nav></div><div id="beats"></div>`;
   end.innerHTML = `<section class="closed dark" data-stop><h2>Nobody has to know you forgot.</h2><p>X0 is one assistant on your phone and your computer. Say it, and it’s done.</p><p class="after">${get}<a href="${addr(DAY.id)}">See a whole day with X0</a></p></section>`;
   const stage = $("#stage", root),
     canvas = $("#town", root),
     beats = $("#beats", root),
-    row = $("#clues", root),
+    row = $("#sorted", root),
     words = talk($(".said", root)),
     roll = {},
     found = new Set();
@@ -113,7 +113,7 @@ export function aroundTown(root, end, go, get) {
     beats.append(q.beat);
     q.tab = document.createElement("button");
     q.tab.type = "button";
-    q.tab.innerHTML = `<i><u>?</u><u>${q.kept}</u></i>`;
+    q.tab.innerHTML = "<i></i>";
     q.tab.addEventListener("click", () => go().to(q.beat));
     row.append(q.tab);
   }
@@ -129,7 +129,8 @@ export function aroundTown(root, end, go, get) {
     time = 0,
     seenAt = 0,
     voice = 0,
-    glow = 0;
+    glow = 0,
+    party = 0;
 
   const turn = (id, to, now, quick) => {
     const r = (roll[id] ||= { from: 0, to: 0, t0: -9 });
@@ -211,7 +212,7 @@ export function aroundTown(root, end, go, get) {
       if (calm) S = q.stop;
       /* the answer: far enough down the street, or riding back up it nearly there, and not before you could read the question */
       const there = calm || (ride.from > ride.to ? ride.u > 0.8 : S >= q.turn - 0.002) || ride.u >= 1;
-      if (!turned && there && (calm || now - saidAt > (at ? 2.6 : 3.9))) {
+      if (!turned && there && (calm || now - saidAt > (at ? 2.1 : 2.8))) {
         turned = now;
         if (!q.flip) {
           flip(now);
@@ -224,10 +225,14 @@ export function aroundTown(root, end, go, get) {
         if (said === q.flip) flip(now);
         if (said === q.then.length) keep(at);
       }
-      /* the last stop: the windows move with X0's voice, then the candles are lit, and every window in town after them */
+      /* the last stop: the windows move with X0's voice, then the candles are lit, every window in town after them, and up go the fireworks */
       const end = q.id === "say";
       voice += ((end && said === 1 ? 1 : 0) - voice) * (1 - Math.exp(-dt * 6));
       glow = end && said > 1 ? (calm ? 1 : cl(glow + dt / 3.4)) : cl(glow - dt * 2);
+      if (!glow) party = 0;
+      else if (end && !party) party = now + 0.5;
+      /* on a wide window the towers fill the sky: step back and leave it to the fireworks */
+      const open = !party ? 0 : calm ? 1 : ss(-0.4, 2.4, now - party);
       const signs = {};
       for (const id in BUILT) {
         const r = roll[id] || { from: 0, to: 0, t0: -9 },
@@ -242,8 +247,9 @@ export function aroundTown(root, end, go, get) {
         signs,
         say: voice,
         glow,
-        lift: low() ? -0.1 : W ? -0.12 : -0.03,
-        room: low() ? 1.3 : W ? 1.13 : 1.04,
+        party: !party ? 0 : calm ? 1.62 : now - party,
+        lift: low() ? -0.11 + open * 0.05 : W ? -0.06 + open * 0.15 : 0.12,
+        room: low() ? 1.2 + open * 0.3 : W ? 1.06 + open * 0.46 : 1.02,
       });
       stage.classList.toggle("night", last.dark);
       const v = Math.round(cl(last.bg) * 255);
@@ -259,6 +265,7 @@ export function aroundTown(root, end, go, get) {
       S: +S.toFixed(3),
       u: +(ride?.u || 0).toFixed(2),
       turned: !!turned,
+      party: !!party,
       said,
       found: [...found].sort().join(""),
       faces: Object.fromEntries(Object.entries(roll).map(([k, r]) => [k, r.to])),

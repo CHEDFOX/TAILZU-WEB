@@ -532,6 +532,15 @@ function build() {
     return m;
   });
   W.signs = buildSigns(S);
+  /* the fireworks: every spark and the short tail behind it */
+  W.sparks = new InstancedMesh(
+    new CircleGeometry(1, 8),
+    new MeshBasicMaterial({ transparent: true, blending: 2, fog: false, toneMapped: false, depthWrite: false }),
+    SHOW.length * SPARKS * TAIL,
+  );
+  W.sparks.frustumCulled = false;
+  W.sparks.setColorAt(0, new Color(1, 1, 1));
+  S.add(W.sparks);
   /* the sun */
   W.disc = new Mesh(new CircleGeometry(5, 64), new MeshBasicMaterial({ color: 0xffffff, fog: false, toneMapped: false }));
   S.add(W.disc);
@@ -606,6 +615,79 @@ const M = new Matrix4(),
   CO = new Color(),
   LOOK = new Vector3();
 
+/* The fireworks. Each: when it goes up, where it opens (across and up the window, -1 to 1; then the same on a tall one) and how big. The round starts again after ROUND seconds. */
+const SHOW = [
+    [0, -0.46, 0.52, -0.35, 0.5, 1],
+    [0.55, 0.42, 0.6, 0.42, 0.66, 1.15],
+    [1.25, -0.04, 0.66, -0.05, 0.38, 0.85],
+    [1.7, -0.76, 0.6, -0.5, 0.74, 0.75],
+    [2.6, 0.74, 0.54, 0.55, 0.42, 0.9],
+    [3.3, -0.2, 0.56, 0.05, 0.6, 1.25],
+    [4.3, 0.34, 0.5, -0.45, 0.4, 0.9],
+  ],
+  ROUND = 5.6,
+  RISE = 0.7, // seconds on the way up
+  LIFE = 1.9, // and seconds open
+  SPARKS = 58,
+  TAIL = 5,
+  FAR = -12; // how far back they are: behind the blocks, in front of the towers
+/* where a point of the window lies on that plane */
+const through = (C, x, y) => {
+  P3.set(x, y, 0.5).unproject(C).sub(C.position);
+  const k = (FAR - C.position.z) / P3.z;
+  return [C.position.x + P3.x * k, C.position.y + P3.y * k];
+};
+/** p: seconds since the first went up; returns how much light they throw on the town just now, 0 to 1 */
+function fireworks(C, asp, p) {
+  let n = 0,
+    flash = 0;
+  const mid = through(C, 0, 0),
+    half = through(C, 0, 1)[1] - mid[1],
+    tall = asp < 1.05,
+    dot = (x, y, r, light) => {
+      M.makeScale(r, r, 1).setPosition(x, y, FAR);
+      W.sparks.setMatrixAt(n, M);
+      W.sparks.setColorAt(n++, CO.setScalar(light));
+    };
+  SHOW.forEach(([start, x, y, tx, ty, big], j) => {
+    if (p < start) return;
+    const a = (p - start) % ROUND,
+      [X, Y] = through(C, tall ? tx : x, tall ? ty : y),
+      R = half * Math.min(0.42, asp * 0.42) * big,
+      dotR = half * (tall ? 0.0062 : 0.0082);
+    if (a < RISE) {
+      /* up from behind the houses, slower and slower */
+      for (let k = 0; k < TAIL * 3; k++) {
+        const u = a / RISE - k * 0.022;
+        if (u > 0) dot(X + Math.sin(u * 9 + j) * half * 0.008, mix(mid[1] - half * 0.1, Y, 1 - (1 - u) * (1 - u)), dotR * (1 - k * 0.05), 0.9 * (1 - k / (TAIL * 3)));
+      }
+      return;
+    }
+    const b = a - RISE;
+    if (b > LIFE) return;
+    flash += Math.exp(-b * 5) * big;
+    for (let i = 0; i < SPARKS; i++) {
+      /* evenly over a ball, seen from the front */
+      const h = 1 - (2 * (i + 0.5)) / SPARKS,
+        w = Math.sqrt(1 - h * h),
+        g = i * 2.39996 + j,
+        far = 0.88 + 0.12 * Math.sin(i * 12.9 + j * 3.1),
+        dies = LIFE * (0.72 + 0.28 * Math.abs(Math.sin(i * 7.7 + j)));
+      for (let k = 0; k < TAIL; k++) {
+        const c = b - k * 0.05;
+        if (c <= 0) break;
+        const out = (1 - Math.exp(-3.1 * c)) * R * far,
+          left = cl(1 - b / dies),
+          glint = b > dies * 0.55 ? 0.55 + 0.45 * Math.sin(b * 34 + i * 2.4) : 1;
+        if (left > 0) dot(X + Math.cos(g) * w * out, Y + h * out - c * c * R * 0.17, dotR * (1 - k * 0.15) * (0.55 + 0.45 * left), Math.pow(left, 0.7) * glint * (1 - k / TAIL));
+      }
+    }
+  });
+  W.sparks.count = n;
+  W.sparks.instanceMatrix.needsUpdate = W.sparks.instanceColor.needsUpdate = true;
+  return Math.min(1, flash);
+}
+
 /* the sun goes down just past the end of the blocks, whatever the window */
 const sunBehind = (C, asp, sy) => {
   const p = C.position,
@@ -616,7 +698,7 @@ const sunBehind = (C, asp, sy) => {
   return [p.x + (tx - p.x) * k, p.y + (ty - p.y) * k];
 };
 /* s: how far along the street; o: { t: seconds, rise: 0..1 how far the town has come up, signs, room and lift: how the picture leaves the ground free for words,
-   say: 0..1 X0 is speaking and the windows move with it, glow: 0..1 how many of all the windows are lit } */
+   say: 0..1 X0 is speaking and the windows move with it, glow: 0..1 how many of all the windows are lit, party: seconds of fireworks } */
 export function frame(cv, s, o) {
   const W_ = build();
   if (!W_) return false;
@@ -668,6 +750,12 @@ export function frame(cv, s, o) {
   C.setViewOffset(w, h, 0, -h * (o.lift ?? 0), w, h);
   C.updateProjectionMatrix();
   C.updateMatrixWorld();
+  W.sparks.visible = o.party > 0 && s > 4.9;
+  if (W.sparks.visible) {
+    const f = fireworks(C, asp, o.party);
+    W.hemi.intensity += f * 0.2;
+    W.water.material.color.addScalar(f * 0.035);
+  }
   W.sun.target.position.set(LOOK.x, 0, LOOK.z);
   const low = ss(4.08, 4.6, s);
   W.sun.position.set(LOOK.x + mix(-7, 17, low), mix(15, 3.2, low), LOOK.z + mix(9, -10, low));
@@ -685,6 +773,7 @@ export function frame(cv, s, o) {
   W.road.visible = W.van.visible = W.line.visible = s < 4.6;
   W.road.geometry.setDrawRange(0, Math.floor(160 * cl((o.rise ?? 1) * 1.4)) * 6);
   /* windows: glass by day, lamps by night, a voice you can see, and in the end every lamp in town */
+  const lamp = 1 - 0.42 * ss(0, 1.8, o.party || 0); // they give way to the fireworks
   W.win.forEach((q, j) => {
     q.m.updateMatrixWorld();
     M.multiplyMatrices(q.m.matrixWorld, q.l);
@@ -698,7 +787,7 @@ export function frame(cv, s, o) {
         on = mix(on, q.y < v ? 1 : 0, say);
       }
       if (q.at < glow * 1.02) on = 1;
-      c = mix(c, on ? 1 : 0.035, n);
+      c = mix(c, on ? lamp : 0.035, n);
     }
     CO.setRGB(c, c, c, "srgb");
     W.wins.setColorAt(j, CO);
