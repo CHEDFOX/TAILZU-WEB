@@ -224,6 +224,46 @@ p {
 .step .visor {
   margin-top: 8px;
 }
+/* a step with a stop for each thing in its list: the words stay while the page goes by */
+.step.list {
+  --one: 100vh;
+  --one: 100svh;
+  display: block;
+  position: relative;
+  height: calc(var(--one) * 5);
+  padding: 0;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: var(--one);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 22px;
+  padding-right: 20px;
+}
+.mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: var(--one);
+  pointer-events: none;
+}
+.mark:nth-of-type(2) {
+  top: var(--one);
+}
+.mark:nth-of-type(3) {
+  top: calc(var(--one) * 2);
+}
+.mark:nth-of-type(4) {
+  top: calc(var(--one) * 3);
+}
+.mark:nth-of-type(5) {
+  top: calc(var(--one) * 4);
+}
 .holder {
   grid-area: 1/2;
   position: sticky;
@@ -2960,11 +3000,22 @@ footer a:hover {
     font-size: clamp(58px, 17.5vw, 130px);
   }
   .step.list {
-    padding-top: 8px;
-    gap: 2px;
+    --one: 34vh;
+    --one: calc(100lvh - 66svh);
   }
-  .list > p,
-  .list .visor {
+  .pin {
+    top: 66vh;
+    top: 66svh;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 8px 20px 0;
+  }
+  .mark {
+    scroll-margin-top: 66vh;
+    scroll-margin-top: 66svh;
+  }
+  .pin > p,
+  .pin .visor {
     display: none;
   }
   .step p {
@@ -3364,8 +3415,8 @@ footer a:hover {
   .closed li a {
     font-size: clamp(20px, 4vh, 26px);
   }
-  .list > p,
-  .list .visor {
+  .pin > p,
+  .pin .visor {
     display: none;
   }
   .todo button {

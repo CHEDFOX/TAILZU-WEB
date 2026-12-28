@@ -34,7 +34,8 @@ swipe or one arrow key goes to the next whole screen.
   and what was found is kept in a row under the words. Then *Case closed*: the same five things on an ordinary day, each
   leading to its page.
 - **A day with X0** (`/day`). Eleven moments of one day on one screen that turns from phone to computer and back. At ten
-  past twelve X0 tidies a desktop: say it, watch it, press the cards yourself. It stops and asks before anything that matters.
+  past twelve X0 tidies a desktop: scroll through the five things you say, press one, or just watch. It stops and asks before
+  anything that matters.
 - **Your say** (`/say`). What X0 asks before it does, and what it keeps.
 - **One page for each kind of work**: `/plan`, `/trips`, `/email`, `/voice`, `/meetings`, `/code`, `/films`, `/speak`
   (languages; `/languages` itself is the backend's).

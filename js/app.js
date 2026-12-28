@@ -21,7 +21,7 @@ let on = "home",
   grow = null,
   later = 0;
 const door = opening($("#open")),
-  day = dayFlow($("#flow"), hop),
+  day = dayFlow($("#flow"), hop, () => step.still),
   town = aroundTown($("#around"), $("#closed"), () => step, get("town")),
   work = jobs(main.page),
   inTown = () => on === "home" && seen(town.stage);

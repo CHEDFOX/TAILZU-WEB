@@ -46,7 +46,8 @@ js/                     one ES module for each part (no build step; the CSP allo
     home.js             the home page's block: the phone that turns into a computer, and the pen
     town.js             Around town: who ate cake 40? The case, its five stops, the clues, and the closing screen
     day.js              A day with X0: its eleven moments, and the one screen that turns from phone to computer
-    desk.js             ten past twelve in the day: the desktop X0 tidies, what you say to it, the cards that wait for a yes
+    desk.js             ten past twelve in the day: the desktop X0 tidies, what you say to it, the cards that wait for a yes;
+                        one stop of the scroll for each thing said (`follow` in day.js keeps the page and the clip together)
     jobs.js             the kinds of work: words, buttons, and what the menu knows them by
     job.js              draws one of them, and Your say
   town/world.js         the town in 3D: streets, houses, the van, the goat; where the camera is at each point of the road

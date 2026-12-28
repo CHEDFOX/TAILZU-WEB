@@ -2,7 +2,7 @@
    The phone is the app's own chat screen, at its own sizes. The computer does what the desktop app does. X0 rides on the edge the whole way. */
 import { rider as ride } from "../x0/rider.js";
 import { get } from "../common.js";
-import { deskTop } from "./desk.js";
+import { LINES, deskTop } from "./desk.js";
 import { MEDIA } from "../where.js";
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)],
@@ -276,8 +276,9 @@ const SLIMDESK = [
   [62, 42, 62],
   [404, 508, 74],
 ];
-export function dayFlow(root, onHop) {
-  root.innerHTML = `<div class="holder"><div class="set" role="group" aria-label="X0 on your phone and your computer"><i class="shade"></i><div class="dev"><div class="glass"><div class="app"><div class="head" aria-hidden="true"><i>${I(PLUS)}</i><i>${I(BALLOON)}</i></div><div id="chat"></div><div class="foot" aria-hidden="true"><div class="field"><i>${I(PLUS)}</i><span></span><i class="mic">${I(MIC, 1.7, 18)}</i><i class="go">${TALK}</i></div><div class="dock">${DOCK}</div></div></div><div class="scr"><div class="menubar" aria-hidden="true"><b></b><span>File</span><span>Edit</span><span>View</span><time></time></div><div id="scene"></div></div></div></div><div class="mover"><canvas class="mini rider" data-hue="red" aria-hidden="true"></canvas></div><p class="you ask2" hidden></p></div></div><div class="words">${DAY.map((d, i) => (i ? `<section class="step${d.clip ? " list" : ""}" data-stop><h2>${d.h}</h2><p>${d.p}</p>${d.clip ? `<ol class="todo-here"></ol>` : ""}${d.get ? `${get("day", "Get it for your computer")}` : ""}</section>` : `<section class="step first" data-stop><h1>Just say it.</h1><p>X0 plans it, writes it, finds it, fixes it. You have the last word.</p><button type="button" class="visor open">What do you need?</button></section>`)).join("")}</div>`;
+/** onHop: X0 gives a little jump. still(): whether nobody is scrolling right now. */
+export function dayFlow(root, onHop, still) {
+  root.innerHTML = `<div class="holder"><div class="set" role="group" aria-label="X0 on your phone and your computer"><i class="shade"></i><div class="dev"><div class="glass"><div class="app"><div class="head" aria-hidden="true"><i>${I(PLUS)}</i><i>${I(BALLOON)}</i></div><div id="chat"></div><div class="foot" aria-hidden="true"><div class="field"><i>${I(PLUS)}</i><span></span><i class="mic">${I(MIC, 1.7, 18)}</i><i class="go">${TALK}</i></div><div class="dock">${DOCK}</div></div></div><div class="scr"><div class="menubar" aria-hidden="true"><b></b><span>File</span><span>Edit</span><span>View</span><time></time></div><div id="scene"></div></div></div></div><div class="mover"><canvas class="mini rider" data-hue="red" aria-hidden="true"></canvas></div><p class="you ask2" hidden></p></div></div><div class="words">${DAY.map((d, i) => (i ? `<section class="step${d.clip ? ` list"><div class="pin">` : `" data-stop>`}<h2>${d.h}</h2><p>${d.p}</p>${d.clip ? `<ol class="todo-here"></ol>` : ""}${d.get ? `${get("day", "Get it for your computer")}` : ""}${d.clip ? `</div>${'<i class="mark" data-stop></i>'.repeat(LINES)}` : ""}</section>` : `<section class="step first" data-stop><h1>Just say it.</h1><p>X0 plans it, writes it, finds it, fixes it. You have the last word.</p><button type="button" class="visor open">What do you need?</button></section>`)).join("")}</div>`;
   const set = $(".set", root),
     chat = $("#chat", root),
     field = $(".field", root),
@@ -289,11 +290,13 @@ export function dayFlow(root, onHop) {
     rider = $(".rider", root),
     holder = $(".holder", root),
     parts = $$(".step", root),
+    marks = $$(".mark", root),
     slim = matchMedia("(max-width: 860px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 21/20)"),
     EMPTY = "Say it…  / a bot, @ someone";
   let step = -1,
     run = 0,
     k = 0,
+    line = 0,
     kind = "phone";
   const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms)),
     shapes = () => SHAPE[slim.matches ? "slim" : "wide"],
@@ -548,7 +551,7 @@ export function dayFlow(root, onHop) {
         setTimeout(() => {
           if (kind === "desk") chat.textContent = "";
         }, 600);
-      if (D.clip) return desk.start();
+      if (D.clip) return desk.start(line);
       const lag = turn ? 420 : 120;
       await wait(lag);
       if (!ok()) return;
@@ -656,6 +659,17 @@ export function dayFlow(root, onHop) {
   slim.addEventListener("change", () => {
     if (step >= 0) things(DAY[step]);
   });
+  const last = (els, mid) => els.reduce((at, q, i) => (q.getBoundingClientRect().top < mid ? i : at), 0);
+  /* The desktop has a stop for each thing you say, while the screen and the words stay where they are. Scroll, and it goes to that one;
+     leave it alone, and it goes on by itself with the page moving along unseen, so the next flick is always the next thing. */
+  function follow(mid) {
+    const n = last(marks, mid);
+    if (n !== line) desk.to((line = n));
+    else if (desk.at !== null && desk.at !== n && still()) {
+      line = desk.at;
+      scrollBy({ top: marks[line].getBoundingClientRect().top - marks[n].getBoundingClientRect().top, behavior: "instant" });
+    }
+  }
   return {
     start() {
       step = -1;
@@ -678,11 +692,10 @@ export function dayFlow(root, onHop) {
     },
     tick(dt) {
       const mid = innerHeight * (slim.matches ? 0.76 : 0.55);
-      let at = 0;
-      parts.forEach((q, i) => {
-        if (q.getBoundingClientRect().top < mid) at = i;
-      });
+      const at = last(parts, mid);
+      if (at !== step) line = last(marks, mid);
       show(at);
+      if (DAY[at].clip) follow(mid);
       form(dt);
       if (DAY[step].clip) desk.tick(dt);
       stand(dt);

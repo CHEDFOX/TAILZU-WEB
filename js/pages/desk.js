@@ -42,6 +42,8 @@ const paper = (k) =>
           ? "<s></s>"
           : "<u></u><u></u><u></u>";
 const el = (tag, cls, html = "") => Object.assign(document.createElement(tag), { className: cls, innerHTML: html });
+/** How many things you say here: the page has a stop for each. */
+export const LINES = SAY.length;
 /** hop: X0 gives a little jump. middle(): where the middle of the screen is, for the one that runs across it. */
 export function deskTop(hop, middle) {
   const root = el(
@@ -70,6 +72,7 @@ export function deskTop(hop, middle) {
   let lay = L.wide,
     run = 0,
     k = 0,
+    round = 0,
     spot = null,
     id = "edge",
     path = null,
@@ -135,6 +138,7 @@ export function deskTop(hop, middle) {
   function reset(n) {
     k = n;
     list.forEach((b, i) => {
+      b.classList.remove("on");
       b.classList.toggle("did", i < n);
       b.setAttribute("aria-current", i === n);
     });
@@ -143,8 +147,9 @@ export function deskTop(hop, middle) {
     tally();
     for (const f of F) {
       f.mode = n ? "in" : "home";
+      /* put away before you came, or, if you scroll on while they still lie about, on their way into the folders */
       if (n) {
-        f.s = 0;
+        if (calm || f.hold > 0) f.s = 0;
       } else if (f.s < 0.5 || calm) {
         [f.x, f.y, f.r] = home(f);
         if (calm) f.s = 1;
@@ -348,6 +353,7 @@ export function deskTop(hop, middle) {
       say("goat", "Cock-a-doodle-doo.", "Gerald");
       await wait(1.7);
       if (!ok()) return;
+      round++;
       return play(0, ++run);
     }
     if (ok()) {
@@ -362,12 +368,16 @@ export function deskTop(hop, middle) {
     say("x0", "Left as it was.");
     list.forEach((b) => b.classList.remove("on"));
   }
+  function jump(n) {
+    T.drop();
+    answer = null;
+    play(n, ++run);
+  }
   todo.addEventListener("click", (e) => {
     const b = e.target.closest("[data-say]");
     if (b) {
-      T.drop();
-      answer = null;
-      play(+b.dataset.say, ++run);
+      round = 0;
+      jump(+b.dataset.say);
     }
   });
   function files(dt) {
@@ -506,20 +516,30 @@ export function deskTop(hop, middle) {
     on: [root, caps],
     todo,
     bird,
-    /* the files drop in one by one, then the first command is said */
-    start() {
+    /* the files drop in one by one, then the first command is said; coming back up the page, it starts from the last one */
+    start(n = 0) {
       T.drop();
       const mine = ++run;
       answer = null;
       cap.clear();
       fit();
-      reset(0);
+      round = 0;
       F.forEach((f) => {
         [f.x, f.y, f.r] = home(f);
-        f.s = calm ? 1 : 0;
+        f.s = calm && !n ? 1 : 0;
         f.hold = 0.12 + f.i * 0.022;
       });
-      T.wait(calm ? 0.1 : 1.3).then(() => mine === run && play(0, mine));
+      reset(n);
+      T.wait(calm ? 0.1 : n ? 0.7 : 1.3).then(() => mine === run && play(n, mine));
+    },
+    /* the page was scrolled to thing n */
+    to(n) {
+      round = 0;
+      if (n !== k) jump(n);
+    },
+    /* which one it is at, for the page to keep up with; nothing once it has been through them all and goes round by itself */
+    get at() {
+      return round ? null : k;
     },
     stop() {
       T.drop();
