@@ -1,6 +1,5 @@
-/* Where everything lives. Every page has its own address: /day, /email …
-   Around town is the home page's second screen, so its address is /#town. Languages is at /speak, because /languages is the list of languages you can type in, which the backend serves. */
-const PATH = { home: "", town: "#town", languages: "speak" };
+/* Where everything lives. The day is at /day; Around town is the home page's second screen, so its address is /#town. */
+const PATH = { home: "", town: "#town" };
 export const to = (id) => "/" + (PATH[id] ?? id);
 /** Which page an address means: "home" for /, "town" for /#town, or the page's own name. */
 const pageOf = (path, hash = "") => {

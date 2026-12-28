@@ -1,4 +1,4 @@
-/* The question, spelled in blocks that stand in the town. Every block has more than one face, so when the answer comes the blocks turn over and spell that instead.
+/* What is at stake, spelled in blocks that stand in the town. Every block has more than one face, so when the answer comes the blocks turn over and spell that instead.
    Faces go front, top, back, bottom: each quarter turn brings the next one round. "w" is a white block with a black letter, "k" a black one with a white letter. */
 import { Group, Mesh, BoxGeometry, MeshLambertMaterial, CanvasTexture, SRGBColorSpace, LinearMipmapLinearFilter, LinearFilter, BufferAttribute, Color } from "../vendor/three.js";
 const cl = (v) => Math.min(1, Math.max(0, v)),
@@ -15,8 +15,8 @@ const SIGNS = {
     cell: 0.56,
     cols: 8,
     faces: [
-      ["WHO ATE", "CAKE 40?", "w"],
-      ["40 LEFT", "AT 10:20", "k"],
+      ["BIRTHDAY", "TODAY.", "w"],
+      ["12 HOURS", "LEFT.", "k"],
     ],
   },
   hotel: {
@@ -25,8 +25,8 @@ const SIGNS = {
     cell: 0.58,
     cols: 8,
     faces: [
-      ["HOW MANY", "ARRIVED?", "w"],
-      ["39 AND A", "RIBBON.", "k"],
+      ["FULLY", "BOOKED.", "w"],
+      ["TABLE", "FOR TWO.", "k"],
     ],
   },
   lake: {
@@ -35,10 +35,10 @@ const SIGNS = {
     cell: 0.76,
     cols: 9,
     faces: [
-      ["WHERE DID", "IT STOP?", "w"],
-      ["ONE STOP:", "THE LAKE.", "k"],
-      [" DID YOU", " EAT IT?", "k"],
-      ["IT NEEDED", "LEMON.", "w"],
+      ["WHEN DO I", "LEAVE?", "w"],
+      ["LEAVE NOW", "22 MIN.", "k"],
+      ["HOW DO I", "SAY IT?", "k"],
+      ["TANTI", "AUGURI.", "w"],
     ],
   },
 };
@@ -90,17 +90,15 @@ export function buildSigns(scene) {
       cubes = [];
     G.position.set(...s.at);
     G.rotation.y = s.ry;
-    const low = id === "lake" ? 0 : 0.16;
-    if (low) {
-      for (const x of [-0.36, 0, 0.36]) {
-        const p = new Mesh(new BoxGeometry(0.07, low, 0.07), post);
-        p.position.set(x * s.cols * c, low / 2, 0);
-        G.add(p);
-      }
-      const bar = new Mesh(new BoxGeometry(s.cols * c, 0.05, 0.1), post);
-      bar.position.y = low - 0.02;
-      G.add(bar);
+    const low = id === "lake" ? 1 : 0.16; // over the water the blocks stand clear of the people on the pier
+    for (const x of [-0.36, 0, 0.36]) {
+      const p = new Mesh(new BoxGeometry(0.07, low, 0.07), post);
+      p.position.set(x * s.cols * c, low / 2, 0);
+      G.add(p);
     }
+    const bar = new Mesh(new BoxGeometry(s.cols * c, 0.05, 0.1), post);
+    bar.position.y = low - 0.02;
+    G.add(bar);
     for (let r = 0; r < 2; r++)
       for (let q = 0; q < s.cols; q++) {
         const e = c * 0.955,

@@ -5,13 +5,12 @@ backend's pages and the downloads. The one library is three.js, cut down to the 
 (`js/vendor/`); it loads after the page is up.
 
 ```
-index.html            the home page, and the mould the other pages are made from
-day.html, say.html, plan.html, trips.html, email.html, voice.html, meetings.html, code.html, films.html, speak.html
-                      written by scripts/pages.mjs, never by hand: the same page with its own title, summary and words
+index.html            the home page, and the mould the other page is made from
+day.html              written by scripts/pages.mjs, never by hand: the same page with its own title, summary and words
 css/site.css          everything the site looks like; css/nojs.css is for a browser without JavaScript
 js/                   the site: app.js decides which page shows, pages/ holds one file for each (archi.md has the whole map)
 media/                pictures, the pen's clip and the typeface
-scripts/pages.mjs     writes the pages above, the list of modules to fetch early, and pages.xml
+scripts/pages.mjs     writes day.html, the list of modules to fetch early, and pages.xml
 api/                  Meta's pixel as Vercel served it; unused on the VPS (see Meta's pixel)
 vercel.json           rewrites to the API, redirects, headers, the CSP, caching: the one place they are written
 csp.mjs               writes the inline hashes into the CSP, then remakes deploy/nginx/
@@ -24,23 +23,20 @@ favicon.*, apple-touch-icon.png, icon-*.png, site.webmanifest
 
 ## The pages
 
-Black and white, mostly white. X0 keeps its colours: its visor changes with the kind of work. One turn of the wheel, one
+Black and white, mostly white. X0 keeps its colours: its visor changes with the scene. One turn of the wheel, one
 swipe or one arrow key goes to the next whole screen.
 
 - **Home** (`/`). Two screens. First one block, *A day with X0*: a phone turns into a computer with X0 riding on its edge,
   beside a hand that turns a pen. The whole block is the way in, and grows into the page behind it. One scroll down is
-  *Around town* (`/#town`): a small mystery in a 3D town. Forty cakes were sent and thirty-nine arrived; five questions
-  later you know who ate the other one. Each answer leads to the next question, large blocks in the town turn to show it,
-  and what was found is kept in a row under the words. Then *Case closed*: the same five things on an ordinary day, each
-  leading to its page.
+  *Around town* (`/#town`): a short story in a 3D town. It is Mia's birthday, you forgot, and there are twelve hours to put
+  it right: the cake, the table, a wrong time, when to leave, and "happy birthday" in Italian. Large blocks in the town turn
+  to show each answer, and what is sorted is kept in a row under the words. Then how it ends, the download, and the way to
+  the day.
 - **A day with X0** (`/day`). Eleven moments of one day on one screen that turns from phone to computer and back. At ten
   past twelve X0 tidies a desktop: scroll through the five things you say, press one, or just watch. It stops and asks before
   anything that matters.
-- **Your say** (`/say`). What X0 asks before it does, and what it keeps.
-- **One page for each kind of work**: `/plan`, `/trips`, `/email`, `/voice`, `/meetings`, `/code`, `/films`, `/speak`
-  (languages; `/languages` itself is the backend's).
 
-The menu takes a sentence ("reply to my supplier") and goes to the page that does it.
+The header and the foot lead to both, and to the backend's pages. The credits are in the foot.
 
 Where a browser has no 3D, stills of the same town stand in, and X0 is drawn flat. With reduced motion nothing moves by
 itself. Without JavaScript every page still has its words and the download links.
@@ -54,7 +50,7 @@ link carries `data-place`, so the tag manager can tell them apart.
 
 ```
 cd TAILZU-BACKEND/tulmi && npx tsx scripts/sync-site.mts ../../TAILZU-WEB/index.html   # when the backend's head changed (runs csp.mjs too)
-cd ../../TAILZU-WEB && node scripts/pages.mjs                                          # after any edit to index.html, js/pages/jobs.js or js/pages/places.js, or a new file in js/
+cd ../../TAILZU-WEB && node scripts/pages.mjs                                          # after any edit to index.html or js/pages/places.js, or a new file in js/
 node csp.mjs                                                                            # after that, and after any edit to an inline <script> or <style>
 node deploy/nginx.mjs                                                                   # after any edit to vercel.json (csp.mjs runs it too)
 ```
@@ -82,7 +78,7 @@ the backend's.
 `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are the backend's (src/seo),
 served through the rewrites and canonical here. `/privacy`, `/terms`,
 `/pricing` and `/download` are served by the backend too, at these paths
-(the menu and the page's foot link to them). So is `/delete-account` (Google Play's account
+(the header and the foot link to them). So is `/delete-account` (Google Play's account
 deletion link: sign in with an emailed code and ask for the account to be
 deleted, without the app), with the three API calls it makes,
 `/v1/account/deletion` and `/v1/account/deletion/web/{code,verify}`.

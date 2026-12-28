@@ -66,7 +66,7 @@ export function opening(root) {
   root.innerHTML = `<section class="opening"><h1 class="sr">X0 Bot. You say it, X0 does it.</h1>
     <a class="block" href="${to(DAY.id)}" data-place="${DAY.id}"><span class="half"><span class="device" aria-hidden="true"></span><span class="name"><span><b>${DAY.name}</b><small>${DAY.line}</small></span><i class="chip">${ARROW("M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5")}</i></span></span>
       <span class="ink"><video muted playsinline loop preload="auto" poster="${MEDIA}home/pen.webp" src="${MEDIA}home/pen.mp4" aria-label="A hand rolls a pen between its fingers in monochrome dots."></video></span></a>
-    <a class="down" href="${to(TOWN.id)}">Who ate cake 40?${ARROW("M10 3.5v13M4.5 11l5.5 5.5 5.5-5.5")}</a></section>`;
+    <a class="down" href="${to(TOWN.id)}">Today you forgot a birthday.${ARROW("M10 3.5v13M4.5 11l5.5 5.5 5.5-5.5")}</a></section>`;
   const section = $(".opening", root),
     video = $("video", root),
     draw = device($(".device", root));

@@ -38,7 +38,7 @@ export const get = (place, words = "Get X0 Bot") => `<a class="visor" href="${aw
 export const bars = `<span class="voice" aria-hidden="true">${"<b></b>".repeat(10)}</span>`;
 
 /* X0's own weight: it leans, its antennas follow, it looks towards the pointer */
-export const P = { yaw: 0, pitch: 0, sway: 0, vs: 0, nod: 0, vn: 0, squash: 0, vq: 0, g: null, kick: 0 },
+export const P = { yaw: 0, pitch: 0, sway: 0, vs: 0, nod: 0, vn: 0, squash: 0, vq: 0 },
   hop = (k = 1) => {
     P.vq += 2.2 * k;
     P.vn += 1.5 * k;
@@ -64,45 +64,20 @@ export function body(dt, now) {
     tp = idle ? 0 : cl((my / innerHeight - 0.6) * 0.5, -0.25, 0.2);
   P.yaw += (ty - P.yaw) * e;
   P.pitch += (tp + Math.sin(now * 1.1) * 0.02 - P.pitch) * e;
-  let gy = 0,
-    gp = 0;
-  if (P.g) {
-    P.g.t += dt;
-    const t = P.g.t,
-      a = Math.max(0, 1 - t / 0.9);
-    if (P.g.no) gy = Math.sin(t * 15) * 0.2 * a;
-    else gp = Math.sin(t * 13) * 0.15 * a;
-    if (!a) P.g = null;
-  }
-  P.vs += (-P.sway * 210 - P.vs * 7 - ((P.yaw - py) / Math.max(dt, 0.001) + P.kick) * 7) * dt;
+  P.vs += (-P.sway * 210 - P.vs * 7 - ((P.yaw - py) / Math.max(dt, 0.001)) * 7) * dt;
   P.sway = cl(P.sway + P.vs * dt, -0.5, 0.5);
   P.vn += (-P.nod * 190 - P.vn * 7) * dt;
   P.nod += P.vn * dt;
   P.vq += (-P.squash * 260 - P.vq * 13) * dt;
   P.squash += P.vq * dt;
-  return { yaw: P.yaw + gy, pitch: P.pitch + gp, roll: -P.sway * 0.16, sway: P.sway, nod: P.nod, squash: P.squash };
+  return { yaw: P.yaw, pitch: P.pitch, roll: -P.sway * 0.16, sway: P.sway, nod: P.nod, squash: P.squash };
 }
 
-/* the town at s; where a browser has no live 3D, a still of the same scene */
-const STILL = { hero: 1, plan: 1, trips: 0.67, email: 1, voice: 0.045, meetings: 1, code: 1, films: 0.508, languages: 0.045, "sign-trips": 0.556 },
-  CENTRE = {
-    plan: 0.5,
-    trips: 0.55,
-    email: 0.4,
-    code: 0.58,
-    languages: 0.5,
-    "sign-plan": 0.49,
-    "sign-email": 0.51,
-    "sign-code": 0.48,
-    "sign-trips": 0.5,
-    "sign-languages": 0.55,
-  },
+/* the town at s; where a browser has no live 3D, a still of the same stop: how light its sky is, and what to keep in the middle of a tall window */
+const STILL = { cake: [1, 0.49], table: [1, 0.51], time: [1, 0.48], leave: [0.556, 0.5], say: [0.045, 0.55] },
   IM = {};
-const near = (s) => (s < 1.04 ? "hero" : s < 2 ? "plan" : s < 2.95 ? "email" : s < 3.95 ? "code" : s < 4.9 ? "trips" : "languages");
-function still(cv, id, o) {
-  const sign = id.startsWith("sign-"),
-    bg = STILL[id] ?? STILL[id.replace("sign-", "")],
-    fx = CENTRE[id] ?? 0.5,
+function still(cv, id) {
+  const [bg, fx] = STILL[id],
     g = cv.getContext("2d"),
     w = cv.width,
     h = cv.height,
@@ -110,11 +85,11 @@ function still(cv, id, o) {
     v = Math.round(bg * 255),
     tone = `rgb(${v},${v},${v})`,
     tall = w < h * 1.05,
-    k = tall ? Math.min(w * (sign ? 1.6 : 1.75), h * 1.1) / 1600 : sign ? Math.max(w / 1900, h / 1000) * (cv.clientHeight < 480 ? 0.86 : 1) : Math.max(w / 1600, (h * 0.94) / 1000),
+    k = tall ? Math.min(w * 1.6, h * 1.1) / 1600 : Math.max(w / 1900, h / 1000) * (cv.clientHeight < 480 ? 0.86 : 1),
     W = 1600 * k,
     H = 1000 * k,
-    x = (w - W) / 2 - (tall ? (fx - 0.5) * W * (sign ? 1 : 0.7) : 0),
-    y = tall ? h * (sign ? 0.8 : 0.93) - H : sign ? 0 : h - H;
+    x = (w - W) / 2 - (tall ? (fx - 0.5) * W : 0),
+    y = tall ? h * 0.8 - H : 0;
   g.fillStyle = tone;
   g.fillRect(0, 0, w, h);
   if (im.complete && im.width) {
@@ -126,7 +101,7 @@ function still(cv, id, o) {
       g.fillStyle = l;
       g.fillRect(Math.min(x0, x1) - 1, Math.min(y0, y1) - 1, x0 === x1 ? w + 2 : Math.abs(x1 - x0) + 1, y0 === y1 ? h + 2 : Math.abs(y1 - y0) + 1);
     };
-    fade(0, y, 0, y + H * (sign ? (tall ? 0.08 : 0.02) : 0.2));
+    fade(0, y, 0, y + H * (tall ? 0.08 : 0.02));
     fade(0, y + H, 0, y + H * 0.9);
     if (x > 0) {
       fade(x, 0, x + W * 0.1, 0);
@@ -135,13 +110,13 @@ function still(cv, id, o) {
   }
   return { dark: bg < 0.47, bg };
 }
-export const picture = (cv, s, o) => {
-  if (!env.noGL && !o.still) {
-    const r = live.town(cv, s, { wide: 1.2, pose: { yaw: 0.05, pitch: 0 }, t: 1.3, screen: glass, ...o });
+export const picture = (cv, s, id, o) => {
+  if (!env.noGL) {
+    const r = live.town(cv, s, o);
     if (r) return r;
     env.noGL = true;
   }
-  return still(cv, o.id || near(s), o);
+  return still(cv, id);
 };
 export const size = (cv, cap = 4.4e6, q = env.quality) => {
   const w = cv.clientWidth,

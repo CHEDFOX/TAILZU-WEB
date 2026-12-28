@@ -1,4 +1,5 @@
-/* A white model town, and one day in it. Everything is placed by s, how far down the page you are: whole numbers are the stops. */
+/* A white model town, and one day in it: morning at the bakery, sunset and night at the lake. Everything is placed by s, how far along the street you are.
+   What is said there is in js/pages/town.js, the words in blocks in signs.js. */
 import {
   Scene,
   PerspectiveCamera,
@@ -27,11 +28,9 @@ import {
   CatmullRomCurve3,
   Fog,
   CanvasTexture,
-  TubeGeometry,
   mergeGeometries,
 } from "../vendor/three.js";
-import { buildHead, gl, texOf } from "../x0/head.js";
-import { SHAPE } from "../x0/shape.js";
+import { gl, texOf } from "../x0/head.js";
 import { cl, seg, ez, DIGIT } from "../x0/screen.js";
 import { buildSigns, poseSign } from "./signs.js";
 const TAU = Math.PI * 2,
@@ -287,7 +286,6 @@ function build() {
     -2.4,
     13.5,
   ));
-  W.flag = add(merge([cyl(0.025, 0.025, 1.3, 0, 4.5, 0, 0.3, 8), box(0.62, 0.36, 0.02, 0.32, 5.4, 0, 0.006)]), 18, -2.4, 13.6);
   for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) win(hot, -1.6 + i * 0.64, 1.85 + r * 0.75, 1.306, 0, 0.3, 0.42);
   /* houses, blocks and trees, wherever there is room */
   const house = (w, h, d, r) =>
@@ -399,6 +397,25 @@ function build() {
   van.castShadow = true;
   van.scale.setScalar(1.25);
   S.add(van);
+  /* the cake in its box, tied with a black ribbon: on the van, then on the pier */
+  const parcel = (k) => {
+    const m = new Mesh(
+      merge([
+        box(0.5, 0.34, 0.5, 0, 0, 0, 1),
+        box(0.08, 0.346, 0.508, 0, 0, 0, 0.006),
+        box(0.508, 0.346, 0.08, 0, 0, 0, 0.006),
+        ball(0.055, -0.05, 0.37, 0, 0.006),
+        ball(0.055, 0.05, 0.37, 0, 0.006),
+      ]),
+      mat,
+    );
+    m.scale.setScalar(k);
+    m.castShadow = m.receiveShadow = true;
+    return m;
+  };
+  const load = parcel(0.92);
+  load.position.set(-0.2, 0.6, 0);
+  van.add(load);
   /* the letter, and the trail it leaves */
   W.letter = new Mesh(
     merge([
@@ -420,72 +437,41 @@ function build() {
   W.dots = new InstancedMesh(new SphereGeometry(0.05, 8, 6), flat(0.004), 46);
   W.dots.frustumCulled = false;
   S.add(W.dots);
-  /* forty boxes */
-  W.boxes = new InstancedMesh(merge([box(0.5, 0.42, 0.5, 0, 0, 0, 1), box(0.09, 0.424, 0.506, 0, 0, 0, 0.006)]), mat, 40);
-  W.boxes.castShadow = W.boxes.receiveShadow = true;
-  W.boxes.frustumCulled = false;
-  S.add(W.boxes);
-  /* what the goat left: the fortieth box, open, on the pier, and its ribbon, chewed, outside the hotel. Only the story has them */
-  W.left = new Group();
-  W.left.position.set(38.32, 0.4, 2.34);
-  const lid = box(0.36, 0.03, 0.36, 0, 0, 0, 1);
-  lid.rotateZ(1.15);
-  lid.translate(0.3, 0.17, 0.02);
-  const open40 = new Mesh(
-    merge([
-      box(0.34, 0.24, 0.34, 0, 0, 0, 1),
-      box(0.29, 0.012, 0.29, 0, 0.236, 0, 0.16),
-      lid,
-      ...[0, 1, 2, 3, 4, 5].map((i) => ball(0.017 + (i % 3) * 0.006, -0.26 - i * 0.075, 0.012, 0.12 - (i % 2) * 0.17, 0.04)),
-    ]),
+  /* the table for two: it lands in front of the hotel */
+  const chair = (x, k) => [
+      box(0.3, 0.04, 0.3, x, 0.27, 0, 0.02),
+      box(0.04, 0.34, 0.3, x + k * 0.14, 0.29, 0, 0.02),
+      ...[-0.12, 0.12].flatMap((a) => [-0.12, 0.12].map((b) => box(0.03, 0.27, 0.03, x + a, 0, b, 0.02))),
+    ],
+    laid = (top) => [cyl(0.34, 0.4, 0.4, 0, 0.06, 0, 1, 32), cyl(0.36, 0.36, 0.03, 0, 0.46, 0, 0.97, 32), ...top];
+  W.table = new Mesh(
+    merge(laid([cyl(0.1, 0.1, 0.015, -0.2, 0.49, 0, 0.75), cyl(0.1, 0.1, 0.015, 0.2, 0.49, 0, 0.75), cyl(0.012, 0.012, 0.2, 0, 0.49, 0, 0.02, 8), ball(0.03, 0, 0.71, 0, 0.02)])),
     mat,
   );
-  open40.rotation.y = -0.35;
-  open40.castShadow = open40.receiveShadow = true;
-  W.left.add(open40);
-  S.add(W.left);
-  W.ribbon = new Mesh(
-    new TubeGeometry(
-      new CatmullRomCurve3([V(-0.62, 0.03, 0.1), V(-0.3, 0.16, -0.12), V(-0.05, 0.03, 0.1), V(0.2, 0.2, 0.02), V(0.3, 0.05, -0.16), V(0.62, 0.03, 0.06)]),
-      60,
-      0.035,
-      6,
-    ),
-    flat(0.004),
-  );
-  W.ribbon.position.set(20, 0, 1.35);
-  W.ribbon.castShadow = true;
-  S.add(W.ribbon);
-  /* a number, built out of blocks; one of them is wrong. [what it says, then which digit, row and column is wrong] */
-  const cell = 0.47;
+  W.seats = [-1, 1].map((k) => new Mesh(merge(chair(k * 0.62, k)), mat));
+  for (const m of [W.table, ...W.seats]) {
+    m.castShadow = m.receiveShadow = true;
+    S.add(m);
+  }
+  /* what the confirmation says, 8:00, built out of blocks. One of them should not be there: without it the wall says 9:00 */
+  const cell = 0.47,
+    TIME = "800",
+    FIRST = [1, 7, 11]; // the column each digit starts in; the colon stands in column 5
   W.cells = [];
   for (let r = 0; r < 7; r++)
-    for (let c = 0; c < 13; c++) {
-      const n = Math.floor((c - 1) / 4),
-        i = (c - 1) % 4;
-      W.cells.push({ x: 28.8 + (c - 6) * cell, y: (6 - r) * cell + cell / 2, n, i, c, r });
+    for (let c = 0; c < 15; c++) {
+      const n = FIRST.findIndex((a) => c >= a && c < a + 3),
+        on = n < 0 ? c === 5 && (r === 2 || r === 4) : r > 0 && r < 6 && DIGIT[TIME[n]][(r - 1) * 3 + c - FIRST[n]] === "1";
+      W.cells.push({ x: 28.8 + (c - 7) * cell, y: (6 - r) * cell + cell / 2, c, r, on, bad: r === 4 && c === 1 });
     }
   const cg = tint(new BoxGeometry(cell * 0.94, cell * 0.94, cell * 0.94), 1),
     cm = new MeshLambertMaterial({ toneMapped: false });
   W.wall = new InstancedMesh(cg, cm, W.cells.length + 1);
   W.wall.castShadow = W.wall.receiveShadow = true;
   W.wall.frustumCulled = false;
-  const NUMBER = { sum: ["198", 2, 4, 0], door: ["008", 2, 3, 1] };
-  W.spell = (id) => {
-    if (W.spelt === id) return;
-    W.spelt = id;
-    const [text, n, r, i] = NUMBER[id];
-    W.cells.forEach((q, j) => {
-      const on = q.r > 0 && q.r < 6 && q.c > 0 && q.c < 12 && q.i < 3 && DIGIT[text[q.n]][(q.r - 1) * 3 + q.i] === "1";
-      q.bad = q.n === n && q.r === r && q.i === i;
-      W.wall.setColorAt(j, new Color().setScalar(on ? 0.004 : 1));
-    });
-    W.wall.setColorAt(W.cells.length, new Color(1, 1, 1));
-    W.wall.instanceColor.needsUpdate = true;
-  };
-  W.spell("sum");
+  [...W.cells, { on: false }].forEach((q, j) => W.wall.setColorAt(j, new Color().setScalar(q.on ? 0.004 : 1)));
   S.add(W.wall);
-  /* the lake, a pier, two people and a picnic */
+  /* the lake, and the table at the end of its pier: Mia waits there, and you come down the pier to her */
   const lk = (W.lake = new Group());
   lk.position.set(43, 0, -1);
   S.add(lk);
@@ -504,48 +490,47 @@ function build() {
   W.glit = new InstancedMesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ transparent: true, toneMapped: false, depthWrite: false }), 22);
   W.glit.frustumCulled = false;
   S.add(W.glit);
-  const pier = [box(5.4, 0.1, 0.85, 2.7, 0.28, 0, 0.97)];
-  for (let i = 0; i < 6; i++) for (const s of [-0.34, 0.34]) pier.push(cyl(0.05, 0.05, 0.34, 0.3 + i * 1, 0, s, 0.8, 8));
-  const pawn = (x, z, h) => [cyl(0.07, 0.16, h, x, 0.38, z, 0.006), ball(0.12, x, 0.38 + h + 0.07, z, 0.006)];
-  pier.push(...pawn(4.5, -0.14, 0.42), ...pawn(4.95, 0.16, 0.36), box(0.5, 0.02, 0.5, 3.7, 0.38, 0, 0.2), box(0.24, 0.2, 0.18, 3.7, 0.4, 0, 0.75));
+  const pier = [box(5.4, 0.1, 1.2, 2.7, 0.28, 0, 0.97)];
+  for (let i = 0; i < 6; i++) for (const s of [-0.5, 0.5]) pier.push(cyl(0.05, 0.05, 0.34, 0.3 + i * 1, 0, s, 0.8, 8));
   W.pier = add(merge(pier), 34.4, 2.4, 43);
-  /* the goat, beside the lunch somebody sat on */
-  const leg = (x, z) => box(0.055, 0.25, 0.055, x, 0.38, z, 0.8),
-    horn = (z) => {
-      const g = new CylinderGeometry(0.012, 0.03, 0.24, 8);
-      g.rotateZ(0.75);
-      g.translate(0.27, 1.06, z);
-      return tint(g, 0.03);
-    };
-  W.goat = add(
-    merge([
-      box(0.52, 0.25, 0.23, 0, 0.6, 0, 1, 0.1),
-      leg(-0.2, -0.075),
-      leg(-0.2, 0.075),
-      leg(0.2, -0.075),
-      leg(0.2, 0.075),
-      (() => {
-        const g = new BoxGeometry(0.14, 0.3, 0.15);
-        g.rotateZ(-0.45);
-        g.translate(0.29, 0.88, 0);
-        return tint(g, 1);
-      })(),
-      box(0.25, 0.14, 0.14, 0.41, 0.93, 0, 1),
-      box(0.03, 0.06, 0.1, 0.535, 0.95, 0, 0.1),
-      box(0.05, 0.11, 0.04, 0.45, 0.83, 0, 0.55),
-      horn(-0.045),
-      horn(0.045),
-      box(0.06, 0.1, 0.05, -0.28, 0.78, 0, 0.9),
-      ...[-1, 1].map((s) => box(0.05, 0.035, 0.11, 0.32, 0.98, s * 0.12, 0.85)),
-      ...[-1, 1].map((s) => box(0.022, 0.03, 0.01, 0.45, 1.0, s * 0.073, 0.01)),
-    ]),
-    37.05,
-    2.42,
-    43.2,
-  );
-  /* by night the goat and what is left of the cake stand in the moonlight */
+  /* by night whatever stands by the candles catches their light; you are dark, so you get an edge of it */
   W.moon = mat.clone();
-  W.goat.material = open40.material = W.moon;
+  W.edge = mat.clone();
+  const pawn = (h, c) => merge([cyl(0.085, 0.2, h, 0, 0, 0, c), ball(0.15, 0, h + 0.09, 0, c)]),
+    by = (g, x, y = 0.38, k = 1, of = W.moon) => {
+      const m = new Mesh(g, of);
+      m.position.set(x, y, 2.4);
+      m.scale.setScalar(k);
+      m.castShadow = m.receiveShadow = true;
+      S.add(m);
+      return m;
+    };
+  const K = 1.3, // how much bigger than the town they are, so a phone shows them
+    x0 = 38.3,
+    top = 0.38 + 0.451 * K;
+  W.dinner = [by(merge(laid([])), x0, 0.38, 0.92 * K), by(pawn(0.5, 0.94), x0 + 0.75 * K, 0.38, K), (W.you = by(pawn(0.56, 0.006), 34.8, 0.38, K, W.edge))];
+  W.youTo = x0 - 0.7 * K;
+  W.parcel = parcel(0.72 * K);
+  W.parcel.position.set(x0, top, 2.4);
+  S.add(W.parcel);
+  W.cake = by(
+    merge([
+      cyl(0.25, 0.25, 0.02, 0, 0, 0, 0.6, 32),
+      cyl(0.21, 0.21, 0.15, 0, 0.02, 0, 1, 32),
+      cyl(0.212, 0.212, 0.025, 0, 0.08, 0, 0.02, 32),
+      cyl(0.13, 0.13, 0.12, 0, 0.17, 0, 1, 32),
+      ...[-0.075, 0, 0.075].map((x) => cyl(0.011, 0.011, 0.13, x, 0.29, 0, 0.9, 8)),
+    ]),
+    x0,
+    top,
+  );
+  W.big = K;
+  W.flames = [-0.075, 0, 0.075].map((x) => {
+    const m = new Mesh(new SphereGeometry(0.03, 12, 10), new MeshBasicMaterial({ color: 0xffffff, fog: false, toneMapped: false }));
+    m.position.set(x0 + x * K, top + 0.455 * K, 2.4);
+    S.add(m);
+    return m;
+  });
   W.signs = buildSigns(S);
   /* the sun */
   W.disc = new Mesh(new CircleGeometry(5, 64), new MeshBasicMaterial({ color: 0xffffff, fog: false, toneMapped: false }));
@@ -558,90 +543,31 @@ function build() {
   g.addColorStop(1, "rgba(255,255,255,0)");
   x.fillStyle = g;
   x.fillRect(0, 0, 128, 128);
-  W.halo = new Mesh(new PlaneGeometry(44, 44), new MeshBasicMaterial({ map: new CanvasTexture(h), transparent: true, fog: false, toneMapped: false, depthWrite: false }));
-  S.add(W.halo);
-  /* the bot, as big as a hill */
-  const b = buildHead(G.env);
-  W.rig = b.rig;
-  W.parts = b.parts;
-  b.parts.glass.toneMapped = false;
-  S.add(b.rig);
+  const glow = (size) => {
+    const m = new Mesh(new PlaneGeometry(size, size), new MeshBasicMaterial({ map: new CanvasTexture(h), transparent: true, fog: false, toneMapped: false, depthWrite: false }));
+    S.add(m);
+    return m;
+  };
+  W.halo = glow(44);
+  W.shine = glow(2.9);
+  W.shine.position.set(38.3, 1.5, 2.3);
   const rl = (W.rim = new DirectionalLight(0xffffff, 0));
   rl.position.set(6, 9, -12);
   S.add(rl);
   return W;
 }
 
-/* X0 is small here, about the size of the van, and goes where the work is. Each place: when the hop there starts and ends, the spot, which way X0 looks. */
-const SIZE = 0.62,
-  FOOT = SHAPE.R[Math.round(SHAPE.R.length * 0.25)] * SIZE * 0.985,
-  scanAt = (s) => seg(s, 3.16, 3.44) * 16 - 1.5,
-  wallX = (c) => 28.8 + (c - 6) * 0.47;
-const PLACES = [
-  [-2, -1, () => [0.35, 2.32, 0.25], (s) => mix(-0.1, -0.75, ss(1.04, 1.12, s)) + 0.75 * ss(1.36, 1.42, s)],
-  [1.42, 1.5, () => [W.van.position.x - 0.22, W.van.position.y + 0.82, W.van.position.z], (s) => 1.0],
-  [2, 2.1, () => [16.6, 1.39, -0.8], (s) => mix(-0.85, 0.1, ss(2.3, 2.46, s)) + 0.9 * ss(2.5, 2.6, s)],
-  [2.8, 2.92, () => [21.98, 1.72, 0.57], () => -0.15],
-  [2.97, 3.13, (s) => [wallX(cl(scanAt(s), 1, 9)), 3.29, -4.6], () => 0, 0.42],
-  [3.47, 3.55, (s) => [31.6 + 0.5 * ez(seg(s, 3.57, 3.67)), 0, -2.75 + 0.7 * ez(seg(s, 3.57, 3.67))], (s) => mix(-0.9, -0.1, ss(3.76, 3.82, s))],
-  [3.9, 4.08, () => [37.25, 0.38, 2.42], (s) => 0.75],
-  [4.92, 5.07, () => [42.6, -0.16, -0.6], () => -0.12],
-];
-function place(s, t) {
-  let i = 0;
-  PLACES.forEach((p, k) => {
-    if (s >= p[0]) i = k;
-  });
-  const p = PLACES[i],
-    q = PLACES[Math.max(0, i - 1)],
-    k = cl((s - p[0]) / (p[1] - p[0])),
-    e = k * k * (3 - 2 * k),
-    A = q[2](Math.min(s, p[0])),
-    B = p[2](s),
-    far = Math.hypot(A[0] - B[0], A[2] - B[2]),
-    up = i ? Math.sin(Math.PI * k) * (1 + Math.min(1.9, far * 0.3)) : 0,
-    d = s - p[1],
-    sq = d > 0 && i ? Math.exp(-d * 34) * Math.sin(d * 62) * 0.34 : 0;
-  const v = {
-    x: mix(A[0], B[0], e),
-    y: mix(A[1], B[1], e) + up,
-    z: mix(A[2], B[2], e),
-    yaw: mix(q[3](Math.min(s, p[0])), p[3](s), e) + (far > 5 ? e * TAU : 0),
-    pitch: mix(q[4] || 0, p[4] || 0, e),
-    sq,
-    up: k > 0 && k < 1 ? Math.cos(Math.PI * k) : 0,
-  };
-  if (i === 5) {
-    const g = seg(s, 3.55, 3.6) * (1 - seg(s, 3.68, 3.74));
-    v.roll = -0.3 * g;
-  }
-  if (i === 7 && k === 1) v.y += Math.sin(t * 1.7) * 0.035;
-  return v;
-}
-const CAM = [
-  [0, [-3.4, 7.6, 25], [2.6, 3.7, -2]],
-  [0.6, [-2.4, 6, 20], [0.8, 3, -1.5]],
-  [1.04, [-1.6, 4.4, 15.5], [-1.1, 2.55, -1]],
-  [1.4, [-1.1, 4, 13.6], [-0.7, 2.45, -1]],
-  [1.72, [7, 5.4, 15.5], [7.6, 1.5, 0]],
-  [2.04, [16.6, 4.4, 15.8], [18.3, 2.3, -1.5]],
-  [2.8, [19.8, 4, 15.4], [20.7, 2.2, -1.5]],
-  [3.12, [28, 3.8, 12.2], [29.2, 2.5, -5]],
-  [3.84, [30.6, 3.4, 11], [29.5, 2.35, -5]],
-  [4.1, [36, 3.1, 14.6], [41, 2.5, -4]],
-  [4.86, [36.8, 2.6, 13.8], [41.4, 2.6, -4]],
-  [5.12, [40.8, 3.3, 15.4], [42.6, 3.1, -5]],
-  [5.9, [43, 2.8, 14.4], [42.8, 3.05, -5]],
-];
+/* where the light that reads along the wall has got to */
+const scanAt = (s) => seg(s, 3.16, 3.44) * 18 - 1.5;
 /* The ride past the blocks. Each stop: how far along, what it looks at, from which side, and how much must fit across and up, so no window cuts a word off. room: how much more than that, to leave the ground free for words. [s, look, side, across, up, across on a tall window, look on a tall window] */
 const RIDE = [
   [1.04, [-1.1, 2.5, 0], [-0.05, 0.13, 1], 12.5, 8, 8.6],
   [1.4, [-1.05, 2.3, 0.2], [-0.03, 0.1, 1], 9.6, 6.5, 7.5],
   [1.72, [7.4, 1.6, 0], [-0.04, 0.24, 1], 11, 7, 9],
   [2.12, [19.1, 2.85, -1.2], [-0.09, 0.12, 1], 10.6, 8.7, 8.6, [18.9, 2.75, -1.2]],
-  [2.87, [19.4, 2.8, -1.2], [-0.03, 0.1, 1], 10, 8.5, 8.3, [19.0, 2.7, -1.2]],
-  [3.16, [28.6, 2, -4.6], [-0.08, 0.1, 1], 9.6, 6.6, 7.3, [28.8, 2, -4.6]],
-  [3.84, [29.1, 1.85, -4.6], [0.06, 0.08, 1], 9, 6.1, 6.8, [28.9, 1.85, -4.6]],
+  [2.87, [19.4, 3, -1.2], [-0.03, 0.1, 1], 10, 8.8, 8.5, [19.25, 2.7, -1.2]],
+  [3.16, [28.6, 2, -4.6], [-0.08, 0.1, 1], 10.6, 6.6, 8.2, [28.8, 2, -4.6]],
+  [3.84, [28.9, 1.85, -4.6], [0.06, 0.08, 1], 10, 6.1, 7.8, [28.8, 1.85, -4.6]],
   [4.12, [41.3, 1.75, -4], [-0.1, 0.1, 1], 15.4, 8.2, 10.6, [41, 1.8, -4]],
   [4.7, [41.2, 1.7, -4], [-0.08, 0.09, 1], 14.6, 7.7, 10.4, [40.9, 1.7, -4]],
   [5.2, [40.4, 1.75, -3], [-0.12, 0.085, 1], 12.4, 6.9, 9.4, [40.2, 1.7, -3]],
@@ -680,7 +606,7 @@ const M = new Matrix4(),
   CO = new Color(),
   LOOK = new Vector3();
 
-/* for the ride: the sun goes down just past the end of the blocks, whatever the window */
+/* the sun goes down just past the end of the blocks, whatever the window */
 const sunBehind = (C, asp, sy) => {
   const p = C.position,
     tall = asp < 1.05,
@@ -689,21 +615,20 @@ const sunBehind = (C, asp, sy) => {
     k = (-62 - p.z) / (-5.2 - p.z);
   return [p.x + (tx - p.x) * k, p.y + (ty - p.y) * k];
 };
-/* s: where you are; o: { w, h, unit, y } for the close-up, pose for the head, t seconds */
+/* s: how far along the street; o: { t: seconds, rise: 0..1 how far the town has come up, signs, room and lift: how the picture leaves the ground free for words,
+   say: 0..1 X0 is speaking and the windows move with it, glow: 0..1 how many of all the windows are lit } */
 export function frame(cv, s, o) {
   const W_ = build();
   if (!W_) return false;
-  const { R, S, C, rig, parts } = W,
+  const { R, S, C } = W,
     w = cv.width,
     h = cv.height,
     t = o.t,
     asp = w / h,
     tall = asp < 0.8,
-    mail = tall ? ss(1.9, 2.1, s) * (1 - ss(2.8, 3.05, s)) : 0,
-    far =
-      (o.wide || 1.34) *
-      cl(1.5 / asp, 1, 1.75) *
-      (1 + mail * 0.2 + (tall ? 0.34 * ss(1, 1.1, s) * (1 - ss(1.46, 1.6, s)) + 0.42 * ss(2.88, 3.05, s) * (1 - ss(3.86, 4.02, s)) + 0.1 * ss(4, 4.1, s) : 0));
+    say = o.say || 0,
+    glow = o.glow || 0,
+    far = 1.2 * cl(1.5 / asp, 1, 1.75);
   /* night */
   const n = ss(4.2, 4.95, s),
     dusk = ss(4.12, 4.62, s),
@@ -712,18 +637,19 @@ export function frame(cv, s, o) {
   CO.setRGB(bg, bg, bg * 1.005, "srgb");
   R.setClearColor(CO, 1);
   S.fog.color.copy(CO);
-  const deep = o.signs && asp < 1.3 ? 1 + (1.3 - asp) * 1.1 : 1;
+  const deep = asp < 1.3 ? 1 + (1.3 - asp) * 1.1 : 1;
   S.fog.near = 25 * far * deep;
   S.fog.far = (52 + n * 12) * far * deep;
-  W.moon.emissive.setScalar(n * 0.2);
+  W.moon.color.setScalar(1 + n * (1.6 + glow * 3.4));
+  W.edge.emissive.setScalar(n * (0.05 + glow * 0.03));
   W.hemi.intensity = mix(2.35, 0.2, Math.pow(n, 0.7));
   W.sun.intensity = mix(1.9, 0.0, ss(4.3, 4.8, s));
   W.rim.intensity = n * 0.5;
   W.floor.material.opacity = 0.2 * (1 - n);
   W.roadMat.color.setScalar(mix(0.73, 0.12, n));
   W.water.material.color.setScalar(mix(0.78, 0.012, Math.pow(n, 0.6)));
-  /* 1: the clock runs back to 10:20, the road draws itself, the van goes */
-  const min = 660 - 40 * ez(seg(s, 1.08, 1.4));
+  /* 1: the clock comes round to nine, the road draws itself, the van goes */
+  const min = 500 + 40 * ez(seg(s, 1.08, 1.4));
   W.mh.rotation.z = (-(min % 60) / 60) * TAU;
   W.hh.rotation.z = -(min / 720) * TAU;
   const go = ss(1.52, 1.97, s),
@@ -734,53 +660,12 @@ export function frame(cv, s, o) {
     tg = W.path.getTangentAt(pu);
   W.van.position.set(pt.x, Math.abs(Math.sin(go * 60)) * 0.02 * (go > 0 && go < 1), pt.z);
   W.van.rotation.y = Math.atan2(-tg.z, tg.x);
-  /* X0 */
-  const p = o.pose,
-    b0 = place(s, t),
-    sq = (p.squash || 0) * 0.6 + b0.sq,
-    drop = (1 - (o.rise ?? 1)) * 9;
-  rig.visible = false;
-  rig.position.set(b0.x, b0.y + FOOT * (1 - sq) + drop, b0.z);
-  rig.scale.set(SIZE * (1 + sq * 0.5), SIZE * (1 - sq), SIZE * (1 + sq * 0.5));
-  rig.rotation.set((p.pitch || 0) + b0.pitch, (p.yaw || 0) + b0.yaw, (p.roll || 0) + (b0.roll || 0));
-  parts.ant.forEach((a) => {
-    a.rotation.z = p.sway || 0;
-    a.rotation.x = (p.nod || 0) + b0.up * 0.3;
-  });
-  if (!parts.glass.emissiveMap) parts.glass.emissiveMap = texOf(o.screen);
-  parts.glass.emissive.set(o.tint || "#ffffff");
-  parts.glass.emissiveIntensity = 1;
-  parts.glass.envMapIntensity = 0.5;
   /* the camera */
-  let a = CAM[0],
-    b = CAM[0],
-    u = 0;
-  for (let j = 0; j < CAM.length; j++)
-    if (s >= CAM[j][0]) {
-      a = CAM[j];
-      b = CAM[Math.min(CAM.length - 1, j + 1)];
-    }
-  if (a !== b) u = ss(a[0], b[0], s);
-  P3.fromArray(a[1]).lerp(S3.fromArray(b[1]), u);
-  LOOK.fromArray(a[2]).lerp(S3.fromArray(b[2]), u);
-  if (o.cam) {
-    const k = o.camK ?? 1;
-    P3.lerp(S3.fromArray(o.cam[0]), k);
-    LOOK.lerp(S3.fromArray(o.cam[1]), k);
-  }
-  P3.sub(LOOK).multiplyScalar(far).add(LOOK);
-  {
-    const m = o.cam
-      ? 0
-      : mail * 1.7 + (tall ? ss(1, 1.1, s) * (1 - ss(1.46, 1.6, s)) * 0.5 - 0.4 * ss(2.95, 3.05, s) * (1 - ss(3.86, 4, s)) + 1.5 * ss(4, 4.12, s) * (1 - ss(4.86, 5, s)) : 0);
-    LOOK.x -= m;
-    P3.x -= m;
-  }
-  if (o.signs) rideAt(s, asp, P3, LOOK, o.room || 1);
+  rideAt(s, asp, P3, LOOK, o.room || 1);
   C.aspect = asp;
   C.position.copy(P3);
   C.lookAt(LOOK);
-  C.setViewOffset(w, h, -w * (o.shift || 0), -h * (o.lift ?? 0), w, h);
+  C.setViewOffset(w, h, 0, -h * (o.lift ?? 0), w, h);
   C.updateProjectionMatrix();
   C.updateMatrixWorld();
   W.sun.target.position.set(LOOK.x, 0, LOOK.z);
@@ -799,8 +684,7 @@ export function frame(cv, s, o) {
   W.road.material.opacity = 1;
   W.road.visible = W.van.visible = W.line.visible = s < 4.6;
   W.road.geometry.setDrawRange(0, Math.floor(160 * cl((o.rise ?? 1) * 1.4)) * 6);
-  /* windows: glass by day, lamps by night, and a voice you can see */
-  const say = ss(5.12, 5.2, s) * (1 - ss(5.84, 5.92, s));
+  /* windows: glass by day, lamps by night, a voice you can see, and in the end every lamp in town */
   W.win.forEach((q, j) => {
     q.m.updateMatrixWorld();
     M.multiplyMatrices(q.m.matrixWorld, q.l);
@@ -808,21 +692,13 @@ export function frame(cv, s, o) {
     W.wins.setMatrixAt(j, M);
     let c = 0.62;
     if (n > 0) {
-      let on = q.lit && n > 0.35 + q.at * 0.55 ? 1 : 0;
+      let on = q.lit && q.at < 0.5 && n > 0.35 + q.at ? 1 : 0;
       if (q.eq && say > 0) {
-        const v = Math.abs(Math.sin(t * 5.2 + q.col * 0.42) * 0.75 + Math.sin(t * 8.3 + q.col * 0.19) * 0.45) * Math.sin(Math.PI * cl(q.col / 76)) * 7.6 + 0.8;
+        const v = Math.abs(Math.sin(t * 5.2 + q.col * 0.42) * 0.75 + Math.sin(t * 8.3 + q.col * 0.19) * 0.45) * Math.sin(Math.PI * cl(q.col / 76)) * 5.2 + 0.6;
         on = mix(on, q.y < v ? 1 : 0, say);
       }
+      if (q.at < glow * 1.02) on = 1;
       c = mix(c, on ? 1 : 0.035, n);
-    }
-    if (o.talk) {
-      const wx = M.elements[12],
-        wz = M.elements[14];
-      if (wx > 14 && wx < 22 && wz > -5) {
-        const g = Math.floor(t * 0.8),
-          h = Math.abs(Math.sin(Math.round(wx * 3) * 12.9 + Math.round(M.elements[13] * 3) * 78.2 + g * 37.7) * 43758.5) % 1;
-        c = h > 0.82 ? 0.06 : 0.72;
-      }
     }
     CO.setRGB(c, c, c, "srgb");
     W.wins.setColorAt(j, CO);
@@ -831,8 +707,7 @@ export function frame(cv, s, o) {
   /* the problem in blocks, and the answer on their other side */
   for (const id in W.signs) poseSign(W.signs[id], o.signs?.[id]);
   W.signs.roof.mat.emissiveIntensity = n * 0.92;
-  if (o.signs) W.flag.visible = false;
-  /* 2: the letter, then forty boxes */
+  /* 2: the letter, then the table and its two chairs */
   const f = ez(seg(s, 2.06, 2.46));
   W.letter.visible = f > 0 && s < 2.52;
   if (W.letter.visible) {
@@ -850,23 +725,15 @@ export function frame(cv, s, o) {
     W.dots.setMatrixAt(j, M);
   }
   W.dots.instanceMatrix.needsUpdate = true;
-  /* in the story one box never came */
-  W.left.visible = !!o.signs && s > 3.6;
-  W.ribbon.visible = !!o.signs && s > 2.72 && s < 3.6;
-  W.ribbon.scale.setScalar(Math.max(0.001, back(seg(s, 2.74, 2.82))));
-  W.spell(o.signs ? "door" : "sum");
-  for (let j = 0; j < 40; j++) {
-    const q = o.signs && j === 39 ? 0 : seg(s, 2.42 + j * 0.0085, 2.52 + j * 0.0085),
-      y = Math.floor(j / 10),
-      x = j % 5,
-      z = Math.floor(j / 5) % 2,
-      d = q < 1 ? (1 - q * q) * 5 : 0;
-    Q.setFromEuler(E.set(0, (1 - q) * 1.2 + Math.sin(j * 7) * 0.05, 0));
-    M.compose(P3.set(20.9 + x * 0.54, y * 0.43 + d - 2.2 * ss(3.02, 3.14, s), 0.3 + z * 0.54), Q, S3.setScalar(q > 0 ? 1 : 0));
-    W.boxes.setMatrixAt(j, M);
-  }
-  W.boxes.instanceMatrix.needsUpdate = true;
-  /* 3: look along the sum, find the one wrong block, take it out */
+  [W.table, ...W.seats].forEach((m, j) => {
+    const q = seg(s, 2.47 + j * 0.035, 2.6 + j * 0.035),
+      land = q < 1 ? (1 - q * q) * 5 : 0;
+    m.visible = q > 0 && s < 3.14;
+    m.position.set(21.75, land, 0.75);
+    m.rotation.y = 0.18 + (1 - q) * 0.8;
+    m.scale.setScalar(1.55);
+  });
+  /* 3: read along the time, find the one block that is wrong, take it out */
   const up = seg(s, 2.86, 3.14),
     scan = scanAt(s),
     pull = ez(seg(s, 3.57, 3.67)),
@@ -874,7 +741,7 @@ export function frame(cv, s, o) {
     fix = back(seg(s, 3.7, 3.8)),
     hid = s > 4.3;
   W.cells.forEach((q, j) => {
-    const a = back(cl(up * 2.2 - (q.c + q.r) * 0.06)),
+    const a = back(cl(up * 2.2 - (q.c + q.r) * 0.055)),
       wv = Math.exp(-Math.pow(q.c - scan, 2) * 0.9) * 0.42;
     let x = q.x,
       y = q.y,
@@ -892,17 +759,16 @@ export function frame(cv, s, o) {
     M.compose(P3.set(x, y, z), Q, S3.setScalar(hid ? 0 : Math.max(0, a)));
     W.wall.setMatrixAt(j, M);
     if (q.bad) {
-      (W.badAt ||= new Vector3()).set(x, y + 0.3, z);
       Q.identity();
       M.compose(P3.set(q.x, q.y, -4.6), Q, S3.setScalar(hid ? 0 : Math.max(0, fix * (pull > 0.5 ? 1 : 0))));
       W.wall.setMatrixAt(W.cells.length, M);
     }
   });
   W.wall.instanceMatrix.needsUpdate = true;
-  /* 4 and 5: the sun goes down over the water; ripples go out from him, faster when he speaks */
+  /* 4 and 5: the sun goes down over the water; ripples cross it, faster while X0 speaks */
   const sy = mix(11, -7, ss(4.1, 4.72, s));
   W.disc.visible = W.halo.visible = s > 3.9 && s < 4.95;
-  const sun = o.signs ? sunBehind(C, asp, sy) : [tall ? 66 : 74, sy];
+  const sun = sunBehind(C, asp, sy);
   W.disc.position.set(sun[0], sun[1], -62);
   W.halo.position.set(sun[0], sun[1], -61.5);
   W.disc.quaternion.copy(C.quaternion);
@@ -910,8 +776,10 @@ export function frame(cv, s, o) {
   W.halo.material.opacity = dusk * (1 - ss(4.6, 4.9, s));
   W.lake.visible = s > 3.2;
   W.lake.scale.setScalar(Math.max(0.001, ss(3.3, 3.95, s)));
+  W.flow = ((W.flow || 0) + cl(t - (W.was ?? t), 0, 0.1) * (0.09 + say * 0.22)) % 1;
+  W.was = t;
   W.rings.forEach((m, j) => {
-    const q = (t * (0.09 + say * 0.22) + j / 5) % 1;
+    const q = (W.flow + j / 5) % 1;
     m.scale.setScalar(0.6 + q * 5.4);
     m.position.x = -0.4;
     m.position.z = 0.4;
@@ -931,6 +799,24 @@ export function frame(cv, s, o) {
   W.glit.visible = dusk > 0 && s < 4.9;
   W.glit.instanceMatrix.needsUpdate = true;
 
+  /* the table on the pier: the box is there before you are; after dark it is open, and there are candles to light */
+  const out = s > 3.6,
+    open = back(seg(s, 4.86, 5));
+  for (const m of W.dinner) m.visible = out;
+  W.you.position.x = mix(34.8, W.youTo, ss(4.5, 5.4, s));
+  W.you.position.y = 0.38 + Math.abs(Math.sin(ss(4.5, 5.4, s) * 26)) * 0.05;
+  W.parcel.visible = out && open < 0.5;
+  W.cake.visible = open >= 0.5;
+  W.cake.scale.setScalar(Math.max(0.001, open) * W.big);
+  W.flames.forEach((m, j) => {
+    const f = W.big * back(cl(glow * 9 - j)) * (1 + Math.sin(t * 9 + j * 2.1) * 0.13);
+    m.visible = f > 0.01 && s > 4.9;
+    m.scale.set(f, f * 1.7, f);
+  });
+  W.shine.visible = glow > 0 && s > 4.9;
+  W.shine.quaternion.copy(C.quaternion);
+  W.shine.material.opacity = cl(glow * 4) * (0.34 + Math.sin(t * 7) * 0.015);
+
   const sz = R.getSize(new LOOK.constructor());
   if (sz.x < w || sz.y < h) R.setSize(Math.max(sz.x, w), Math.max(sz.y, h), false);
   const D = R.domElement.height;
@@ -941,19 +827,5 @@ export function frame(cv, s, o) {
   R.clear();
   R.render(S, C);
   cv.getContext("2d").drawImage(R.domElement, 0, 0, w, h, 0, 0, w, h);
-  /* where a bubble may point: the things in town, not a face */
-  const at = {};
-  for (const [k, v] of [
-    ["van", P3.copy(W.van.position).setY(0.98).toArray()],
-    ["hotel", [18.1, 1.75, -0.4]],
-    ["block", (W.badAt || P3).toArray()],
-    ["sun", S3.set(0, -5.4, 0).applyQuaternion(C.quaternion).add(W.disc.position).toArray()],
-    ["suntop", S3.set(0, 5.2, 0).applyQuaternion(C.quaternion).add(W.disc.position).toArray()],
-    ["towers", [tall ? 43 : 45.5, 7.6, -15.6]],
-    ["goat", [37.45, 1.3, 2.42]],
-  ]) {
-    P3.fromArray(v).project(C);
-    at[k] = [(P3.x + 1) / 2, (1 - P3.y) / 2];
-  }
-  return { night: n, dark: bg < 0.47, bg, at };
+  return { dark: bg < 0.47, bg };
 }

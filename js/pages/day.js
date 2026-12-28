@@ -35,7 +35,7 @@ const win = (cls, name, body) => `<div class="win ${cls}"><header aria-hidden="t
 /* t: when each part arrives (seconds); data-at in the markup says which part; data-perch where X0 stands from that part on, and how big */
 const table = (n, seats) =>
     `<div class="table"><b>${n}</b>${seats.map((s) => `<span${s === "Your ex" ? ' class="ex"' : s ? "" : ' class="free"'}>${s || "free"}</span>`).join("")}</div>`,
-  face = (n, c = "") => `<div class="tile ${c}">${c === "boo" ? `<img src="${MEDIA}things/ghost.webp" alt="">` : "<u></u><s></s>"}<span>${n}</span></div>`;
+  face = (n, c = "") => `<div class="tile ${c}"><u></u><s></s><span>${n}</span></div>`;
 /* things: phone [picture, x, y, size, turn, blur, colour], computer [picture, x, y, size, turn, colour]; one that is in the next scene too travels there */
 const DAY = [
   {
@@ -127,7 +127,7 @@ const DAY = [
   },
   {
     kind: "desk",
-    hue: "voice",
+    hue: "clay",
     app: "Messages",
     time: "9:20",
     ask: "um good news everyone, Gerald’s on the the flexible hours now, so he starts at, uh, 7",
@@ -182,7 +182,7 @@ const DAY = [
   },
   {
     kind: "desk",
-    hue: "code",
+    hue: "moss",
     app: "Terminal",
     time: "1:30",
     ask: "Someone sent a cake to the Moon. Make the shop stop that.",
@@ -200,24 +200,20 @@ const DAY = [
   },
   {
     kind: "desk",
-    hue: "meetings",
+    hue: "sand",
     app: "Video call",
     time: "2:30",
-    ask: "Take notes. I’ll nod.",
+    ask: "Take notes. I’ll listen.",
     t: [0.35, 1, 1.7, 2.3],
-    h: "Say “take notes”. Then just nod.",
-    p: "X0 writes down what was agreed, and who has to do it. Even with a ghost in the call.",
+    h: "Say “take notes”. Then just listen.",
+    p: "X0 writes down what was agreed, and who does what.",
     html:
-      win("call", "The ghost, again", `<div class="tiles">${face("Noor")}${face("Landlord")}${face("You", "nod")}${face("The ghost", "boo")}</div>`) +
-      win(
-        "notes2",
-        "Notes",
-        `<ul><li data-at="2">The ghost can stay.</li><li data-at="3">Noor tells the landlord, slowly.</li><li data-at="4">You ask it about the piano.</li></ul>`,
-      ) +
+      win("call", "The next wedding", `<div class="tiles">${face("Ana")}${face("Theo")}${face("You", "nod")}${face("The florist")}</div>`) +
+      win("notes2", "Notes", `<ul><li data-at="2">Three layers, not four.</li><li data-at="3">Theo tells his mum.</li><li data-at="4">You send the price by Friday.</li></ul>`) +
       `<div class="pill big" data-at="1"><i class="perch" data-perch="1" data-z="150"></i>Taking notes <time>24:10</time></div>`,
     things: [
-      ["ghost", 850, 190, 110, 10],
-      ["piano", 22, 440, 96, -10, 1],
+      ["cake", 850, 190, 104, 8],
+      ["ring", 22, 440, 84, -10, 1],
       ["coffee", 806, 622, 84, -8, 1],
     ],
   },
@@ -278,7 +274,7 @@ const SLIMDESK = [
 ];
 /** onHop: X0 gives a little jump. still(): whether nobody is scrolling right now. */
 export function dayFlow(root, onHop, still) {
-  root.innerHTML = `<div class="holder"><div class="set" role="group" aria-label="X0 on your phone and your computer"><i class="shade"></i><div class="dev"><div class="glass"><div class="app"><div class="head" aria-hidden="true"><i>${I(PLUS)}</i><i>${I(BALLOON)}</i></div><div id="chat"></div><div class="foot" aria-hidden="true"><div class="field"><i>${I(PLUS)}</i><span></span><i class="mic">${I(MIC, 1.7, 18)}</i><i class="go">${TALK}</i></div><div class="dock">${DOCK}</div></div></div><div class="scr"><div class="menubar" aria-hidden="true"><b></b><span>File</span><span>Edit</span><span>View</span><time></time></div><div id="scene"></div></div></div></div><div class="mover"><canvas class="mini rider" data-hue="red" aria-hidden="true"></canvas></div><p class="you ask2" hidden></p></div></div><div class="words">${DAY.map((d, i) => (i ? `<section class="step${d.clip ? ` list"><div class="pin">` : `" data-stop>`}<h2>${d.h}</h2><p>${d.p}</p>${d.clip ? `<ol class="todo-here"></ol>` : ""}${d.get ? `${get("day", "Get it for your computer")}` : ""}${d.clip ? `</div>${'<i class="mark" data-stop></i>'.repeat(LINES)}` : ""}</section>` : `<section class="step first" data-stop><h1>Just say it.</h1><p>X0 plans it, writes it, finds it, fixes it. You have the last word.</p><button type="button" class="visor open">What do you need?</button></section>`)).join("")}</div>`;
+  root.innerHTML = `<div class="holder"><div class="set" role="group" aria-label="X0 on your phone and your computer"><i class="shade"></i><div class="dev"><div class="glass"><div class="app"><div class="head" aria-hidden="true"><i>${I(PLUS)}</i><i>${I(BALLOON)}</i></div><div id="chat"></div><div class="foot" aria-hidden="true"><div class="field"><i>${I(PLUS)}</i><span></span><i class="mic">${I(MIC, 1.7, 18)}</i><i class="go">${TALK}</i></div><div class="dock">${DOCK}</div></div></div><div class="scr"><div class="menubar" aria-hidden="true"><b></b><span>File</span><span>Edit</span><span>View</span><time></time></div><div id="scene"></div></div></div></div><div class="mover"><canvas class="mini rider" data-hue="red" aria-hidden="true"></canvas></div><p class="you ask2" hidden></p></div></div><div class="words">${DAY.map((d, i) => (i ? `<section class="step${d.clip ? ` list"><div class="pin">` : `" data-stop>`}<h2>${d.h}</h2><p>${d.p}</p>${d.clip ? `<ol class="todo-here"></ol>` : ""}${d.get ? `${get("day", "Get it for your computer")}` : ""}${d.clip ? `</div>${'<i class="mark" data-stop></i>'.repeat(LINES)}` : ""}</section>` : `<section class="step first" data-stop><h1>Just say it.</h1><p>X0 plans it, writes it, finds it, fixes it. You have the last word.</p>${get("first")}</section>`)).join("")}</div>`;
   const set = $(".set", root),
     chat = $("#chat", root),
     field = $(".field", root),

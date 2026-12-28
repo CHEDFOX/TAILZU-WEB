@@ -1,83 +1,71 @@
-/* Around town: one small mystery. You sent 40 cakes and 39 arrived; five questions later you know who ate the other one.
-   Each answer leads to the next question. The town shows it, the words stand on the ground in front, and what X0 finds is kept in a row of blocks. */
-import { $, ss, cl, calm, env, picture, size, blend, RGB, TINT, tintOf, bars, P } from "../common.js";
+/* Around town: it is Mia's birthday, you forgot, and there are twelve hours to put it right.
+   Each stop is the next thing that could still go wrong. The town shows it, the words stand on the ground in front, and what is sorted is kept in a row of blocks. */
+import { $, ss, cl, calm, env, picture, size, bars } from "../common.js";
 import { to as addr } from "../where.js";
+import { DAY } from "./places.js";
 
-/* stop: where the camera rests; turn: how far along the street the answer comes; sign: which blocks, and which of their faces asks and which answers;
-   then: the answer, line by line; flip: after how many of those lines the blocks turn (0: before the first); clue: what goes in the row */
-const CASE = [
+/* id: the still for browsers without 3D; stop: where the camera rests; turn: how far along the street the answer comes; sign: which blocks, and which of their faces
+   asks and which answers; then: what X0 says, line by line; flip: after how many of those lines the blocks turn (0: before the first); kept: what goes in the row */
+const STORY = [
   {
-    id: "plan",
+    id: "cake",
     stop: 1.4,
     turn: 1.34,
     sign: "roof",
     ask: 0,
-    you: "I sent 40 cakes to a wedding. 39 arrived.",
-    then: [["x0", "Your plan has all 40 leaving at 10:20. So it happened on the way."]],
-    clue: "10:20",
+    you: "It’s Mia’s birthday. I forgot.",
+    then: ["You have twelve hours. The bakery can make her lemon cake by noon. Order it?"],
+    kept: "a cake",
   },
   {
-    id: "email",
+    id: "table",
     stop: 2.87,
     turn: 2.47,
     sign: "hotel",
     ask: 0,
-    you: "Write to the hotel. Ask them to count again.",
-    then: [["x0", "They did. 39 cakes, and one ribbon. Chewed."]],
-    clue: "a ribbon",
+    you: "Yes. And a table for two at nine, by the lake.",
+    then: ["The hotel was full. I asked nicely. They’ll put one on the pier."],
+    kept: "a table",
   },
   {
-    id: "code",
+    id: "time",
     stop: 3.815,
     turn: 3.6,
-    you: "The van’s log says its door opened 8 times. Is that right?",
-    then: [["x0", "No, that’s a bug. It never opened. The thief was already inside."]],
-    clue: "in the van",
+    you: "They sent a confirmation. Is it right?",
+    then: ["No. It says 8:00, you said 9:00. I wrote back. It’s fixed."],
+    kept: "9:00",
   },
   {
-    id: "trips",
+    id: "leave",
     stop: 4.47,
     turn: 4.4,
     sign: "lake",
     ask: 0,
-    you: "So where did the van stop?",
-    then: [["x0", "Once, by the lake. Leave now and you’re there before sunset."]],
-    clue: "the lake",
+    you: "I’m still at work. When do I leave?",
+    then: ["Now. It’s 22 minutes by the lake road. The cake is already there."],
+    kept: "on time",
   },
   {
-    id: "languages",
+    id: "say",
     stop: 5.74,
     turn: 5.3,
     sign: "lake",
     ask: 2,
-    you: "It’s a goat. She only speaks Italian.",
-    then: [
-      ["x0", bars + "Scusi, signora. Ha mangiato la torta?"],
-      ["goat", "Beee."],
-      ["x0", "She says it needed more lemon."],
-    ],
-    flip: 3,
-    clue: "the goat",
+    you: "She grew up in Italy. Say happy birthday for me.",
+    then: [bars + "Tanti auguri, Mia.", "Next year I’ll tell you two weeks before."],
+    flip: 1,
+    kept: "next year",
   },
-];
-/* the same five things, on a day without a goat in it */
-const NEED = [
-  ["plan", "Know when it happened", "Planning"],
-  ["email", "Get an answer out of someone", "Email"],
-  ["code", "Fix the number that’s wrong", "Code"],
-  ["trips", "Get there in time", "Trips"],
-  ["languages", "Say it in their language", "Languages"],
 ];
 /* when each set of blocks is built, as the camera comes near */
 const BUILT = { roof: [0.98, 1.12], hotel: [1.82, 2.12], lake: [4.0, 4.2] };
-const WHO = { you: "You", x0: "X0", goat: "The goat" };
 
 /* What is being said: the question stands large, and steps up and back when the answer comes. */
 function talk(box) {
   const put = (cls, who, html) => {
     const p = document.createElement("p");
     p.className = cls;
-    p.innerHTML = `<b>${WHO[who]}</b>${html}`;
+    p.innerHTML = `<b>${who}</b>${html}`;
     box.append(p);
     return p;
   };
@@ -93,12 +81,12 @@ function talk(box) {
       drop(asked);
       drop(found);
       found = null;
-      asked = put("asked", "you", html);
+      asked = put("asked", "You", html);
     },
-    say(who, html) {
+    say(html) {
       asked?.classList.add("small");
       drop(found);
-      found = put("found " + who, who, html);
+      found = put("found", "X0", html);
     },
     clear() {
       box.textContent = "";
@@ -107,27 +95,25 @@ function talk(box) {
   };
 }
 
-/** root: where the street goes; end: where the case is closed; go(): the pager. */
+/** root: where the street goes; end: how it ends; go(): the pager. */
 export function aroundTown(root, end, go, get) {
-  root.innerHTML = `<div id="stage"><canvas id="town" aria-hidden="true"></canvas><h2 class="sr">Around town: who ate cake 40?</h2><div class="said" role="status"></div><nav id="clues" aria-label="What X0 found"></nav></div><div id="beats"></div>`;
-  end.innerHTML = `<section class="closed dark" data-stop><div><h2>Case closed.</h2><p>Your day may not have a goat in it. It will have these.</p></div>
-    <ul>${NEED.map(([id, t, n]) => `<li><a href="${addr(id)}"><span>${t}</span><small>${n}</small></a></li>`).join("")}</ul><p class="after">A new lemon cake is in the basket. X0 orders it when you say yes. ${get}</p></section>`;
+  root.innerHTML = `<div id="stage"><canvas id="town" aria-hidden="true"></canvas><h2 class="sr">Around town: you forgot a birthday</h2><div class="said" role="status"></div><nav id="clues" aria-label="What is sorted"></nav></div><div id="beats"></div>`;
+  end.innerHTML = `<section class="closed dark" data-stop><h2>Nobody has to know you forgot.</h2><p>X0 is one assistant on your phone and your computer. Say it, and it’s done.</p><p class="after">${get}<a href="${addr(DAY.id)}">See a whole day with X0</a></p></section>`;
   const stage = $("#stage", root),
     canvas = $("#town", root),
     beats = $("#beats", root),
     row = $("#clues", root),
     words = talk($(".said", root)),
-    skin = RGB(TINT.red),
     roll = {},
     found = new Set();
-  for (const q of CASE) {
+  for (const q of STORY) {
     q.beat = document.createElement("div");
     q.beat.className = "beat";
     q.beat.dataset.stop = "";
     beats.append(q.beat);
     q.tab = document.createElement("button");
     q.tab.type = "button";
-    q.tab.innerHTML = `<i><u>?</u><u>${q.clue}</u></i>`;
+    q.tab.innerHTML = `<i><u>?</u><u>${q.kept}</u></i>`;
     q.tab.addEventListener("click", () => go().to(q.beat));
     row.append(q.tab);
   }
@@ -141,7 +127,9 @@ export function aroundTown(root, end, go, get) {
     turned = 0,
     last = null,
     time = 0,
-    seenAt = 0;
+    seenAt = 0,
+    voice = 0,
+    glow = 0;
 
   const turn = (id, to, now, quick) => {
     const r = (roll[id] ||= { from: 0, to: 0, t0: -9 });
@@ -152,34 +140,32 @@ export function aroundTown(root, end, go, get) {
   };
   const keep = (n) => {
     found.add(n);
-    CASE.forEach((q, i) => {
+    STORY.forEach((q, i) => {
       q.tab.classList.toggle("found", found.has(i));
-      q.tab.setAttribute("aria-label", found.has(i) ? `Clue ${i + 1}: ${q.clue}` : `Clue ${i + 1}, not found yet`);
+      q.tab.setAttribute("aria-label", found.has(i) ? `Sorted: ${q.kept}` : `Stop ${i + 1}, not sorted yet`);
     });
   };
-  /* the blocks turn over and the clue is kept */
-  const solve = (now) => {
-    const q = CASE[at];
+  const flip = (now) => {
+    const q = STORY[at];
     if (q.sign) turn(q.sign, q.ask + 1, now, calm);
-    keep(at);
   };
 
   function read(now) {
     const mid = innerHeight * 0.5;
     let i = 0;
-    CASE.forEach((q, n) => {
+    STORY.forEach((q, n) => {
       if (q.beat.getBoundingClientRect().top <= mid) i = n;
     });
     if (i !== at) {
-      const q = CASE[i];
+      const q = STORY[i];
       if (at < 0 && i) S = goal = q.stop - 0.4;
       at = i;
       ride = null;
       turned = 0;
       said = 0;
-      CASE.forEach((x, n) => x.tab.setAttribute("aria-current", n === i));
+      STORY.forEach((x, n) => x.tab.setAttribute("aria-current", n === i));
       /* streets already passed keep their answers */
-      CASE.slice(0, i).forEach((x, n) => {
+      STORY.slice(0, i).forEach((x, n) => {
         keep(n);
         if (x.sign && x.sign !== q.sign) turn(x.sign, x.ask + 1, now, true);
       });
@@ -188,7 +174,7 @@ export function aroundTown(root, end, go, get) {
       saidAt = now;
     }
     if (!ride) {
-      const to = CASE[i].stop;
+      const to = STORY[i].stop;
       ride = { from: S, to, t0: now, secs: cl((1.9 + Math.abs(to - S) * 2.7) / 6.5) * 6.5 };
     }
     const u = cl((now - ride.t0) / ride.secs);
@@ -207,7 +193,7 @@ export function aroundTown(root, end, go, get) {
       rise = 0;
       words.clear();
       found.clear();
-      CASE.forEach((q) => q.tab.classList.remove("found"));
+      STORY.forEach((q) => q.tab.classList.remove("found"));
       for (const k in roll) delete roll[k];
     },
     tick(dt, clock) {
@@ -218,23 +204,30 @@ export function aroundTown(root, end, go, get) {
       const now = time;
       if (!rise) rise = now;
       read(now);
-      const q = CASE[at],
+      const q = STORY[at],
         W = wide();
       S += (goal - S) * (1 - Math.exp(-dt * 7));
       if (Math.abs(goal - S) < 0.0004) S = goal;
       if (calm) S = q.stop;
-      P.kick = 0;
       /* the answer: far enough down the street, or riding back up it nearly there, and not before you could read the question */
       const there = calm || (ride.from > ride.to ? ride.u > 0.8 : S >= q.turn - 0.002) || ride.u >= 1;
       if (!turned && there && (calm || now - saidAt > (at ? 2.6 : 3.9))) {
         turned = now;
-        if (!q.flip) solve(now);
+        if (!q.flip) {
+          flip(now);
+          keep(at);
+        }
       }
       if (turned && said < q.then.length && (calm || now - (said ? saidAt : turned) > (said ? 2.3 : 0.45))) {
-        words.say(...q.then[said++]);
+        words.say(q.then[said++]);
         saidAt = now;
-        if (said === q.flip) solve(now);
+        if (said === q.flip) flip(now);
+        if (said === q.then.length) keep(at);
       }
+      /* the last stop: the windows move with X0's voice, then the candles are lit, and every window in town after them */
+      const end = q.id === "say";
+      voice += ((end && said === 1 ? 1 : 0) - voice) * (1 - Math.exp(-dt * 6));
+      glow = end && said > 1 ? (calm ? 1 : cl(glow + dt / 3.4)) : cl(glow - dt * 2);
       const signs = {};
       for (const id in BUILT) {
         const r = roll[id] || { from: 0, to: 0, t0: -9 },
@@ -243,12 +236,12 @@ export function aroundTown(root, end, go, get) {
       }
       if (S > 2.6) delete signs.roof;
       size(canvas);
-      last = picture(canvas, S, {
-        tint: blend(skin, tintOf(q.id), 1),
-        id: env.noGL ? "sign-" + q.id : undefined,
+      last = picture(canvas, S, q.id, {
         t: now,
         rise: calm ? 1 : ss(0, 1.3, now - rise),
         signs,
+        say: voice,
+        glow,
         lift: low() ? -0.1 : W ? -0.12 : -0.03,
         room: low() ? 1.3 : W ? 1.13 : 1.04,
       });

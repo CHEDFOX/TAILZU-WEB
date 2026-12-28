@@ -71,5 +71,4 @@ export const TINT = {
   pine: "#22d69a",
   slate: "#7aa7ff",
 };
-const HUE = { plan: "ochre", trips: "sea", email: "sand", voice: "clay", meetings: "sand", code: "moss", films: "plum", languages: "pine" };
-export const tintOf = (id) => TINT[HUE[id] || id] || TINT.red;
+export const tintOf = (id) => TINT[id] || TINT.red;

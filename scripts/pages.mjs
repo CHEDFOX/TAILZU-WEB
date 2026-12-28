@@ -6,22 +6,16 @@
 //   node scripts/pages.mjs            write them, the PRELOAD list in index.html and pages.xml
 //   node scripts/pages.mjs --check    exit 1 if any of that is stale
 //
-// Run it after editing index.html, js/pages/places.js or js/pages/jobs.js, after
+// Run it after editing index.html or js/pages/places.js, after
 // adding a module to js/, and after the backend's sync. Then `node csp.mjs`.
 import fs from "node:fs";
 import path from "node:path";
-import { JOBS } from "../js/pages/jobs.js";
-import { DAY, SAY } from "../js/pages/places.js";
+import { DAY } from "../js/pages/places.js";
 import { to } from "../js/where.js";
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const plain = (s) =>
-  s
-    .replace(/<[^>]*>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
 const swap = (s, name, inner) => {
   const re = new RegExp(`(<!-- ${name}\\b[^]*?-->\\n?)[^]*?([ \\t]*<!-- /${name} -->)`);
   if (!re.test(s)) throw new Error(`index.html: no ${name} … /${name}`);
@@ -29,17 +23,7 @@ const swap = (s, name, inner) => {
 };
 
 /** Every page but the home page: its name, its title, what it is about, and its words. */
-export const PAGES = [
-  ...[DAY, SAY].map((p) => ({ id: p.id, name: p.name, title: p.title, about: p.about, h1: p.name, words: [p.about] })),
-  ...JOBS.map((j) => ({
-    id: j.id,
-    name: j.name,
-    title: `${j.name} with X0 Bot`,
-    about: `${j.head} ${j.sub}`,
-    h1: j.head,
-    words: [j.sub, `You say: “${plain(j.ask)}”`, ...j.facts.map((f) => f + ".")],
-  })),
-];
+export const PAGES = [DAY].map((p) => ({ id: p.id, name: p.name, title: p.title, about: p.about, h1: p.name, words: [p.about] }));
 
 // js/app.js and everything it imports, so the browser asks for them all at once. The 3D (import(…)) stays out: it comes later.
 function modules(f = "js/app.js", seen = new Set()) {

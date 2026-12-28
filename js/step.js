@@ -1,7 +1,7 @@
 /* One flick, one thing. A wheel, a trackpad, a key or a finger moves straight to the next stop. */
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
   root = document.documentElement;
-export function stepper(blocked, slow = () => false) {
+export function stepper(slow = () => false) {
   let to = null,
     busy = 0,
     free = 0,
@@ -66,7 +66,7 @@ export function stepper(blocked, slow = () => false) {
   addEventListener(
     "wheel",
     (e) => {
-      if (e.ctrlKey || blocked() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       e.preventDefault();
       const d = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 800 : 1),
         dir = Math.sign(e.deltaY),
@@ -90,7 +90,7 @@ export function stepper(blocked, slow = () => false) {
     { passive: false },
   );
   addEventListener("keydown", (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || blocked()) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const on = e.target,
       space = e.key === " ";
     if (on.matches?.("input, textarea, select") || (space && on.closest?.("button, a"))) return;
@@ -103,7 +103,7 @@ export function stepper(blocked, slow = () => false) {
   /* a scroll bar let go, or the Tab key, can leave the page between two things: it settles on the nearer one */
   const typing = () => document.activeElement?.matches?.("input, textarea"),
     settle = () => {
-      if (to === null && !finger && !blocked() && !typing()) go(near(), 260);
+      if (to === null && !finger && !typing()) go(near(), 260);
     };
   let finger = null;
   addEventListener("scrollend", settle);
@@ -111,7 +111,7 @@ export function stepper(blocked, slow = () => false) {
   addEventListener(
     "touchstart",
     (e) => {
-      finger = e.touches.length === 1 && !blocked() && !typing() ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : { own: 1 };
+      finger = e.touches.length === 1 && !typing() ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : { own: 1 };
     },
     { passive: true },
   );
