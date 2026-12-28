@@ -1,0 +1,53 @@
+/* Without JavaScript nothing can be drawn: the page says what X0 Bot is, links the rest, and gives every device its download. */
+.top,
+.menu,
+main,
+footer {
+  display: none !important;
+}
+.nojs {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8vh 24px 0;
+  font:
+    400 18px/1.5 Geist,
+    system-ui,
+    sans-serif;
+  color: #0b0b0c;
+}
+.nojs + .nojs {
+  padding-bottom: 12vh;
+}
+.nojs h1 {
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+.nojs p {
+  margin: 12px 0;
+}
+.nojs ul {
+  margin-top: 28px;
+  columns: 2;
+}
+.nojs li a {
+  display: inline-block;
+  padding: 5px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nojs .get {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.nojs .get a {
+  padding: 10px 18px;
+  border-radius: 10px 10px 22px 22px;
+  background: #0b0b0c;
+  color: #fff;
+}

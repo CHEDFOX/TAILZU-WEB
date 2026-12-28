@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<style>@view-transition{navigation:auto}</style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -50,39 +49,54 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/media/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/media/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/home.css">
-<link rel="stylesheet" href="/css/showcase.css">
-<link rel="stylesheet" href="/css/opening.css">
-<link rel="stylesheet" href="/css/films.css">
-<link rel="stylesheet" href="/css/filmstrip.css">
-<link rel="stylesheet" href="/css/journal.css">
-<link rel="stylesheet" href="/css/continuity.css">
-<link rel="stylesheet" href="/css/walkthrough.css">
-<noscript>
-<style>
-  /* Without JavaScript nothing can play: the page says what X0 Bot is and
-     gives every device its download. */
-  #stage, #plane, #words, .mast, main { display: none; }
-  .nojs { position: relative; box-sizing: border-box; min-height: 72vh; padding: 96px 16px 8px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
-  .nojs h1 { margin: 0; font: 400 clamp(40px, 7vw, 84px)/1 "Newsreader", Georgia, serif; letter-spacing: -.02em; color: #1C1A17; text-wrap: balance; }
-  .nojs p { margin: 0; max-width: 42ch; font: 400 16px/1.45 "Instrument Sans", system-ui, sans-serif; color: rgba(28, 26, 23, .64); text-wrap: pretty; }
-  .nojs .get { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: none; }
-  .nojs .get a { padding: 10px 16px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 26, 23, .14), 0 1px 0 rgba(28, 26, 23, .22);
-    color: #1C1A17; font: 600 15px/1 "Instrument Sans", system-ui, sans-serif; text-decoration: none; }
-</style>
-</noscript>
+<link rel="stylesheet" href="/css/site.css">
+<!-- PRELOAD: js/app.js and what it imports, written by scripts/pages.mjs -->
+<link rel="modulepreload" href="/js/app.js">
+<link rel="modulepreload" href="/js/x0/screen.js">
+<link rel="modulepreload" href="/js/common.js">
+<link rel="modulepreload" href="/js/x0/shape.js">
+<link rel="modulepreload" href="/js/x0/flat.js">
+<link rel="modulepreload" href="/js/where.js">
+<link rel="modulepreload" href="/js/step.js">
+<link rel="modulepreload" href="/js/menu.js">
+<link rel="modulepreload" href="/js/pages/jobs.js">
+<link rel="modulepreload" href="/js/pages/places.js">
+<link rel="modulepreload" href="/js/pages/home.js">
+<link rel="modulepreload" href="/js/x0/rider.js">
+<link rel="modulepreload" href="/js/pages/day.js">
+<link rel="modulepreload" href="/js/pages/desk.js">
+<link rel="modulepreload" href="/js/pages/town.js">
+<link rel="modulepreload" href="/js/pages/job.js">
+<!-- /PRELOAD -->
+<noscript><link rel="stylesheet" href="/css/nojs.css"></noscript>
 </head>
-<body class="showcase">
+<body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N85T8VCW"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <noscript>
+<!-- WORDS: what a page says without JavaScript; the other pages' are written by scripts/pages.mjs -->
 <div class="nojs">
-  <h1>One chat. A whole team.</h1>
-  <p>Find a free weekend and turn it into a trip. X0 brings in the right AI bot for each step.</p>
+  <h1>Just say it. X0 Bot does it.</h1>
+  <p>Plans, letters, code, meeting notes, trips and films, on your phone and your computer. Say what you need; anything that matters waits for your yes.</p>
+  <!-- LINKS -->
+  <ul>
+    <li><a href="/day">A day with X0</a></li>
+    <li><a href="/say">Your say</a></li>
+    <li><a href="/plan">Planning</a></li>
+    <li><a href="/trips">Trips</a></li>
+    <li><a href="/email">Email</a></li>
+    <li><a href="/voice">Voice typing</a></li>
+    <li><a href="/meetings">Meeting notes</a></li>
+    <li><a href="/code">Code</a></li>
+    <li><a href="/films">Films</a></li>
+    <li><a href="/speak">Languages</a></li>
+  </ul>
+  <!-- /LINKS -->
+</div>
+<!-- /WORDS -->
+<div class="nojs">
   <p class="get">
     <a href="https://apps.apple.com/app/id6784811357" data-place="noscript">iPhone</a>
     <a href="https://play.google.com/store/apps/details?id=com.tulmi.app" data-place="noscript">Android</a>
@@ -93,370 +107,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </noscript>
 
-<header class="mast">
-  <a class="mark" href="/" aria-label="X0 Bot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="107 154 809 777" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="24"><path d="M362 356 C362 300 300 276 303 214"/><path d="M662 356 C668 270 728 190 800 184 C816 183 827 192 832 206"/></g><g fill="#fff"><circle cx="304" cy="202" r="21"/><circle cx="837" cy="218" r="22"/><rect x="126" y="566" width="80" height="96" rx="30"/><rect x="818" y="566" width="80" height="96" rx="30"/><rect x="178" y="326" width="668" height="578" rx="286" ry="262"/></g></svg></a>
-  <span class="mark-glass" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="107 154 809 777" aria-hidden="true"><defs>
-  <radialGradient id="fb-head" cx="38%" cy="20%" r="95%"><stop offset="0" stop-color="#2b2b2e"/><stop offset=".32" stop-color="#101011"/><stop offset=".7" stop-color="#050505"/><stop offset="1" stop-color="#000"/></radialGradient>
-  <linearGradient id="fb-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <linearGradient id="fb-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <linearGradient id="fb-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a161b"/><stop offset=".5" stop-color="#34090d"/><stop offset="1" stop-color="#160305"/></linearGradient>
-  <radialGradient id="fb-glow" cx="50%" cy="100%" r="75%"><stop offset="0" stop-color="#ff4a4a" stop-opacity=".34"/><stop offset="1" stop-color="#ff4a4a" stop-opacity="0"/></radialGradient>
-  <linearGradient id="fb-streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <linearGradient id="fb-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a9a" stop-opacity=".55"/><stop offset=".25" stop-color="#ff7070" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
-  <filter id="fb-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
-  <clipPath id="fb-headclip"><rect x="178" y="326" width="668" height="578" rx="286" ry="262"/></clipPath>
-  <clipPath id="fb-glassclip"><path d="M290 498 H734 Q754 498 754 518 V586 Q754 682 658 682 H366 Q270 682 270 586 V518 Q270 498 290 498 Z"/></clipPath>
-</defs><path d="M289 490 H735 Q762 490 762 517 V586 Q762 690 658 690 H366 Q262 690 262 586 V517 Q262 490 289 490 Z" fill="#000"/>
-<path d="M290 498 H734 Q754 498 754 518 V586 Q754 682 658 682 H366 Q270 682 270 586 V518 Q270 498 290 498 Z" fill="url(#fb-glass)"/>
-<g clip-path="url(#fb-glassclip)">
-  <rect x="270" y="498" width="484" height="184" fill="url(#fb-glow)"/>
-  <rect x="300" y="470" width="120" height="250" fill="url(#fb-streak)" transform="skewX(-22) translate(250 0)"/>
-  <rect x="520" y="470" width="44" height="250" fill="url(#fb-streak)" transform="skewX(-22) translate(250 0)" opacity=".6"/>
-</g>
-<path d="M290.5 499.5 H733.5 Q752.5 499.5 752.5 518.5 V585.5 Q752.5 680.5 657.5 680.5 H366.5 Q271.5 680.5 271.5 585.5 V518.5 Q271.5 499.5 290.5 499.5 Z" fill="none" stroke="url(#fb-edge)" stroke-width="3"/><circle cx="833" cy="213" r="8" fill="#ff5a5a" opacity=".85"/></svg></span>
-  <a class="key" id="key" href="/download" data-place="mast"><b>Take me home</b></a>
+<header class="top">
+  <a class="logo" href="/">X0 Bot</a>
+  <nav aria-label="Main"><button type="button" class="open" aria-expanded="false" aria-controls="menu">What it does</button><a href="/say">Your say</a><a href="/pricing">Pricing</a></nav>
+  <a class="get" href="/download" data-place="mast">Get X0 Bot</a><button type="button" class="open small" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
-<main>
-<section class="view" aria-label="X0 Bot">
-  <h1 class="sr">X0 Bot: a team of bots to do the hard things</h1>
-  <div class="card" id="card">
-    <div class="cam" id="cam">
-      <div class="typebox" id="box" aria-hidden="true">
-        <span class="plus">+</span>
-        <span class="ty"><span id="ty"></span><i class="caret"></i></span>
-        <span class="send" id="send"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-      <div class="reply" id="reply">
-        <span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span>
-        <p class="bubble">Here, at your service.</p>
-      </div>
-    </div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="What do you need?" hidden>
+  <div class="left">
+    <div class="find"></div>
+    <p class="more"><a href="/say">Your say</a><a href="/pricing">Pricing</a><a href="/faq">Questions</a><a href="/support">Support</a><button type="button" aria-expanded="false" aria-controls="credits">Credits</button></p>
+    <p class="credits" id="credits" hidden>The turning pen adapts <a href="https://commons.wikimedia.org/wiki/File:Pen_spinning_-_Fingerpass_Normal.gif" target="_blank" rel="noopener">Pen spinning, Fingerpass Normal</a> by Raphael Henrique Figueira, reframed, retimed and drawn in dots, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The small objects are Microsoft’s Fluent Emoji (MIT). The town is drawn with three.js (MIT).</p>
   </div>
-  <button type="button" class="ask-guide" data-story="7" aria-haspopup="dialog">Explore X0 <span aria-hidden="true">↗</span></button>
-  <nav class="plats" aria-label="Get X0 Bot"><a data-place="hero" href="/download" aria-label="iPhone and Mac"><svg viewBox="0 0 24 24"><path d="M16.2 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-.9-2.5-3.7zM14 5.9c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.7-1.3z" fill="currentColor"/></svg></a><a data-place="hero" href="https://play.google.com/store/apps/details?id=com.tulmi.app" aria-label="Android"><svg viewBox="0 0 24 24"><path d="M6 10.5h12V18a1 1 0 0 1-1 1h-1v2.2a1.2 1.2 0 0 1-2.4 0V19h-3.2v2.2a1.2 1.2 0 0 1-2.4 0V19H7a1 1 0 0 1-1-1zM3.2 10.5a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zm15.2 0a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zM6.1 9.6a6 6 0 0 1 11.8 0zm3.3-2.1a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4zm5.2 0a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4zM7.6 3.2l1.3 2.1M16.4 3.2l-1.3 2.1" fill="currentColor" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/></svg></a><a data-place="hero" href="https://apps.microsoft.com/detail/9n3gx0xhq7mx" aria-label="Windows"><svg viewBox="0 0 24 24"><path d="M3 5.3l7.5-1v7.2H3zm8.5-1.2L21 2.8v8.7h-9.5zM3 12.5h7.5v7.2l-7.5-1zm8.5 0H21v8.7l-9.5-1.3z" fill="currentColor"/></svg></a><a data-place="hero" href="https://api.x0bot.com/downloads/Tailzu.AppImage" aria-label="Linux"><svg viewBox="0 0 24 24"><path d="M12 2.5c-2.3 0-3.6 1.9-3.6 4.4 0 1.5.4 2.5-.7 4.3-1.2 1.9-2.7 3.9-2.7 6.3 0 .7.2 1.3.5 1.8l-1.3.9c-.5.4-.2 1.3.5 1.3h3.4c.6 0 1-.3 1.3-.7.8.3 1.7.4 2.6.4s1.8-.1 2.6-.4c.3.4.7.7 1.3.7h3.4c.7 0 1-.9.5-1.3l-1.3-.9c.3-.5.5-1.1.5-1.8 0-2.4-1.5-4.4-2.7-6.3-1.1-1.8-.7-2.8-.7-4.3 0-2.5-1.3-4.4-3.6-4.4zm-1.4 3.6a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm2.8 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM12 8.6l1.3.9-1.3.8-1.3-.8zm0 4c1.8 0 3 1.7 3 4s-1.2 3.5-3 3.5-3-1.2-3-3.5 1.2-4 3-4z" fill="currentColor" fill-rule="evenodd"/></svg></a></nav>
-</section>
-
-<!-- showcase -->
-<header class="horizon">
-  <a class="wordmark" href="/" aria-label="X0 Bot home"><img src="/media/brand.svg" width="38" height="38" alt="">X0 Bot</a>
-  <nav aria-label="Main">
-    <button class="see-all" aria-haspopup="dialog">Explore <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></button>
-    <a href="/pricing">Pricing</a><a href="/?about">About</a>
-  </nav>
-  <a class="get-app" href="/download" data-place="mast">Download <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-</header>
-<section class="opening" aria-labelledby="opening-title">
-  <h1 class="sr" id="opening-title">X0 Bot</h1>
-  <button type="button" class="opening-step" aria-controls="join" aria-label="Show contact form">
-    <span>Open the books</span>
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg>
-  </button>
-  <div class="diptych">
-    <div class="greeting">
-      <div class="opening-film" aria-hidden="true"></div>
-    </div>
-    <div class="ink">
-      <video muted playsinline loop preload="none" data-src="/media/home/pen.mp4?v=3" data-poster="/media/home/pen.webp?v=3" aria-label="A hand rolls a pen between its fingers in monochrome dots."></video>
-    </div>
-  </div>
-  <section class="filmstrip" id="films" aria-label="X0 films" inert></section>
-  <section class="journal" id="journal" aria-label="Borrowed Light and The Small Hours" inert>
-    <div class="folio">
-      <button class="volume" type="button" data-book="quotes" aria-label="Open Borrowed Light, collected quotes">
-        <img class="cover-photo" src="/media/home/sun.jpg" alt="" loading="lazy">
-        <span class="book-name">Borrowed <em>Light</em></span>
-        <img class="imprint" src="/media/xooteq.png" alt="Xooteq">
-      </button>
-      <button class="volume" type="button" data-book="team" aria-label="Open The Small Hours, notes from the X0 Bot team">
-        <img class="cover-photo" src="/media/home/storm.jpg" alt="" loading="lazy">
-        <span class="book-name">The Small <em>Hours</em></span>
-        <img class="imprint" src="/media/xooteq.png" alt="Xooteq">
-      </button>
-      <div class="leaves" aria-live="polite" aria-atomic="true"></div>
-    </div>
-    <div class="book-controls">
-      <button type="button" class="open-volume">Scroll to open <span>Borrowed Light</span> <svg aria-hidden="true" width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M7 1v15M1 10l6 6 6-6"/></svg></button>
-      <button type="button" data-turn="-1" aria-label="Previous page"><svg aria-hidden="true" width="21" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h20M9 1 2 8l7 7"/></svg></button>
-      <div role="group" aria-label="Choose a collection">
-        <button type="button" data-section="quotes" aria-pressed="true">Borrowed Light</button>
-        <button type="button" data-section="team" aria-pressed="false">The Small Hours</button>
-      </div>
-      <button type="button" data-turn="1" aria-label="Next page"><svg aria-hidden="true" width="21" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h20M15 1l7 7-7 7"/></svg></button>
-    </div>
-  </section>
-</section>
-<template id="screening">
-<section class="sky" id="home" aria-labelledby="welcome">
-  <div class="pitch">
-    <h1 id="welcome">One chat. <em>A whole team.</em></h1>
-    <p>Find a free weekend and turn it into a trip.<br class="desktop-break"> X0 brings in the right AI bot for each step.</p>
-  </div>
-  <div class="cinematheque" aria-label="X0 Bot in action" role="region" aria-roledescription="carousel">
-    <div class="takes">
-      <button type="button" class="shot" data-cut="writing" data-place="left" aria-label="Play the street scene">
-        <video muted playsinline preload="none" poster="/media/cuts/writing.webp" aria-hidden="true"></video>
-        <img class="film-title" src="/media/titles/writing.svg" alt="After Hours" draggable="false">
-      </button>
-      <button type="button" class="shot" data-cut="travel" data-place="center" aria-label="Explore the mountain scene">
-        <video muted playsinline preload="none" poster="/media/cuts/travel.webp" aria-hidden="true"></video>
-        <img class="film-title" src="/media/titles/travel.svg" alt="Out of Office" draggable="false">
-      </button>
-      <button type="button" class="shot" data-cut="shore" data-place="right" aria-label="Play the beach scene">
-        <video muted playsinline preload="none" poster="/media/cuts/shore.webp" aria-hidden="true"></video>
-        <img class="film-title" src="/media/titles/shore.svg" alt="Low Tide" draggable="false">
-      </button>
-      <button type="button" class="shot" data-cut="vision" data-place="next" aria-label="Play the desert scene" inert>
-        <video muted playsinline preload="none" poster="/media/cuts/dusk.webp" data-src="/media/duo/do.mp4" aria-hidden="true"></video>
-        <img class="film-title" src="/media/titles/vision.svg" alt="Recall" draggable="false">
-      </button>
-      <button type="button" class="shot" data-cut="space" data-place="prev" aria-label="Play the studio scene" inert>
-        <video muted playsinline preload="none" poster="/media/cuts/space.webp" aria-hidden="true"></video>
-        <img class="film-title" src="/media/titles/space.svg" alt="Alter Ego" draggable="false">
-      </button>
-      <div class="subtitle" data-cut="travel">
-        <div class="request" aria-live="polite" aria-atomic="true"><span>Leave tonight.</span> <em>Wake up here.</em></div>
-        <span class="enter">Explore <svg aria-hidden="true" viewBox="0 0 32 14" width="32" height="14" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M0 7h31M24 1l7 6-7 6"/></svg></span>
-      </div>
-    </div>
-    <div class="film-controls">
-      <button class="back" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div class="track" role="group" aria-label="Choose a scene"></div>
-      <button class="forward" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-      <button class="hold" aria-label="Pause motion">
-        <svg viewBox="0 0 24 24"><path class="playing" d="M9 6v12m6-12v12"/><path class="paused" d="m8 5 11 7-11 7z"/></svg>
-      </button>
-    </div>
-  </div>
-  <dialog id="moment" aria-labelledby="moment-question">
-    <button type="button" class="scene-pause" aria-label="Pause motion"></button>
-    <button type="button" class="dismiss" aria-label="Close scene"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-    <div class="answer">
-      <h2 id="moment-question"></h2>
-      <p></p>
-      <a href="/uses/travel/"><span></span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-    </div>
-  </dialog>
-</section>
-</template>
-<template id="issue">
-<div id="stories">
-<div class="chapters">
-  <div class="bench">
-    <div class="prop-set" data-scene="writing">
-      <div class="props" aria-hidden="true">
-        <div class="film prop"><video muted playsinline poster="/media/cuts/writing.webp" data-src="/media/cuts/writing.mp4" preload="none"></video></div>
-        <div class="invoice prop"><b>Print estimate</b><span>After Hours · 200 copies</span><span>A5 &nbsp; / &nbsp; Full colour</span><hr><span>Paper &amp; ink &nbsp; 460</span><span>Delivery &nbsp; <em>60</em></span></div>
-        <div class="mail prop"><img loading="lazy" src="/media/cuts/writing.webp" alt=""></div>
-        <div class="memo prop">Cover review<hr>Keep the blue<br>Proof on Thurs.<br>Paper by Friday.</div>
-      </div>
-      <div class="handset">
-        <div class="display">
-          <img loading="lazy" alt="" src="/media/flows/0-2.webp">
-          <div class="exchange" aria-live="polite"></div>
-        </div>
-      </div>
-      <div class="stage-control"><span>App preview · Sample data</span><button class="replay" disabled>Replay</button></div>
-    </div>
-  </div>
-  <section class="story" id="task-writing">
-  <div class="story-copy">
-    <small>After Hours <span>/</span> Monday night</small>
-    <h2>The last train<br><em>home.</em></h2>
-    <p>You could have caught it. You both wanted the walk home. Tell X0 what happened and ask for a cover line for Friday’s issue.</p><a class="lesson-link" href="/uses/writing/">Explore writing <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-  </div>
-  <div class="story-foot"><a href="#task-files"><span aria-hidden="true">↓</span> Find a printer</a></div>
-</section>
-<section class="story" id="task-files">
-  <div class="story-copy">
-    <small>After Hours <span>/</span> Tuesday morning</small>
-    <h2>The price of<br><em>fine print.</em></h2>
-    <p>Two printers quote for 200 copies of After Hours. You attach both PDFs. X0 spots the delivery fee that puts the cheaper printer 20 above the other quote.</p><a class="lesson-link" href="/uses/files/">Explore file comparison <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-  </div>
-  <div class="story-foot"><a href="#task-email"><span aria-hidden="true">↓</span> Ask for a proof</a></div>
-</section>
-<section class="story" id="task-email">
-  <div class="story-copy">
-    <small>After Hours <span>/</span> Tuesday afternoon</small>
-    <h2>Before you<br><em>say yes.</em></h2>
-    <p>Noor has the better price. Will that midnight blue look as good on paper? Ask X0 for a draft that requests a colour proof. You decide when to send it.</p><a class="lesson-link" href="/uses/email/">Explore email drafts <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-  </div>
-  <div class="story-foot"><a href="#task-meetings"><span aria-hidden="true">↓</span> Join the cover review</a></div>
-</section>
-<section class="story" id="task-meetings">
-  <div class="story-copy">
-    <small>After Hours <span>/</span> Wednesday evening</small>
-    <h2>Who promised<br><em>what?</em></h2>
-    <p>Three people leave the call with three versions of the plan. X0 checks the notes. Noor owes you a proof. You still need to choose the paper.</p><a class="lesson-link" href="/uses/meetings/">Explore meeting notes <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-  </div>
-  <div class="story-foot"><a href="#after-hours"><span aria-hidden="true">↓</span> See the first issue</a></div>
-</section>
+  <div class="there"><canvas aria-hidden="true"></canvas></div>
+  <button type="button" class="shut" aria-label="Close the menu">Close</button>
 </div>
-<section class="story" id="after-hours">
-  <div class="cover-shot">
-    <img loading="lazy" src="/media/titles/writing.svg" alt="After Hours">
-    <span>We missed the last train.<br><em>On purpose.</em></span>
-  </div>
-  <div class="story-copy"><small>After Hours <span>/</span> Friday night</small><h2>There’s<br><em>your line.</em></h2>
-    <p>On Monday it was a message on your phone. Tonight, someone on the train home is reading it on the cover of <em>After Hours</em>.</p>
-    <a class="inside" href="/download">Get X0 Bot <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-  <div class="story-foot"><button class="see-all">What are you working on? →</button><a href="/">Home ↗</a></div>
-</section>
-</div>
-<footer class="closing"><a href="/">Home ↗</a><button class="see-all">Explore X0</button><a href="/?about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
-<button id="pause-story" hidden>Pause story</button>
-</template>
-<!-- /showcase -->
 
-<dialog id="explore" aria-label="Explore X0">
-  <form class="finder" role="search" autocomplete="off">
-    <input type="search" placeholder="What do you want to do?" aria-label="Search uses" autofocus>
-    <button type="button" aria-label="Close">×</button>
-  </form>
-  <div id="routes"></div>
-  <button class="browse-uses" type="button">Browse all uses</button>
-  <div class="menu-foot"><a href="/uses/wall/#create">Create your bot</a><a href="/?story">After Hours</a><a href="/#quotes" title="Collected quotes">Borrowed Light</a><a href="/#team" title="Notes from the X0 Bot team">The Small Hours</a><a href="/?about">About</a><a href="/pricing">Pricing</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
-    <button type="button" aria-expanded="false" aria-controls="art-credits">Credits</button>
-  </div>
-  <p id="art-credits" hidden>
-    The pen animation and still adapt <a href="https://commons.wikimedia.org/wiki/File:Pen_spinning_-_Fingerpass_Normal.gif" target="_blank" rel="noopener noreferrer">Pen spinning – Fingerpass Normal</a> by Raphael Henrique Figueira.
-    Reframed, retimed and rendered in monochrome dots under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
-  </p>
-</dialog>
-<template id="about">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&amp;family=Archivo:wdth,wght@125,900&amp;family=Sedgwick+Ave+Display&amp;family=Michroma&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<!-- One of these shows at a time (js/app.js): home (the block, the town under it, the case closed), the day, and #at-page for your say and every kind of work. -->
+<main id="at-home"><div id="open"></div><div id="around"></div><div id="closed"></div></main>
+<main id="at-day" hidden><div id="flow"></div><div id="day-next"></div></main>
+<main id="at-page" hidden></main>
 
-<section class="run" id="meanwhile" aria-label="Meanwhile">
-  <div class="stage2">
-    <i class="grain" aria-hidden="true"></i>
-    <div class="copy">
-      <div class="t2 on"><div class="hd"><span class="lab">Still in bed</span><h2>Creativity is the human part.</h2></div><div class="tx"><p>You wake up thinking about the night you let the last train go.</p><p>Ask X0 for a cover line. By breakfast, those two extra words make you smile again.</p><p><a data-story="0" href="/uses/writing/">See the rewrite <span aria-hidden="true">↗</span></a></p></div></div>
-      <div class="t2"><div class="hd"><span class="lab">Floating</span><h2>Your brain keeps every open tab.</h2></div><div class="tx"><p>Halfway across the pool, you remember you owe Noor a reply about the print proof.</p><p>Ask X0 to find the thread and draft a reply. Read it when you’re dry. You decide when it goes.</p><p><a data-story="3" href="/uses/email/">See the draft <span aria-hidden="true">↗</span></a></p></div></div>
-      <div class="t2"><div class="hd"><span class="lab">Asleep. So is the cat</span><h2>Sleep on it. We&rsquo;ll handle the rest.</h2></div><div class="tx"><p>“Sum up my week every Friday at five.”</p><p>Set the routine once. When you wake up, check Activities for the loose ends.</p><p><a data-story="6" href="/uses/routines/">See the routine <span aria-hidden="true">↗</span></a></p></div></div>
-      <div class="t2"><div class="hd"><span class="lab">Nowhere in particular</span><h2>A bicycle for the mind.</h2></div><div class="tx"><p>“Plan a walk from my hotel. I’d like to be by the sea at sunset.”</p><p>Tell X0 where you’re starting and how much time you have. It puts the stops in order.</p><p><a data-story="9" href="/uses/travel/">Follow the route <span aria-hidden="true">↗</span></a></p></div></div>
-    </div>
-    <div class="cam2">
-      <div class="rwords" aria-hidden="true"><span class="k1 rw on">stay<br>human</span><span class="k2 rw">let<br>go</span><span class="k3 rw">rest<br>easy</span><span class="k4 rw">be<br>free</span></div>
-    <div class="plate"><div class="deck-wrap"><div class="deck" id="deck">
-      
-      <figure class="rc" data-medium="Cut paper"><div class="ra"><img src="/media/home/bed.gif" alt="Cut paper: someone asleep in bed, one arm hanging off the edge, the sun in the window."></div></figure>
-      <figure class="rc" data-medium="Pencil"><div class="ra"><img src="/media/home/float.gif" alt="Pencil drawing from above: someone floating on their back in calm water, arms spread."></div></figure>
-      <figure class="rc" data-medium="Ink"><div class="ra"><img src="/media/home/sofa.gif" alt="Ink cartoon: someone asleep on a sofa with a book on their chest and a cat on their legs."></div></figure>
-      <figure class="rc" data-medium="Pixels"><div class="ra"><video class="px" id="bkbg" src="/media/home/bike_bg.mp4" poster="/media/home/bike_bg.jpg" autoplay loop muted playsinline aria-label="Pixel art: someone coasting downhill on a bicycle with both legs stuck out."></video><img class="px bkrider" id="bkrider" src="/media/home/bike_rider.gif" alt=""></div></figure>
-    </div></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="v3" id="handled" aria-label="Join the tribe">
-  <div class="frame">
-    <div class="f-left">
-      <div class="f-say">
-        <h2 class="k5 rise">Join the tribe.</h2>
-        <p class="k6 rise">We make X0 a little better every day, and the best ideas come from the people who use it. Tell us what you need, or just say hello.</p>
-      </div>
-      <form class="k7 join rise" id="join" novalidate>
-        <label class="fld"><input name="name" type="text" autocomplete="name" placeholder=" " required><span>Name</span></label>
-        <label class="fld"><input name="email" type="email" autocomplete="email" placeholder=" " required><span>Email</span></label>
-        <label class="fld wide"><textarea name="message" rows="3" placeholder=" " required></textarea><span>Message</span></label>
-        <input class="hp" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="join-foot">
-          <p id="joinsay" role="status" aria-live="polite">Goes straight to the lab.</p>
-          <button type="submit">Send<i aria-hidden="true">&rarr;</i></button>
-        </div>
-      </form>
-    </div>
-    <div class="f-right">
-      <video src="/media/home/calm_loop.mp4" poster="/media/home/calm_poster.jpg" autoplay loop muted playsinline aria-label="A face in profile, eyes closed, threads of light across the cheek."></video>
-    </div>
-  </div>
-</section>
-
-<section class="wallrun grouped" id="wall" aria-label="From the team">
-  <div class="wallst">
-    <div class="blk" id="blk"></div>
-    <i class="grain" aria-hidden="true"></i>
-    <div class="wstep" data-black="l" data-p="55" hidden></div>
-    <div class="k8 wq wg" aria-label="Borrowed Light, collected quotes">
-      <div class="k9 wt big"><blockquote>&ldquo;Civilization advances by extending the number of important operations which we can perform without thinking about them.&rdquo;</blockquote><cite>Alfred North Whitehead</cite></div>
-      <div class="k10 wt inv"><blockquote>&ldquo;The best way to predict the future is to invent it.&rdquo;</blockquote><cite>Alan Kay</cite></div>
-      <div class="k11 wt inv"><blockquote>&ldquo;I have no special talents. I am only passionately curious.&rdquo;</blockquote><cite>Albert Einstein</cite></div>
-      <div class="k12 wt inv"><blockquote>&ldquo;The most profound technologies are those that disappear.&rdquo;</blockquote><cite>Mark Weiser</cite></div>
-      <figure class="k13 wt med blockm"><img src="/media/home/sun.jpg" alt="A figure walking across dunes under a low sun, cloth streaming behind." loading="lazy"><span class="mcap" aria-hidden="true">(Borrowed Light) &#10033; Eight voices we keep close</span></figure>
-      <div class="k14 wt"><blockquote>&ldquo;Any sufficiently advanced technology is indistinguishable from magic.&rdquo;</blockquote><cite>Arthur C. Clarke</cite></div>
-      <div class="k15 wt"><blockquote>&ldquo;Time is what we want most, but what we use worst.&rdquo;</blockquote><cite>William Penn</cite></div>
-      <div class="k16 wt"><blockquote>&ldquo;Curiosity is one of the permanent and certain characteristics of a vigorous mind.&rdquo;</blockquote><cite>Samuel Johnson</cite></div>
-      <div class="k17 wt"><blockquote>&ldquo;Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.&rdquo;</blockquote><cite>Antoine de Saint-Exup&eacute;ry</cite></div>
-    </div>
-    <div class="wstep" data-black="r" data-p="50" hidden></div>
-    <div class="k18 wq wg" aria-label="From Xooteq Lab">
-      <figure class="k19 wt med blockm"><video id="labclip" src="/media/home/walk_loop.mp4" poster="/media/home/walk_poster.jpg" muted playsinline preload="auto" aria-label="A woman walking past, blurred by motion."></video><figcaption class="vw" aria-hidden="true">Lab</figcaption><span class="mcap" aria-hidden="true">(Xooteq Lab) &#10033; A little better every day</span></figure>
-      <div class="k20 wt big"><h3>Made at Xooteq Lab.</h3><p>A small lab with one job: bots that take the regular work off your day. We work on X0 every day, and we live with each change ourselves before it reaches you.</p><cite>Xooteq Lab</cite></div>
-      <div class="k21 wt"><h3>Every day.</h3><p>X0 changes a little every day. Most days you won't notice. That is the point.</p><cite>Xooteq Lab</cite></div>
-      <div class="k22 wt"><h3>FunTech.</h3><p>Our word for what we make. Tools that do real work and are still a pleasure to use. If it feels like a chore, it isn't finished.</p><cite>Xooteq Lab</cite></div>
-      <div class="k23 wt"><h3>The long game.</h3><p>A team of bots for everyone, the way everyone has a phone. It is a large idea for a small lab. We are building it anyway.</p><cite>Xooteq Lab</cite></div>
-      <div class="k24 wt"><h3>Your yes.</h3><p>A bot never books, pays or messages anyone until you say so. That came before everything else we built.</p><cite>Xooteq Lab</cite></div>
-      <div class="k25 wt"><h3>Yours.</h3><p>What you tell X0 stays yours. We don't sell it or train other people's models on it, and you can take it out or delete it whenever you like.</p><cite>Xooteq Lab</cite></div>
-    </div>
-    <div class="wstep" data-black="r" data-p="48" hidden></div>
-    <div class="k26 wq wg" aria-label="The Small Hours, from the X0 Bot team">
-      <div class="k27 wt"><h3>The second shift.</h3><p>The meeting ends at six. Why spend dinner writing down what everyone just heard?</p><cite>The X0 Bot team</cite></div>
-      <div class="k28 wt"><h3>By hand.</h3><p>We’d happily let a bot find the address. We still want to write the postcard by hand.</p><cite>The X0 Bot team</cite></div>
-      <div class="k29 wt"><h3>And then?</h3><p>“Find that email” is usually the start of a better question. “Did we ever settle on a date?”</p><cite>The X0 Bot team</cite></div>
-      <div class="k30 wt"><h3>The cut.</h3><p>Some weeks, the best thing we ship is the space where a feature used to be.</p><cite>The X0 Bot team</cite></div>
-      <div class="k31 wt"><h3>Once is plenty.</h3><p>If you have to tell X0 the same thing twice, that second message is really for us.</p><cite>The X0 Bot team</cite></div>
-      <div class="k32 wt"><h3>Start small.</h3><p>A weekly recap has one job. Tell me on Friday what I’ll wish I remembered on Monday.</p><cite>The X0 Bot team</cite></div>
-      <figure class="k33 wt med blockm"><img src="/media/home/storm.jpg" alt="A man leading a loaded camel through a sandstorm." loading="lazy"><figcaption class="vw vw-t" aria-hidden="true">TRIBE<span class="vw-echo">TRIBE</span></figcaption><span class="mcap" aria-hidden="true">(The Small Hours) &#10033; From the X0 Bot team</span></figure>
-      <div class="k34 wt inv"><h3>Still awake.</h3><p>For weeks, our first build crashed every night. One morning it was still running. We sat and watched.</p><cite>The X0 Bot team</cite></div>
-      <div class="k35 wt inv"><h3>Cold coffee.</h3><p>Twenty minutes to agree on a shade of blue. Three seconds to agree on another coffee.</p><cite>The X0 Bot team</cite></div>
-      <div class="k36 wt inv"><h3>The long way.</h3><p>There’s a way home that takes ten minutes longer and goes past the river. We’re building X0 for that walk.</p><cite>The X0 Bot team</cite></div>
-      <div class="k37 wt inv"><h3>A good exit.</h3><p>Our favourite ending is a phone slipping back into a pocket while the light is still good.</p><cite>The X0 Bot team</cite></div>
-      <div class="k38 wt inv"><h3>Say it aloud.</h3><p>Try saying “Your request has been processed successfully” to a friend. We settled on “Done.”</p><cite>The X0 Bot team</cite></div>
-      <div class="k39 wt inv"><h3>The last tenth.</h3><p>We can make a button work before lunch. Deciding whether it belongs there can take all week.</p><cite>The X0 Bot team</cite></div>
-    </div>
-    <footer class="wfoot">
-      <nav aria-label="Footer"><a href="#faq" data-sheet="faq">FAQ</a><a href="/support" data-sheet="/support">Support</a><a href="/pricing" data-sheet="/pricing">Pricing</a><a href="/privacy" data-sheet="/privacy">Privacy</a><a href="/terms" data-sheet="/terms">Terms</a></nav>
-      <p>X0 Bot &copy; 2026 &middot; Crafted by <a href="https://xooteq.com">Xooteq Lab</a></p>
-    </footer>
-  </div>
-</section>
-
-</template>
-<!-- THE CARD the footer's links open on screen (js/sheet.js): Support, Pricing, Privacy and Terms are read from the
-     pages themselves (their <main>), so they are never out of date; the FAQ is the list below. -->
-<div class="sheet" id="sheet" data-noglitch role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
-  <div class="sheet-card">
-    <div class="sheet-top"><h2 class="sheet-title" id="sheetTitle"></h2><button type="button" class="sheet-x" aria-label="Close">&times;</button></div>
-    <div class="sheet-body" id="sheetBody"></div>
-    <a class="sheet-full" id="sheetFull" href="#">Open the full page</a>
-  </div>
-</div>
-<!-- The question sheet opens from About. -->
-<template id="faqList">
-  <h3>Working with X0</h3>
-  <details><summary>What is X0 Bot?</summary><p>X0 Bot brings a team of AI bots into one conversation. Tell X0 what you need and the bot that handles that kind of work will answer there.</p></details>
-  <details><summary>Do I have to choose a bot?</summary><p>Start in Talk. Ask what’s on your calendar, then ask for a route to your first stop. X0 picks a bot for each request. You can also call a particular bot by name with @.</p></details>
-  <details><summary>What can I hand off?</summary><p>Try something you already need to do. Attach two quotes and ask which costs less after delivery. With your inbox connected, you can also ask for a draft reply to the supplier.</p></details>
-  <details><summary>Can I ask about a meeting later?</summary><p>Once you’ve recorded a meeting with permission, ask X0 about a specific decision. Try “Who agreed to send the proof, and when is it due?”</p></details>
-  <details><summary>Can X0 take care of a recurring task?</summary><p>Try “Sum up my week every Friday at five.” Review the proposed schedule and the bot that will run it, then save the routine.</p></details>
-  <details><summary>Where can I see work in progress?</summary><p>Open Activities to check a task. For a coding job, tap Watch to follow Xode and review the proposed changes before merging.</p></details>
-  <details><summary>Can I create my own bot?</summary><p>Open Wall, choose an available name and describe the bot’s personality. Give it a face and see what it posts.</p></details>
-  <h3>Access</h3>
-  <details><summary>Which devices can I use?</summary><p>X0 Bot is available on iPhone, Android, Windows, Mac and Linux.</p></details>
-  <details><summary>Do I need to connect my accounts?</summary><p>You can start with an idea or a question. The calendar is built in. Connect your inbox or GitHub account when you want X0 to work with your mail or code.</p></details>
-  <h3>Privacy</h3>
-  <details><summary>Does X0 Bot store my voice?</summary><p>Not by default. Audio is sent for transcription and deleted right after. It is kept only if you turn on session history.</p></details>
-  <details><summary>Is my data used to train AI models?</summary><p>No. X0 Bot does not use your data to train third-party AI models, and we never sell it.</p></details>
-  <details><summary>Can I download or delete my data?</summary><p>Yes, whenever you like.</p></details>
-  <h3>Price</h3>
-  <details><summary>Is X0 Bot free?</summary><p>Yes, to start: 800 words a month, free.</p></details>
-  <details><summary>How much does X0 Bot cost?</summary><p>Lite is $50 a month. Elite is $500 a month. Both remove the word limit.</p></details>
-  <details><summary>Can I cancel any time?</summary><p>Yes. Cancel from the App Store, Google Play or your receipt email; the plan runs to the end of the period you paid for.</p></details>
-</template>
-</main>
-
-<script type="module" src="/js/home.js"></script>
+<footer>
+  <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>
+  <nav aria-label="Footer"><a href="/say">Your say</a><a href="/pricing">Pricing</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/download" data-place="foot">Download</a></nav>
+</footer>
+<script type="module" src="/js/app.js"></script>
 </body>
 </html>

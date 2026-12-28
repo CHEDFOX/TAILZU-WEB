@@ -1,78 +1,64 @@
 # x0bot.com
 
-No build, no framework, no dependencies. One static page, and the API behind
-it for the backend's pages and the downloads.
+No build, no framework. Plain HTML, CSS and ES modules, one page for each address, and the API behind it for the
+backend's pages and the downloads. The one library is three.js, cut down to the parts used and kept in the repo
+(`js/vendor/`); it loads after the page is up.
 
 ```
-index.html            the page: markup for its four views, the tag manager inline, a <noscript> fallback; loads js/home.js
-css/home.css          everything the page looks like
-js/home.js            the opening card, the art card's scroll, the form, the wall; js/sheet.js is the card the foot's links open
-media/home/           the page's pictures and clips
-media/face.svg        Blip's face, the mark in the mast (the film's vector icon, on its own)
-js/                   the page's script: paper/ (grain, water, words, glitch: the fabric), stage.js (the fabric's loop, the hand and the scroll on the water, the key), main.js (the film and the views), minis.js and blip/ (the small bots)
-css/site.css          the look of the page before this one (not loaded; see The page)
-media/meet/           three short muted clips of people on a video call, for the meeting card (Mixkit, free stock video)
+index.html            the home page, and the mould the other pages are made from
+day.html, say.html, plan.html, trips.html, email.html, voice.html, meetings.html, code.html, films.html, speak.html
+                      written by scripts/pages.mjs, never by hand: the same page with its own title, summary and words
+css/site.css          everything the site looks like; css/nojs.css is for a browser without JavaScript
+js/                   the site: app.js decides which page shows, pages/ holds one file for each (archi.md has the whole map)
+media/                pictures, the pen's clip and the typeface
+scripts/pages.mjs     writes the pages above, the list of modules to fetch early, and pages.xml
 api/                  Meta's pixel as Vercel served it; unused on the VPS (see Meta's pixel)
-vercel.json           rewrites to the API, headers, the home page's CSP, caching: the one place they are written
-csp.mjs               writes index.html's inline hashes into the home page's CSP, then remakes deploy/nginx/
+vercel.json           rewrites to the API, redirects, headers, the CSP, caching: the one place they are written
+csp.mjs               writes the inline hashes into the CSP, then remakes deploy/nginx/
 deploy/               the VPS: nginx.mjs (vercel.json → nginx config), nginx/ (its output), ship.sh, check.sh
 .github/workflows/    deploy.yml: a push to main checks, then ships to the VPS
-robots.txt, og.png, <key>.txt (IndexNow)
-favicon.ico, favicon-32x32.png, favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png, site.webmanifest
+robots.txt, pages.xml (the site's own pages for search engines), og.png, <key>.txt (IndexNow)
+favicon.*, apple-touch-icon.png, icon-*.png, site.webmanifest
                       the app icon, cut from the brand's master picture (favicon.svg carries the same picture, for the backend's head)
 ```
 
-## The page
+## The pages
 
-Four views, mostly black and white, on an ordinary page that scrolls (`css/home.css`, `js/home.js`), under a mast
-that stays put: the face on the left, the key home on the right. Nothing is drawn
-by script: the pictures and clips are files in `media/home/`.
+Black and white, mostly white. X0 keeps its colours: its visor changes with the kind of work. One turn of the wheel, one
+swipe or one arrow key goes to the next whole screen.
 
-1. **The opening.** One white card in the middle of a white page. "hey X0" is typed and sent, the three dots think for
-   a few seconds, and the answer comes: "Here, at your service." Then "let's go home" is typed and sent, the key appears
-   in the card, black and empty, the page moves on to the next view by itself, and the key rises to its place in the
-   mast and is named: Take me home (`/download`). It plays once; the card then rests on the answer. Someone who scrolls
-   on first, or has motion reduced, simply has the key in the mast. At the foot of this view, every device as a mark.
-2. **The art card** (`#meanwhile`). The view holds while it is scrolled through. One white card stays still on the
-   right, the words stand in white on a black block that runs in from the left edge; the drawing inside it slides out as the next slides in, and its one red shape is drawn once it has arrived.
-   The words on the left change with it. Red is used nowhere else.
-3. **Join the tribe** (`#handled`). A black sheet in a hairline frame: the invitation and a small form (name, email,
-   message) on the left, a clip on the right. The form posts to Xooteq Mail's forms service (`forms.xooteq.online`, the
-   key in `js/home.js` is public), which is why that host is in the page's `connect-src`.
-4. **The wall** (`#wall`). Three held screens: the quotes, the lab, the team. Each has one large dark picture or clip
-   with a word set along it, and small text placed round it; a black panel slides to a new side between screens, and the text on it is white. The lab's clip plays through once when its screen arrives and rests on its last frame. The
-   foot's links stay along the bottom and open the same cards as before (`js/sheet.js`). On a phone the wall is not
-   held: the three screens follow one another down the page and the foot ends it.
+- **Home** (`/`). Two screens. First one block, *A day with X0*: a phone turns into a computer with X0 riding on its edge,
+  beside a hand that turns a pen. The whole block is the way in, and grows into the page behind it. One scroll down is
+  *Around town* (`/#town`): a small mystery in a 3D town. Forty cakes were sent and thirty-nine arrived; five questions
+  later you know who ate the other one. Each answer leads to the next question, large blocks in the town turn to show it,
+  and what was found is kept in a row under the words. Then *Case closed*: the same five things on an ordinary day, each
+  leading to its page.
+- **A day with X0** (`/day`). Eleven moments of one day on one screen that turns from phone to computer and back. At ten
+  past twelve X0 tidies a desktop: say it, watch it, press the cards yourself. It stops and asks before anything that matters.
+- **Your say** (`/say`). What X0 asks before it does, and what it keeps.
+- **One page for each kind of work**: `/plan`, `/trips`, `/email`, `/voice`, `/meetings`, `/code`, `/films`, `/speak`
+  (languages; `/languages` itself is the backend's).
 
-Every position, size and order that used to be an inline style is a small class at the end of `css/home.css` (`.k1`,
-`.k2` …), because the page's policy allows no inline styles.
+The menu takes a sentence ("reply to my supplier") and goes to the page that does it.
 
-The page before this one (the fabric, the film, the devices, the founders' wall) is no longer loaded. Its files are
-still here (`css/site.css`, `js/main.js`, `js/stage.js`, `js/hero.js`, `js/duo.js`, `js/wall.js`, `js/minis.js`,
-`js/game.js`, `js/tone.js`, `js/paper/`, `js/blip/`, `media/duo/`, `media/meet/`, `media/wall/`, `media/face.svg`) until
-the new page is settled, and are then to be deleted. `js/sheet.js` and `js/util.js` are still in use.
+Where a browser has no 3D, stills of the same town stand in, and X0 is drawn flat. With reduced motion nothing moves by
+itself. Without JavaScript every page still has its words and the download links.
 
 ## The download is always a link
 
-Both keys (`[data-get]`, in the mast and at the close) say "Take me home" and
-are `/download` in the markup; `js/stage.js` points them at what this device
-installs and names the device under the words ("X0 Bot for Mac"): iPhone and iPad (iPadOS's desktop UA included) → the
-App Store; Android → Google Play; Windows → the Microsoft installer; Mac →
-the `.dmg`; Linux → the `.AppImage` (both straight from `api.x0bot.com`,
-so a hundred megabytes never pass through the site's server); ChromeOS and anything
-else → `/download`. Without JavaScript the `<noscript>` block says what
-Tailzu is and links every device. Every download link carries `data-place`
-(`mast`, `noscript`) for the tag manager.
+Every "Get X0 Bot" is `/download` in the markup, and the backend sends each device to its own installer or store. Each
+link carries `data-place`, so the tag manager can tell them apart.
 
 ## After any change
 
 ```
 cd TAILZU-BACKEND/tulmi && npx tsx scripts/sync-site.mts ../../TAILZU-WEB/index.html   # when the backend's head changed (runs csp.mjs too)
-cd ../../TAILZU-WEB && node csp.mjs                                                    # after any edit to an inline <script> or <style> (js/ needs none)
+cd ../../TAILZU-WEB && node scripts/pages.mjs                                          # after any edit to index.html, js/pages/jobs.js or js/pages/places.js, or a new file in js/
+node csp.mjs                                                                            # after that, and after any edit to an inline <script> or <style>
 node deploy/nginx.mjs                                                                   # after any edit to vercel.json (csp.mjs runs it too)
 ```
 
-Before a push both checks pass (the sync's `--check` runs `csp.mjs --check`):
+Before a push the checks pass (`node scripts/pages.mjs --check`, and the sync's `--check`, which runs `csp.mjs --check`):
 
 ```
 cd TAILZU-BACKEND/tulmi && npx tsx scripts/sync-site.mts ../../TAILZU-WEB/index.html --check
@@ -86,15 +72,16 @@ Only the head comes from the backend: between `SEO:HEAD` and `/SEO:HEAD`,
 the title, summary, canonical, link card, icons and structured data (the
 "head only" shape of `sync-site.mts`, which names no films and no questions,
 since the page shows neither). Never edit between the markers; edit the
-backend and sync. The page's words are drawn by its script; a crawler that
-runs none reads the head and the `<noscript>` block.
+backend and sync. The other pages take their head from `scripts/pages.mjs`.
+The words are drawn by script; a crawler that runs none reads the head and
+the `<noscript>` block. `pages.xml` lists the site's own pages, `sitemap.xml`
+the backend's.
 
 `/languages`, `/languages/<name>`, `/faq`, `/ai-keyboard*`, `/voice-typing*`,
 `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are the backend's (src/seo),
 served through the rewrites and canonical here. `/privacy`, `/terms`,
 `/pricing` and `/download` are served by the backend too, at these paths
-(the home page has no links to them for now; the key goes straight to the
-download). So is `/delete-account` (Google Play's account
+(the menu and the page's foot link to them). So is `/delete-account` (Google Play's account
 deletion link: sign in with an emailed code and ask for the account to be
 deleted, without the app), with the three API calls it makes,
 `/v1/account/deletion` and `/v1/account/deletion/web/{code,verify}`.
@@ -141,9 +128,9 @@ of it. `.vercelignore` keeps this file, `archi.md` and `csp.mjs` off the site;
 `ship.sh` also leaves out the repo's own machinery (`deploy/`, `api/`,
 `scripts/`, `.github/`, `vercel.json`). nginx keeps no access log for the site.
 
-Headers: `X-Frame-Options: DENY` everywhere. The home page's CSP allows its
+Headers: `X-Frame-Options: DENY` everywhere. The site's own pages share one CSP, which allows their
 inline blocks by hash, the tag manager's `<noscript>` frame's one style
-attribute by hash (`'unsafe-hashes'`), fonts from Google Fonts, images from
+attribute by hash (`'unsafe-hashes'`), fonts and images from
 this origin, and GTM's and Meta's hosts; nothing else.
 
 ## Google Tag Manager
@@ -174,7 +161,8 @@ whose clock is in Europe.
 
 ## Look at it
 
-Serve the folder (any static server) and open it.
+Serve the folder with a server that knows `/day` is `day.html` (`npx serve` does) and open it. `?flat` shows it without
+live 3D; `?check` adds `__x0`, a handle for going to any moment and asking where the page is.
 
 ## The API's own copy
 

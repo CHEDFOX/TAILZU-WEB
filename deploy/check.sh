@@ -49,18 +49,25 @@ S="$scheme://x0bot.com"
 echo "x0bot.com, its own files"
 t "the home page" "$S/" 200 "^content-type: text/html" "^content-security-policy: default-src 'none'; script-src 'self' 'sha256-" "^strict-transport-security: max-age=63072000" "^x-frame-options: DENY"
 t "the home page by name" "$S/index.html" 200 "^content-security-policy: default-src 'none'"
-t "its script" "$S/js/main.js" 200 "^content-type: application/javascript" "^cache-control: public, max-age=0, must-revalidate"
+t "its script" "$S/js/app.js" 200 "^content-type: application/javascript" "^cache-control: public, max-age=0, must-revalidate"
 t "its styles" "$S/css/site.css" 200 "^content-type: text/css"
 t "the link preview" "$S/og.png" 200 "^cache-control: public, max-age=86400"
 t "an icon" "$S/favicon.svg" 200 "^cache-control: public, max-age=604800"
 t "the web manifest" "$S/site.webmanifest" 200 "^content-type: application/manifest\+json" "^cache-control: public, max-age=604800"
 t "the installer script" "$S/install.sh" 200 "^content-type: text/plain" "^cache-control: public, max-age=300"
 t "robots.txt" "$S/robots.txt" 200 "^cache-control: public, max-age=3600"
-t "a clip" "$S/media/meet/call-1.mp4" "200|206" "^content-type: video/mp4" "^cache-control: public, max-age=604800"
+t "a clip" "$S/media/home/pen.mp4" "200|206" "^content-type: video/mp4" "^cache-control: public, max-age=604800"
+t "the list of its pages" "$S/pages.xml" 200
+for p in day say plan trips email voice meetings code films speak; do
+  t "/$p" "$S/$p" 200 "^content-type: text/html" "^content-security-policy: default-src 'none'; script-src 'self' 'sha256-"
+done
+t "a page by its file name" "$S/day.html" 308 "^location: .*/day$"
+t "an old page about email" "$S/uses/email" 301 "^location: https://x0bot.com/email$"
+t "an old page with no new one" "$S/uses/astrology" 301 "^location: https://x0bot.com/$"
 t "a page that is not there" "$S/no-such-page" 404
 
 echo "never served"
-for p in /README.md /archi.md /csp.mjs /WORKING-ON.md /vercel.json /.vercelignore /.git/HEAD /.github/workflows/deploy.yml /deploy/ship.sh /api/_meta.js /scripts/gen-web-icons.py; do
+for p in /README.md /archi.md /csp.mjs /WORKING-ON.md /vercel.json /.vercelignore /.git/HEAD /.github/workflows/deploy.yml /deploy/ship.sh /api/_meta.js /scripts/gen-web-icons.py /scripts/pages.mjs; do
   t "$p" "$S$p" 404
 done
 

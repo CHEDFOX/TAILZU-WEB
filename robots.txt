@@ -30,3 +30,4 @@ Disallow: /v1/
 Disallow: /downloads/
 
 Sitemap: https://x0bot.com/sitemap.xml
+Sitemap: https://x0bot.com/pages.xml

@@ -13,7 +13,7 @@
 // rather than guess: a literal path, ":name", ":name*", ":name(regex)" and a bare
 // "(regex)"; rewrites to the API at the same path, or to one of this repo's own
 // functions under /api (which the API now serves itself, at the source path);
-// redirects bound to a host; headers by path; and "cleanUrls": true, Vercel's
+// redirects bound to a host, and from one page of this site to another; headers by path; and "cleanUrls": true, Vercel's
 // "X.html is served at /X, and /X.html is a 308 to /X" (index.html stays at "/").
 import fs from "node:fs";
 
@@ -127,9 +127,11 @@ const rewrites = vercel.rewrites.map((r) => {
   return { source: r.source, re: toRegex(r.source), literal: isLiteral(r.source) };
 });
 
-// ---- redirects: host-bound, all to x0bot.com ----
+// ---- redirects: a page of ours that has moved, and the old hosts, all to x0bot.com ----
+const MOVED = vercel.redirects.filter((r) => !r.has);
+for (const r of MOVED) if (!/^(\/[a-z-]+)+$/.test(r.source) || !/^\/[a-z-]*$/.test(r.destination) || r.statusCode !== 301) fail(`redirect ${r.source} → ${r.destination}: only a plain path to a plain path, with 301, is understood`);
 const byHost = new Map();
-for (const r of vercel.redirects) {
+for (const r of vercel.redirects.filter((r) => r.has)) {
   const host = (r.has || []).find((h) => h.type === "host");
   if (!host || (r.has || []).length !== 1) fail(`redirect ${r.source}: only a redirect bound to one host is understood`);
   const m = /^https:\/\/x0bot\.com\/:([A-Za-z_]\w*)\*$/.exec(r.destination);
@@ -171,11 +173,7 @@ function fileLocations() {
     ];
     return `    # vercel.json: headers for ${f.source}\n    ${loc} {\n${lines.join("\n")}\n    }`;
   }));
-  out.push(`    # Static walkthroughs are directory indexes on both hosts.
-    location ~ ^/uses/([a-z-]+)/?$ {
-${addHeaders(GLOBAL, P)}
-        try_files /uses/$1/index.html =404;
-    }`);
+  out.push(...MOVED.map((r) => `    # vercel.json: redirect ${r.source}\n    location ~ ^${r.source}/?$ {\n${addHeaders(GLOBAL, P)}\n${P}return ${r.statusCode} https://${SITE}${r.destination}$is_args$args;\n    }`));
   out.push(...PAGES.map((f) => `    # vercel.json: cleanUrls, ${f} is served at ${cleanOf(f)}\n    location = ${f} {\n${addHeaders(GLOBAL, P)}\n${P}return 308 ${cleanOf(f)}$is_args$args;\n    }`));
   out.push(`    # every other file: the headers for every path, and Vercel's default caching\n    location / {\n${addHeaders(GLOBAL, P)}\n${addHeaders([{ key: "Cache-Control", value: DEFAULT_CACHE }], P)}\n${P}try_files ${TRY} =404;\n    }`);
   return out.join("\n\n");
