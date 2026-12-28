@@ -1629,18 +1629,13 @@ footer a:hover {
   background: linear-gradient(rgba(255, 255, 255, 0), #fff);
   pointer-events: none;
 }
-/* on the home page it is the end of the night in town */
-[data-view="home"] footer {
-  background: #0b0b0b;
-  color: #a9a9ad;
-}
-[data-view="home"] footer :is(a, button):hover {
-  color: #fff;
-}
 
 /* the first screen: one block, white and black, and the way down to the town */
-.opening {
+.opening,
+.tribe {
   --gutter: max(4vw, (100vw - 1680px) / 2);
+}
+.opening {
   position: relative;
   height: 100vh;
   height: 100svh;
@@ -1791,6 +1786,181 @@ footer a:hover {
 @keyframes nod {
   50% {
     transform: translateY(4px);
+  }
+}
+/* the last screen of the home page: the form in white, a face in black, and the foot under them in the same window (--foot, from js/app.js) */
+.tribe {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.2vw, 20px);
+  min-height: calc(100vh - var(--foot, 0px));
+  min-height: calc(100svh - var(--foot, 0px));
+  padding: 84px var(--gutter) 0;
+  background: #fff;
+}
+.letter {
+  display: grid;
+  align-content: center;
+  padding: clamp(26px, 5vh, 64px) clamp(24px, 5.4vw, 104px);
+  border-radius: clamp(20px, 2.2vw, 40px);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(22, 20, 15, 0.1),
+    0 20px 50px -30px rgba(22, 20, 15, 0.28);
+}
+.letter h2 {
+  font-size: clamp(36px, min(5.2vw, 9.4vh), 84px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.letter > p {
+  max-width: 46ch;
+  margin-top: clamp(10px, 2vh, 20px);
+  color: var(--mute);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.letter form {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 0 clamp(18px, 2.4vw, 36px);
+  max-width: 760px;
+  margin-top: clamp(10px, 3vh, 34px);
+}
+.letter label {
+  position: relative;
+  padding-top: 24px;
+  border-bottom: 1px solid #c9c9cc;
+  transition: border-color 0.3s;
+}
+.letter .wide {
+  grid-column: 1 / -1;
+}
+.letter label:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 1px var(--ink);
+}
+.letter label span {
+  position: absolute;
+  left: 0;
+  top: 27px;
+  color: var(--mute);
+  font-size: 17px;
+  line-height: 24px;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition:
+    translate 0.3s var(--flow),
+    scale 0.3s var(--flow);
+}
+.letter label:focus-within span,
+.letter :not(:placeholder-shown) + span {
+  translate: 0 -21px;
+  scale: 0.8;
+}
+.letter label :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: 4px 0 9px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  line-height: 23px;
+  resize: none;
+}
+.letter .hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.post {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: clamp(12px, 2.4vh, 24px);
+}
+.post p {
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 20px;
+}
+.post .wrong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.letter button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.letter button i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  transition: scale 0.35s var(--spring);
+}
+.letter button:hover i {
+  scale: 1.08;
+}
+.letter button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.letter .sent label {
+  opacity: 0.45;
+}
+.face {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(20px, 2.2vw, 40px);
+  background: #0a0a0a;
+  /* on the frame, not the clip: a filtered clip can show square corners through the round ones */
+  filter: grayscale(1);
+}
+.face video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 40%;
+}
+@media (max-width: 860px), (max-aspect-ratio: 9/10) {
+  .tribe {
+    padding-top: 74px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .face {
+    height: min(86vw, 52vh);
+  }
+}
+@media (max-width: 440px) {
+  .post p {
+    font-size: 14px;
+  }
+  .letter form {
+    column-gap: 16px;
   }
 }
 #at-home.beneath {

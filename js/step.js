@@ -67,6 +67,8 @@ export function stepper(slow = () => false) {
     "wheel",
     (e) => {
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      /* a long message scrolls in its own box */
+      if (e.target.matches?.("textarea") && e.target.scrollHeight > e.target.clientHeight + 1) return;
       e.preventDefault();
       const d = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 800 : 1),
         dir = Math.sign(e.deltaY),

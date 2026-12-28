@@ -57,6 +57,7 @@ t "the web manifest" "$S/site.webmanifest" 200 "^content-type: application/manif
 t "the installer script" "$S/install.sh" 200 "^content-type: text/plain" "^cache-control: public, max-age=300"
 t "robots.txt" "$S/robots.txt" 200 "^cache-control: public, max-age=3600"
 t "a clip" "$S/media/home/pen.mp4" "200|206" "^content-type: video/mp4" "^cache-control: public, max-age=604800"
+t "the contact form may send" "$S/" 200 "connect-src [^;]*https://forms\.xooteq\.online"
 t "the list of its pages" "$S/pages.xml" 200
 for p in day; do
   t "/$p" "$S/$p" 200 "^content-type: text/html" "^content-security-policy: default-src 'none'; script-src 'self' 'sha256-"

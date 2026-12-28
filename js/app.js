@@ -1,4 +1,4 @@
-/* The site. Two pages: home (the block, and the town under it) and the day.
+/* The site. Two pages: home (the block, the town under it, and the contact form last) and the day.
    This file decides which is showing, carries the block you press into the page behind it, and keeps the one clock everything moves on. */
 import { screen } from "./x0/screen.js";
 import { $, $$, body, calm, env, glass, hop, load3D, mini, seen } from "./common.js";
@@ -7,7 +7,8 @@ import { stepper } from "./step.js";
 import { opening } from "./pages/home.js";
 import { dayFlow } from "./pages/day.js";
 import { aroundTown } from "./pages/town.js";
-import { DAY, HOME, TOWN } from "./pages/places.js";
+import { contact } from "./pages/contact.js";
+import { CONTACT, DAY, HOME, TOWN } from "./pages/places.js";
 
 const main = Object.fromEntries(["home", "day"].map((id) => [id, $("#at-" + id)]));
 
@@ -20,6 +21,8 @@ const door = opening($("#open")),
   day = dayFlow($("#flow"), hop, () => step.still),
   town = aroundTown($("#around"), () => step),
   inTown = () => on === "home" && seen(town.stage);
+/* the screens of the home page under the block, by address */
+const UNDER = { [TOWN.id]: town.stage.parentNode, [CONTACT.id]: contact($("#write")) };
 /* what each page does when it opens, when it is left, and on every frame */
 const VIEW = {
   home: {
@@ -35,7 +38,7 @@ const VIEW = {
   },
   day,
 };
-const known = (id) => id in VIEW || id === TOWN.id;
+const known = (id) => id in VIEW || id in UNDER;
 const travel = (id) => {
   if (id !== here()) visit(id);
   route();
@@ -64,7 +67,7 @@ function route() {
   on = VIEW[id] ? id : "home";
   step.stop();
   /* from one screen of the home page to the other: walk there */
-  if (up && on === "home" && was === "home") return step.to(id === "town" ? town.stage.parentNode : door.section, 620);
+  if (up && on === "home" && was === "home") return step.to(UNDER[id] || door.section, 620);
   up = true;
   VIEW[was]?.stop?.();
   clearTimeout(later);
@@ -75,7 +78,7 @@ function route() {
   const now = to(id);
   $$(".top nav a").forEach((a) => (a.getAttribute("href") === now ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   VIEW[on]?.start();
-  scrollTo({ top: id === "town" ? innerHeight : 0, behavior: "instant" });
+  scrollTo({ top: UNDER[id] ? UNDER[id].getBoundingClientRect().top + scrollY : 0, behavior: "instant" });
   if (!from || was !== "home") return;
   const el = main[on],
     h = el.offsetHeight,
@@ -93,7 +96,7 @@ function route() {
   }, 620);
 }
 
-/* how tall the foot is, for the end of the day (css: --foot) */
+/* how tall the foot is: it shares the last screen of both pages (css: --foot) */
 new ResizeObserver(([e]) => document.body.style.setProperty("--foot", `${e.target.offsetHeight}px`)).observe($("footer"));
 
 /* the header is white on black over anything dark, and takes a ground of its own once the picture has gone by */

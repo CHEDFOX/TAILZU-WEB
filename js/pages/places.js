@@ -13,5 +13,6 @@ export const DAY = {
   card: "A day with X0",
   about: "One day with an AI assistant, on one screen. Ask on your phone, carry on at your desk: plans, letters, code, files and meeting notes, all done by X0.",
 };
-/* the home page's second screen, so it has no page of its own */
+/* the home page's other screens, so they have no pages of their own */
 export const TOWN = { id: "town", name: "Around town" };
+export const CONTACT = { id: "contact", name: "Contact" };

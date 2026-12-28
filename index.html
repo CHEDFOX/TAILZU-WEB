@@ -58,6 +58,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/pages/day.js">
 <link rel="modulepreload" href="/js/pages/desk.js">
 <link rel="modulepreload" href="/js/pages/town.js">
+<link rel="modulepreload" href="/js/pages/contact.js">
 <!-- /PRELOAD -->
 <noscript><link rel="stylesheet" href="/css/nojs.css"></noscript>
 </head>
@@ -105,13 +106,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="get" href="/download" data-place="mast">Get X0 Bot</a>
 </header>
 
-<!-- One of these shows at a time (js/app.js): home (the block, the town under it) or the day. -->
-<main id="at-home"><div id="open"></div><div id="around"></div></main>
+<!-- One of these shows at a time (js/app.js): home (the block, the town under it, the contact form) or the day. -->
+<main id="at-home"><div id="open"></div><div id="around"></div><div id="write"></div></main>
 <main id="at-day" hidden><div id="flow"></div></main>
 
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>
-  <nav aria-label="Footer"><a href="/day">A day with X0</a><a href="/#town">Around town</a><a href="/pricing">Pricing</a><a href="/faq">Questions</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/download" data-place="foot">Download</a><button type="button" aria-expanded="false" aria-controls="credits">Credits</button></nav>
+  <nav aria-label="Footer"><a href="/day">A day with X0</a><a href="/#town">Around town</a><a href="/pricing">Pricing</a><a href="/faq">Questions</a><a href="/#contact">Contact</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/download" data-place="foot">Download</a><button type="button" aria-expanded="false" aria-controls="credits">Credits</button></nav>
   <p class="credits" id="credits" hidden>The turning pen adapts <a href="https://commons.wikimedia.org/wiki/File:Pen_spinning_-_Fingerpass_Normal.gif" target="_blank" rel="noopener">Pen spinning, Fingerpass Normal</a> by Raphael Henrique Figueira, reframed, retimed and drawn in dots, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The small objects are Microsoft’s Fluent Emoji (MIT). The town is drawn with three.js (MIT).</p>
 </footer>
 <script type="module" src="/js/app.js"></script>

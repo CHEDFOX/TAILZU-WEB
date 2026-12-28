@@ -41,9 +41,10 @@ js/                     one ES module for each part (no build step; the CSP allo
   step.js               one turn of the wheel, one swipe, one key: one screen
   common.js             what every page shares: X0's weight, the town as a picture (live, or a still), small portraits, captions
   pages/
-    places.js           the names, summaries and titles of the day and the town
+    places.js           the names, summaries and titles of the day, the town and the contact form
     home.js             the home page's block: the phone that turns into a computer, and the pen
     town.js             Around town: the forgotten birthday. Its five stops and the small blocks that fill as things are sorted
+    contact.js          the home page's last screen: the form people write to us with
     day.js              A day with X0: its eleven moments, and the one screen that turns from phone to computer
     desk.js             ten past twelve in the day: the desktop X0 tidies, what you say to it, the cards that wait for a yes;
                         one stop of the scroll for each thing said (`follow` in day.js keeps the page and the clip together)
@@ -55,7 +56,7 @@ js/                     one ES module for each part (no build step; the CSP allo
   x0/screen.js          what shows on its visor
   x0/rider.js           X0 riding on the edge of a screen
   vendor/three.js       three.js, only the parts used (MIT, three.LICENSE beside it)
-media/home/             the pen's clip and its first frame, the picture shown when a page is shared (card.jpg), the one before it (x0-team.jpg, for links already shared)
+media/home/             the pen's clip and its first frame, the face beside the contact form (calm.mp4, calm.jpg), the picture shown when a page is shared (card.jpg), the one before it (x0-team.jpg, for links already shared)
 media/town/             stills of the town, for a browser with no live 3D: the five stops of the story, and `wall.webp`, the desktop's wallpaper
 media/things/           the small objects by the screens (Microsoft Fluent Emoji, MIT, LICENSE beside them)
 media/faces/            X0 in each of its colours
@@ -89,6 +90,7 @@ README.md               how the pages behave, what to run after a change, how pu
 |---|---|
 | The block on the home page | `js/pages/home.js`, `.opening`, `.block` in `css/site.css`; its words in `js/pages/places.js` (`DAY`) |
 | The story: what you say, what X0 answers | `js/pages/town.js` (`STORY`), `.said`, `#sorted` in `css/site.css` |
+| The contact form (`/#contact`), and where a message goes | `js/pages/contact.js` (`FORM`, a form of Xooteq Mail's; the inbox it lands in is set in its dashboard), `.tribe`, `.letter` in `css/site.css`; the CSP's `connect-src` in `vercel.json` names its host |
 | The words on the blocks in the town | `js/town/signs.js` (`SIGNS`); the time on the wall is `TIME` in `js/town/world.js` |
 | Where the camera goes | `js/town/world.js` (the list of points along the road) |
 | How the day ends (the foot slides in under the screen; on a phone they leave together) | `.step.last` and `[data-view="day"] footer` in `css/site.css`, `--foot` in `js/app.js` |
