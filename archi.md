@@ -55,7 +55,7 @@ js/                     one ES module for each part (no build step; the CSP allo
   x0/screen.js          what shows on its visor
   x0/rider.js           X0 riding on the edge of a screen
   vendor/three.js       three.js, only the parts used (MIT, three.LICENSE beside it)
-media/home/             the pen's clip and its first frame, the picture shown when a page is shared (card.jpg), the backend's own (x0-team.jpg)
+media/home/             the pen's clip and its first frame, the picture shown when a page is shared (card.jpg), the one before it (x0-team.jpg, for links already shared)
 media/town/             stills of the town, for a browser with no live 3D: the five stops of the story, and `wall.webp`, the desktop's wallpaper
 media/things/           the small objects by the screens (Microsoft Fluent Emoji, MIT, LICENSE beside them)
 media/faces/            X0 in each of its colours
@@ -99,8 +99,8 @@ README.md               how the pages behave, what to run after a change, how pu
 | A page's address | `js/where.js` (`PATH`) |
 | X0's colours | `js/x0/shape.js` (`TINT`); each scene of the day names its own (`hue`) |
 | The stills, when the town changes | taken from the live town at the same stops, 1600 × 1000, into `media/town/` |
-| The `<head>` of the home page (title, canonical, structured data) | between `SEO:HEAD` markers in `index.html`, written by the backend's `tulmi/scripts/sync-site.mts`; never edit by hand |
-| The `<head>` of the other pages | `scripts/pages.mjs` |
+| The title, the summary and the shared link's card of every page | `js/pages/places.js`; `scripts/pages.mjs` writes them into the HTML |
+| What X0 Bot is, for search engines (structured data) | between `FACTS` markers in `index.html` |
 | Pricing, privacy, terms, support, delete-account, FAQ, language and SEO pages, and `/device` (signing in to Xode in the terminal) | served by the backend (`api.x0bot.com`), mapped here in `vercel.json` `rewrites` |
 | Desktop installers (`Tailzu-Setup.exe`, `Tailzu.dmg`, `Tailzu.AppImage`) | proxied from `api.x0bot.com/downloads/` by `vercel.json` |
 | Installing `xode` (Xode in the terminal) in one line | `install.sh` (`curl -fsSL https://x0bot.com/install.sh \| bash`) and `install.ps1` (`irm https://x0bot.com/install.ps1 \| iex`), served as text by `vercel.json` `headers`; both run `npm install -g @xooteqlab/xode` |
@@ -124,7 +124,5 @@ README.md               how the pages behave, what to run after a change, how pu
   `node csp.mjs` (a stale hash blanks the page). The files in `js/` need no hash.
 - Keep the look of the code: `npx prettier --print-width 180`.
 - No inline styles, in markup or in what the scripts write: the CSP refuses them. Setting `el.style` from a script is fine.
-- After the backend's head changed: from `TAILZU-BACKEND/tulmi`, `npx tsx scripts/sync-site.mts ../../TAILZU-WEB/index.html`
-  (add `--check` before pushing).
 - After editing `vercel.json`: `node deploy/nginx.mjs` (csp.mjs runs it too); CI refuses a stale `deploy/nginx/`.
 - Publishing: push to `main`; GitHub ships it to the VPS in under a minute. Check with `deploy/check.sh`.

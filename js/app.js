@@ -7,7 +7,7 @@ import { stepper } from "./step.js";
 import { opening } from "./pages/home.js";
 import { dayFlow } from "./pages/day.js";
 import { aroundTown } from "./pages/town.js";
-import { DAY, TOWN } from "./pages/places.js";
+import { DAY, HOME, TOWN } from "./pages/places.js";
 
 const main = Object.fromEntries(["home", "day"].map((id) => [id, $("#at-" + id)]));
 
@@ -55,10 +55,6 @@ $("#open").addEventListener(
   true,
 );
 
-/* the home page's title is written by the backend, into its head */
-const HOME = here() === "home" ? document.title : "X0 Bot",
-  titleOf = (id) => (id === DAY.id ? DAY.title : HOME);
-
 function route() {
   const was = on,
     asked = here(),
@@ -75,7 +71,7 @@ function route() {
   main.home.classList.remove("beneath");
   for (const k in main) main[k].hidden = k !== on;
   document.body.dataset.view = on;
-  document.title = titleOf(id);
+  document.title = (id === DAY.id ? DAY : HOME).title;
   const now = to(id);
   $$(".top nav a").forEach((a) => (a.getAttribute("href") === now ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   VIEW[on]?.start();

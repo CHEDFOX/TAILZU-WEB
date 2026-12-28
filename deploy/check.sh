@@ -66,6 +66,10 @@ t "an old page about email" "$S/uses/email" 301 "^location: https://x0bot.com/da
 t "an old page with no new one" "$S/uses/astrology" 301 "^location: https://x0bot.com/$"
 t "a page that is not there" "$S/no-such-page" 404
 
+# what the browser tab, a search engine and a shared link read
+title="$(curl -sS $insecure "${resolve[@]}" --max-time 20 "$S/" 2>/dev/null | grep -o '<title>[^<]*')"
+case "$title" in "<title>X0 Bot — Just say it"*) ok "the home page's title" ;; *) bad "the home page's title is \"${title#<title>}\"" ;; esac
+
 echo "never served"
 for p in /README.md /archi.md /csp.mjs /WORKING-ON.md /vercel.json /.vercelignore /.git/HEAD /.github/workflows/deploy.yml /deploy/ship.sh /api/_meta.js /scripts/gen-web-icons.py /scripts/pages.mjs; do
   t "$p" "$S$p" 404

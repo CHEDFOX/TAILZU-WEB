@@ -49,27 +49,21 @@ link carries `data-place`, so the tag manager can tell them apart.
 ## After any change
 
 ```
-cd TAILZU-BACKEND/tulmi && npx tsx scripts/sync-site.mts ../../TAILZU-WEB/index.html   # when the backend's head changed (runs csp.mjs too)
-cd ../../TAILZU-WEB && node scripts/pages.mjs                                          # after any edit to index.html or js/pages/places.js, or a new file in js/
-node csp.mjs                                                                            # after that, and after any edit to an inline <script> or <style>
-node deploy/nginx.mjs                                                                   # after any edit to vercel.json (csp.mjs runs it too)
+node scripts/pages.mjs    # after any edit to index.html or js/pages/places.js, or a new file in js/
+node csp.mjs              # after that, and after any edit to an inline <script> or <style>
+node deploy/nginx.mjs     # after any edit to vercel.json (csp.mjs runs it too)
 ```
 
-Before a push the checks pass (`node scripts/pages.mjs --check`, and the sync's `--check`, which runs `csp.mjs --check`):
-
-```
-cd TAILZU-BACKEND/tulmi && npx tsx scripts/sync-site.mts ../../TAILZU-WEB/index.html --check
-```
+Before a push the checks pass: `node scripts/pages.mjs --check && node csp.mjs --check`.
 
 A stale hash stops that block outright: a stale script hash is a blank page.
 
 ## What machines read
 
-Only the head comes from the backend: between `SEO:HEAD` and `/SEO:HEAD`,
-the title, summary, canonical, link card, icons and structured data (the
-"head only" shape of `sync-site.mts`, which names no films and no questions,
-since the page shows neither). Never edit between the markers; edit the
-backend and sync. The other pages take their head from `scripts/pages.mjs`.
+Every page's title, summary and shared-link card come from `js/pages/places.js`;
+`scripts/pages.mjs` writes them into the HTML. What X0 Bot is, as structured
+data, stands between `FACTS` markers in `index.html`. The backend writes none of
+it (its `sync-site.mts` was for the page before this one).
 The words are drawn by script; a crawler that runs none reads the head and
 the `<noscript>` block. `pages.xml` lists the site's own pages, `sitemap.xml`
 the backend's.

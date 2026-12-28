@@ -1,4 +1,9 @@
-/* The two places the site shows X0 at work. title and about are what search engines and shared links read. */
+/* The pages. title and about are what the browser tab, search engines and shared links read (scripts/pages.mjs writes them into the HTML). */
+export const HOME = {
+  id: "home",
+  title: "X0 Bot — Just say it, and it’s done",
+  about: "One assistant on your phone and your computer. Say what you need: X0 plans it, writes it, finds it and fixes it, and anything that matters waits for your yes.",
+};
 export const DAY = {
   id: "day",
   name: "A day with X0",

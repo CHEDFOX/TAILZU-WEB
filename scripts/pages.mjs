@@ -3,14 +3,14 @@
 // a search engine or a shared link reads, the words shown without JavaScript, and
 // nothing else, since js/app.js draws the page the address asks for.
 //
-//   node scripts/pages.mjs            write them, the PRELOAD list in index.html and pages.xml
+//   node scripts/pages.mjs            write them, the HEAD and the PRELOAD list in index.html, and pages.xml
 //   node scripts/pages.mjs --check    exit 1 if any of that is stale
 //
-// Run it after editing index.html or js/pages/places.js, after
-// adding a module to js/, and after the backend's sync. Then `node csp.mjs`.
+// Run it after editing index.html or js/pages/places.js, and after adding a
+// module to js/. Then `node csp.mjs`.
 import fs from "node:fs";
 import path from "node:path";
-import { DAY } from "../js/pages/places.js";
+import { DAY, HOME } from "../js/pages/places.js";
 import { to } from "../js/where.js";
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -48,16 +48,17 @@ const head = (p) => `<title>${esc(p.title)}</title>
 <meta property="og:image" content="https://x0bot.com/media/home/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="X0 Bot">
+<meta property="og:image:alt" content="A day with X0. You say it, X0 does it: on your phone, then at your desk.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6784811357">
 <link rel="icon" href="https://x0bot.com/favicon.ico" sizes="48x48">
 <link rel="icon" href="https://x0bot.com/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="https://x0bot.com/apple-touch-icon.png">
 `;
+home = swap(home, "HEAD", head(HOME));
 const out = new Map([["index.html", home]]);
 for (const p of PAGES) {
-  let html = home.replace(/<!-- SEO:HEAD[^]*?<!-- \/SEO:HEAD -->\n/, () => `<!-- Written by scripts/pages.mjs from index.html: edit that, not this. -->\n${head(p)}`);
+  let html = swap(home, "HEAD", head(p)).replace(/<!-- FACTS\b[^]*?<!-- \/FACTS -->\n/, "");
   html = swap(html, "WORDS", `<div class="nojs">\n  <h1>${esc(p.h1)}</h1>\n${p.words.map((w) => `  <p>${esc(w)}</p>`).join("\n")}\n${links}</div>\n`);
   out.set(to(p.id).slice(1) + ".html", html);
 }

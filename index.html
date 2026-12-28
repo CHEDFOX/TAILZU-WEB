@@ -15,37 +15,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      the API (src/ads/meta.ts) so the dataset id lives in its .env; empty
      until it is set. -->
 <script src="/site-events.js" async></script>
-<!-- SEO:HEAD
-     Written by the backend (tulmi/scripts/sync-site.mts) from src/seo/facts.ts:
-     the title, the summary, the canonical, the link card, the icons and the
-     structured data. Edit them there and sync; an edit here is overwritten. -->
-<title>X0 Bot — A Team of AI Bots in One Chat</title>
-<meta name="description" content="X0 Bot brings the right AI bot into one chat for each task. Plan a trip around your calendar, follow up on a meeting or create a bot of your own.">
+<!-- HEAD: the title, the summary and the shared link's card, written by scripts/pages.mjs from js/pages/places.js -->
+<title>X0 Bot — Just say it, and it’s done</title>
+<meta name="description" content="One assistant on your phone and your computer. Say what you need: X0 plans it, writes it, finds it and fixes it, and anything that matters waits for your yes.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://x0bot.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="X0 Bot">
-<meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://x0bot.com/">
-<meta property="og:title" content="X0 Bot — One chat. A whole team.">
-<meta property="og:description" content="Find a free weekend and turn it into a trip. X0 brings in the right AI bot for each step.">
-<meta property="og:image" content="https://x0bot.com/media/home/x0-team.jpg">
+<meta property="og:title" content="X0 Bot — Just say it, and it’s done">
+<meta property="og:description" content="One assistant on your phone and your computer. Say what you need: X0 plans it, writes it, finds it and fixes it, and anything that matters waits for your yes.">
+<meta property="og:image" content="https://x0bot.com/media/home/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="X0 Bot — One chat. A whole team. A mountain sunset between a misty street and a beach.">
+<meta property="og:image:alt" content="A day with X0. You say it, X0 does it: on your phone, then at your desk.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="X0 Bot — One chat. A whole team.">
-<meta name="twitter:description" content="Find a free weekend and turn it into a trip. X0 brings in the right AI bot for each step.">
-<meta name="twitter:image" content="https://x0bot.com/media/home/x0-team.jpg">
 <meta name="apple-itunes-app" content="app-id=6784811357">
 <link rel="icon" href="https://x0bot.com/favicon.ico" sizes="48x48">
 <link rel="icon" href="https://x0bot.com/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="https://x0bot.com/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://x0bot.com/#org","name":"X0 Bot","url":"https://x0bot.com/","logo":{"@type":"ImageObject","url":"https://x0bot.com/icon-512.png","width":512,"height":512},"parentOrganization":{"@type":"Organization","name":"Xooteq Lab Private Limited","url":"https://xooteq.com"}},{"@type":"WebSite","@id":"https://x0bot.com/#website","name":"X0 Bot","url":"https://x0bot.com/","inLanguage":"en","publisher":{"@id":"https://x0bot.com/#org"}},{"@type":"SoftwareApplication","@id":"https://x0bot.com/#app","name":"X0 Bot","description":"X0 Bot brings a team of AI bots into one conversation on iPhone, Android, Windows, Mac and Linux. Ask a question or hand off a task. X0 routes each request to the right bot, and you can follow the work in the same chat.","url":"https://x0bot.com/","applicationCategory":"ProductivityApplication","applicationSubCategory":"AI assistants","operatingSystem":"iOS, Android, Windows, macOS, Linux","downloadUrl":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://get.microsoft.com/installer/download/9N3GX0XHQ7MX?referrer=appbadge&source=x0bot.com","https://x0bot.com/download"],"installUrl":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://apps.microsoft.com/detail/9n3gx0xhq7mx"],"sameAs":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://apps.microsoft.com/detail/9n3gx0xhq7mx"],"image":"https://x0bot.com/media/home/x0-team.jpg","publisher":{"@id":"https://x0bot.com/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"No word limit."}],"featureList":["One chat that routes each request to a specialist AI bot","Calendar planning and travel itineraries","Meeting notes and follow-up drafts","File comparisons and email drafts","Scheduled routines and activity tracking","Code changes for connected GitHub repositories","Custom bots with their own personalities","Desktop app for Windows, Mac and Linux"],"inLanguage":"en","availableOnDevice":"iPhone, Android phone, Windows PC, Mac, Linux PC"},{"@type":"WebPage","@id":"https://x0bot.com/","url":"https://x0bot.com/","name":"X0 Bot","description":"X0 Bot brings the right AI bot into one chat for each task. Plan a trip around your calendar, follow up on a meeting or create a bot of your own.","inLanguage":"en","isPartOf":{"@id":"https://x0bot.com/#website"},"about":{"@id":"https://x0bot.com/#app"}}]}</script>
-<!-- /SEO:HEAD -->
-<!-- The icons the backend's head does not name: the PNG favicon and the web
-     manifest (the home-screen icons, a maskable one too). Outside the SEO
-     markers, so a sync leaves them. -->
+<!-- /HEAD -->
+<!-- FACTS: what X0 Bot is, for search engines. Only the home page says it. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://x0bot.com/#org","name":"X0 Bot","url":"https://x0bot.com/","logo":{"@type":"ImageObject","url":"https://x0bot.com/icon-512.png","width":512,"height":512},"parentOrganization":{"@type":"Organization","name":"Xooteq Lab Private Limited","url":"https://xooteq.com"}},{"@type":"WebSite","@id":"https://x0bot.com/#website","name":"X0 Bot","url":"https://x0bot.com/","inLanguage":"en","publisher":{"@id":"https://x0bot.com/#org"}},{"@type":"SoftwareApplication","@id":"https://x0bot.com/#app","name":"X0 Bot","description":"X0 Bot is one assistant on iPhone, Android, Windows, Mac and Linux. Say what you need, out loud or typed, and X0 does it: plans, letters, code, files and meeting notes. Anything that matters waits for your yes.","url":"https://x0bot.com/","applicationCategory":"ProductivityApplication","applicationSubCategory":"AI assistant","operatingSystem":"iOS, Android, Windows, macOS, Linux","downloadUrl":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://get.microsoft.com/installer/download/9N3GX0XHQ7MX?referrer=appbadge&source=x0bot.com","https://x0bot.com/download"],"installUrl":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://apps.microsoft.com/detail/9n3gx0xhq7mx"],"sameAs":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://apps.microsoft.com/detail/9n3gx0xhq7mx"],"image":"https://x0bot.com/media/home/card.jpg","publisher":{"@id":"https://x0bot.com/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"800 words a month."}],"featureList":["One chat for everything you ask, out loud or typed","Calendar planning and travel itineraries","Meeting notes and follow-up drafts","File comparisons and email drafts","Scheduled routines and activity tracking","Code changes for connected GitHub repositories","Desktop app for Windows, Mac and Linux"],"inLanguage":"en","availableOnDevice":"iPhone, Android phone, Windows PC, Mac, Linux PC"},{"@type":"WebPage","@id":"https://x0bot.com/","url":"https://x0bot.com/","name":"X0 Bot","description":"One assistant on your phone and your computer. Say what you need: X0 plans it, writes it, finds it and fixes it, and anything that matters waits for your yes.","inLanguage":"en","isPartOf":{"@id":"https://x0bot.com/#website"},"about":{"@id":"https://x0bot.com/#app"}}]}</script>
+<!-- /FACTS -->
+<!-- the PNG favicon and the web manifest (the home-screen icons, a maskable one too) -->
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/media/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
