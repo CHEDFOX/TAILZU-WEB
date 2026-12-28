@@ -1,7 +1,7 @@
 /* The site. Two pages: home (the block, and the town under it) and the day.
    This file decides which is showing, carries the block you press into the page behind it, and keeps the one clock everything moves on. */
 import { screen } from "./x0/screen.js";
-import { $, $$, body, calm, env, get, glass, hop, load3D, mini, seen } from "./common.js";
+import { $, $$, body, calm, env, glass, hop, load3D, mini, seen } from "./common.js";
 import { here, onTravel, to, visit } from "./where.js";
 import { stepper } from "./step.js";
 import { opening } from "./pages/home.js";
@@ -10,7 +10,6 @@ import { aroundTown } from "./pages/town.js";
 import { DAY, TOWN } from "./pages/places.js";
 
 const main = Object.fromEntries(["home", "day"].map((id) => [id, $("#at-" + id)]));
-$("#day-next").innerHTML = `<section class="next" data-stop><a href="${to(TOWN.id)}"><span>Next</span>${TOWN.name}</a>${get("next")}</section>`;
 
 let on = "home",
   id = "home",
@@ -19,7 +18,7 @@ let on = "home",
   later = 0;
 const door = opening($("#open")),
   day = dayFlow($("#flow"), hop, () => step.still),
-  town = aroundTown($("#around"), $("#closed"), () => step, get("town")),
+  town = aroundTown($("#around"), () => step),
   inTown = () => on === "home" && seen(town.stage);
 /* what each page does when it opens, when it is left, and on every frame */
 const VIEW = {
@@ -98,6 +97,9 @@ function route() {
   }, 620);
 }
 
+/* how tall the foot is, for the end of the day (css: --foot) */
+new ResizeObserver(([e]) => document.body.style.setProperty("--foot", `${e.target.offsetHeight}px`)).observe($("footer"));
+
 /* the header is white on black over anything dark, and takes a ground of its own once the picture has gone by */
 const top = $(".top"),
   under = (el) => {
@@ -107,7 +109,7 @@ const top = $(".top"),
 function header() {
   const street = inTown() && under(town.stage),
     over = street || (on === "home" && under(door.section));
-  top.classList.toggle("lit", (street && town.dark) || $$(".dark", main[on]).some(under));
+  top.classList.toggle("lit", street && town.dark);
   top.classList.toggle("solid", !over);
 }
 

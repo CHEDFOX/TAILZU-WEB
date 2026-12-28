@@ -85,10 +85,6 @@ p {
   outline: 3px solid #808080;
   outline-offset: 4px;
 }
-.dark {
-  background: var(--ink);
-  color: #fff;
-}
 .line {
   display: inline-block;
   font-weight: 600;
@@ -219,13 +215,17 @@ p {
   margin-top: 8px;
 }
 /* a step with a stop for each thing in its list: the words stay while the page goes by */
-.step.list {
+.step:is(.list, .last) {
   --one: 100vh;
   --one: 100svh;
   display: block;
   position: relative;
   height: calc(var(--one) * 5);
   padding: 0;
+}
+/* the last words stay too, while the foot slides in */
+.step.last {
+  height: calc(var(--one) + var(--foot, 0px));
 }
 .pin {
   position: sticky;
@@ -1452,51 +1452,6 @@ p {
 #sorted button:hover i {
   opacity: 1;
 }
-/* and then: how it ends */
-.closed {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  align-content: center;
-  gap: clamp(20px, 4.4vh, 56px);
-  padding: 80px var(--pad) clamp(22px, 4.6vh, 48px);
-}
-.closed h2 {
-  max-width: 9em;
-  font-size: clamp(50px, min(8.6vw, 15vh), 150px);
-  letter-spacing: -0.065em;
-  line-height: 0.92;
-  text-wrap: balance;
-}
-.closed p {
-  max-width: 34em;
-  font-size: clamp(19px, 1.8vw, 28px);
-  letter-spacing: -0.03em;
-  line-height: 1.3;
-  color: #b9b9bd;
-  text-wrap: balance;
-}
-.closed .visor {
-  background: #fff;
-  color: #0b0b0c;
-}
-.closed .after {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 30px;
-  max-width: none;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-.closed .after a:last-child {
-  padding: 10px 0;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
-}
 /* one line at a time, on a strip that turns over */
 .caps {
   position: absolute;
@@ -1639,32 +1594,6 @@ p {
   font-weight: 400;
   margin-right: 10px;
 }
-.next {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  min-height: calc(100vh - 88px);
-  min-height: calc(100svh - 88px);
-  align-content: center;
-  padding: 80px var(--pad) 40px;
-  flex-wrap: wrap;
-}
-.next a:first-child {
-  font-size: clamp(44px, 8vw, 132px);
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  line-height: 1;
-}
-.next a:first-child span {
-  display: block;
-  font-size: 18px;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  color: var(--mute);
-  margin-bottom: 10px;
-}
-
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -1681,6 +1610,29 @@ footer nav {
 }
 footer a:hover {
   color: var(--ink);
+}
+/* the day ends with its screen still standing: the foot slides in under it (--foot is its height, from js/app.js) */
+[data-view="day"] footer {
+  position: relative;
+  z-index: 3;
+  margin-top: calc(-1 * var(--foot, 0px));
+  background: #fff;
+}
+[data-view="day"] footer::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 22px;
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff);
+  pointer-events: none;
+}
+/* on the home page it is the end of the night in town */
+[data-view="home"] footer {
+  background: #0b0b0b;
+  color: #a9a9ad;
+}
+[data-view="home"] footer :is(a, button):hover {
+  color: #fff;
 }
 
 /* the first screen: one block, white and black, and the way down to the town */
@@ -2400,9 +2352,13 @@ footer a:hover {
   .step h1 {
     font-size: clamp(58px, 17.5vw, 130px);
   }
-  .step.list {
+  .step:is(.list, .last) {
     --one: 34vh;
     --one: calc(100lvh - 66svh);
+  }
+  .last .pin {
+    gap: 12px;
+    padding-top: 14px;
   }
   .pin {
     top: 66vh;
@@ -2415,7 +2371,7 @@ footer a:hover {
     scroll-margin-top: 66vh;
     scroll-margin-top: 66svh;
   }
-  .pin > p,
+  .list .pin > p,
   .pin .visor {
     display: none;
   }
@@ -2690,6 +2646,26 @@ footer a:hover {
     width: 120px;
   }
 }
+/* on a phone there is no room for the foot beside the last words: the screen lets go when they are in place, and they leave together */
+@media (max-width: 599px) and (max-aspect-ratio: 5/4) {
+  .holder {
+    margin-bottom: 34vh;
+    margin-bottom: calc(100lvh - 66svh);
+  }
+  .words {
+    margin-top: -34vh;
+    margin-top: calc(66svh - 100lvh);
+  }
+  .step.last {
+    height: var(--one);
+  }
+  [data-view="day"] footer {
+    margin-top: 0;
+  }
+  [data-view="day"] footer::before {
+    display: none;
+  }
+}
 @media (max-width: 860px) {
   .top {
     gap: 20px;
@@ -2725,14 +2701,7 @@ footer a:hover {
   }
 }
 @media (max-height: 640px) and (min-aspect-ratio: 5/4) {
-  .closed {
-    gap: 20px;
-    padding: 70px var(--pad) 28px;
-  }
-  .closed h2 {
-    font-size: clamp(48px, 13vh, 84px);
-  }
-  .pin > p,
+  .list .pin > p,
   .pin .visor {
     display: none;
   }

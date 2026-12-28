@@ -43,7 +43,7 @@ js/                     one ES module for each part (no build step; the CSP allo
   pages/
     places.js           the names, summaries and titles of the day and the town
     home.js             the home page's block: the phone that turns into a computer, and the pen
-    town.js             Around town: the forgotten birthday. Its five stops, the small blocks that fill as things are sorted, and how it ends
+    town.js             Around town: the forgotten birthday. Its five stops and the small blocks that fill as things are sorted
     day.js              A day with X0: its eleven moments, and the one screen that turns from phone to computer
     desk.js             ten past twelve in the day: the desktop X0 tidies, what you say to it, the cards that wait for a yes;
                         one stop of the scroll for each thing said (`follow` in day.js keeps the page and the clip together)
@@ -91,8 +91,8 @@ README.md               how the pages behave, what to run after a change, how pu
 | The story: what you say, what X0 answers | `js/pages/town.js` (`STORY`), `.said`, `#sorted` in `css/site.css` |
 | The words on the blocks in the town | `js/town/signs.js` (`SIGNS`); the time on the wall is `TIME` in `js/town/world.js` |
 | Where the camera goes | `js/town/world.js` (the list of points along the road) |
+| How the day ends (the foot slides in under the screen; on a phone they leave together) | `.step.last` and `[data-view="day"] footer` in `css/site.css`, `--foot` in `js/app.js` |
 | The fireworks: when, where and how big | `js/town/world.js` (`SHOW`) |
-| How the story ends | the end of `aroundTown` in `js/pages/town.js`, `.closed` in `css/site.css` |
 | The day's moments, their words and times | `js/pages/day.js` (the list at its top) |
 | What you say at ten past twelve, the files and the folders | `js/pages/desk.js` (`SAY`, `FILES`, `FOLDERS`) |
 | A new page | an entry in `js/pages/places.js` and in `PAGES` in `scripts/pages.mjs`, a view for it in `js/app.js`, its address in `vercel.json`'s second CSP rule and in `deploy/check.sh`, then `node scripts/pages.mjs && node csp.mjs` |

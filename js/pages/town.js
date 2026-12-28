@@ -1,8 +1,6 @@
 /* Around town: it is Mia's birthday, you forgot, and there are twelve hours to put it right.
    Each stop is the next thing that could still go wrong. The town shows it, a few small words stand on the ground in front, and a small block is filled for each thing that is sorted. */
 import { $, ss, cl, calm, env, picture, size, bars } from "../common.js";
-import { to as addr } from "../where.js";
-import { DAY } from "./places.js";
 
 /* id: the still for browsers without 3D; stop: where the camera rests; turn: how far along the street the answer comes; sign: which blocks, and which of their faces
    asks and which answers; then: what X0 says, line by line; flip: after how many of those lines the blocks turn (0: before the first); kept: what the small block says to a screen reader */
@@ -95,10 +93,9 @@ function talk(box) {
   };
 }
 
-/** root: where the street goes; end: how it ends; go(): the pager. */
-export function aroundTown(root, end, go, get) {
+/** root: where the street goes; go(): the pager. */
+export function aroundTown(root, go) {
   root.innerHTML = `<div id="stage"><canvas id="town" aria-hidden="true"></canvas><h2 class="sr">Around town: you forgot a birthday</h2><div class="said" role="status"></div><nav id="sorted" aria-label="What is sorted"></nav></div><div id="beats"></div>`;
-  end.innerHTML = `<section class="closed dark" data-stop><h2>Nobody has to know you forgot.</h2><p>X0 is one assistant on your phone and your computer. Say it, and it’s done.</p><p class="after">${get}<a href="${addr(DAY.id)}">See a whole day with X0</a></p></section>`;
   const stage = $("#stage", root),
     canvas = $("#town", root),
     beats = $("#beats", root),
