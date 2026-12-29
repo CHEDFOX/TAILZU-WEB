@@ -77,7 +77,7 @@ for p in /README.md /archi.md /csp.mjs /WORKING-ON.md /vercel.json /.vercelignor
 done
 
 echo "the API's pages and routes, under the site's name"
-for p in /pricing /privacy /privacy/providers /terms /support /faq /device /delete-account /languages /ai-assistant /ai-keyboard /ai-keyboard/android /voice-typing /voice-typing/windows /sitemap.xml /llms.txt /llms-full.txt; do
+for p in /pricing /privacy /privacy/providers /terms /support /faq /device /delete-account /languages /ai-assistant /ai-meeting-notes /ai-keyboard /ai-keyboard/android /voice-typing /voice-typing/windows /sitemap.xml /llms.txt /llms-full.txt; do
   t "$p" "$S$p" 200 "^strict-transport-security: max-age=63072000" "^x-frame-options: DENY"
 done
 t "the site's data" "$S/v1/site" 200 "^content-type: application/json"

@@ -13,7 +13,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="theme-color" content="#ffffff">
 <!-- Meta's pixel: the page view, and who goes on to get the app. Served by
      the API (src/ads/meta.ts) so the dataset id lives in its .env; empty
-     until it is set. -->
+     until it is set. The second pixel is js/pixel.js. -->
 <script src="/site-events.js" async></script>
 <!-- HEAD: the title, the summary and the shared link's card, written by scripts/pages.mjs from js/pages/places.js -->
 <title>X0 Bot — The AI Assistant That Does It</title>
@@ -23,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="X0 Bot">
 <meta property="og:url" content="https://x0bot.com/">
-<meta property="og:title" content="Just say it. X0 does it.">
+<meta property="og:title" content="Just Say It. X0 Does It.">
 <meta property="og:description" content="One AI assistant on your phone and your computer. Say what you need: X0 plans it, writes it, finds it and fixes it. Anything that matters waits for your yes.">
 <meta property="og:image" content="https://x0bot.com/media/home/card.jpg">
 <meta property="og:image:width" content="1200">
@@ -36,7 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="https://x0bot.com/apple-touch-icon.png">
 <!-- /HEAD -->
 <!-- FACTS: what X0 Bot is, for search engines. Only the home page says it. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://x0bot.com/#org","name":"X0 Bot","url":"https://x0bot.com/","logo":{"@type":"ImageObject","url":"https://x0bot.com/icon-512.png","width":512,"height":512},"parentOrganization":{"@type":"Organization","name":"Xooteq Lab Private Limited","url":"https://xooteq.com"}},{"@type":"WebSite","@id":"https://x0bot.com/#website","name":"X0 Bot","url":"https://x0bot.com/","inLanguage":"en","publisher":{"@id":"https://x0bot.com/#org"}},{"@type":"SoftwareApplication","@id":"https://x0bot.com/#app","name":"X0 Bot","description":"X0 Bot is an AI assistant for iPhone, Android, Windows, Mac and Linux that does what you ask. Say it out loud or type it, and X0 does the work: plans, letters, code, files and meeting notes. Anything that matters waits for your yes.","url":"https://x0bot.com/","applicationCategory":"ProductivityApplication","applicationSubCategory":"AI assistant","operatingSystem":"iOS, Android, Windows, macOS, Linux","downloadUrl":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://get.microsoft.com/installer/download/9N3GX0XHQ7MX?referrer=appbadge&source=x0bot.com","https://x0bot.com/download"],"installUrl":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://apps.microsoft.com/detail/9n3gx0xhq7mx"],"sameAs":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://apps.microsoft.com/detail/9n3gx0xhq7mx"],"image":"https://x0bot.com/media/home/card.jpg","publisher":{"@id":"https://x0bot.com/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"800 words a month."}],"featureList":["One chat for everything you ask, out loud or typed","Calendar planning and travel itineraries","Meeting notes and follow-up drafts","File comparisons and email drafts","Scheduled routines and activity tracking","Code changes for connected GitHub repositories","Desktop app for Windows, Mac and Linux"],"inLanguage":"en","availableOnDevice":"iPhone, Android phone, Windows PC, Mac, Linux PC"},{"@type":"WebPage","@id":"https://x0bot.com/","url":"https://x0bot.com/","name":"X0 Bot","description":"One AI assistant on your phone and your computer. Say what you need: X0 plans it, writes it, finds it and fixes it. Anything that matters waits for your yes.","inLanguage":"en","isPartOf":{"@id":"https://x0bot.com/#website"},"about":{"@id":"https://x0bot.com/#app"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://x0bot.com/#org","name":"X0 Bot","alternateName":["X0Bot","XO Bot","XOBot","Xobot","X Zero Bot","x0bot.com"],"url":"https://x0bot.com/","logo":{"@type":"ImageObject","url":"https://x0bot.com/icon-512.png","width":512,"height":512},"parentOrganization":{"@type":"Organization","name":"Xooteq Lab Private Limited","url":"https://xooteq.com"}},{"@type":"WebSite","@id":"https://x0bot.com/#website","name":"X0 Bot","alternateName":["X0Bot","XO Bot","XOBot","Xobot","X Zero Bot","x0bot.com"],"url":"https://x0bot.com/","inLanguage":"en","publisher":{"@id":"https://x0bot.com/#org"}},{"@type":"SoftwareApplication","@id":"https://x0bot.com/#app","name":"X0 Bot","alternateName":["X0Bot","XO Bot","XOBot","Xobot","X Zero Bot","x0bot.com"],"description":"X0 Bot is an AI assistant for iPhone, Android, Windows, Mac and Linux that does what you ask. Say it out loud or type it, and X0 does the work: plans, letters, code, files and meeting notes. Anything that matters waits for your yes.","url":"https://x0bot.com/","applicationCategory":"ProductivityApplication","applicationSubCategory":"AI assistant","operatingSystem":"iOS, Android, Windows, macOS, Linux","downloadUrl":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://get.microsoft.com/installer/download/9N3GX0XHQ7MX?referrer=appbadge&source=x0bot.com","https://x0bot.com/download"],"installUrl":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://apps.microsoft.com/detail/9n3gx0xhq7mx"],"sameAs":["https://apps.apple.com/app/id6784811357","https://play.google.com/store/apps/details?id=com.tulmi.app","https://apps.microsoft.com/detail/9n3gx0xhq7mx"],"image":"https://x0bot.com/media/home/card.jpg","publisher":{"@id":"https://x0bot.com/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"800 words a month."}],"featureList":["One chat for everything you ask, out loud or typed","Calendar planning and travel itineraries","Meeting notes and follow-up drafts","File comparisons and email drafts","Scheduled routines and activity tracking","Code changes for connected GitHub repositories","Desktop app for Windows, Mac and Linux"],"inLanguage":"en","availableOnDevice":"iPhone, Android phone, Windows PC, Mac, Linux PC"},{"@type":"WebPage","@id":"https://x0bot.com/","url":"https://x0bot.com/","name":"X0 Bot","description":"One AI assistant on your phone and your computer. Say what you need: X0 plans it, writes it, finds it and fixes it. Anything that matters waits for your yes.","inLanguage":"en","isPartOf":{"@id":"https://x0bot.com/#website"},"about":{"@id":"https://x0bot.com/#app"}}]}</script>
 <!-- /FACTS -->
 <!-- the PNG favicon and the web manifest (the home-screen icons, a maskable one too) -->
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
@@ -71,17 +71,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- WORDS: what a page says without JavaScript; the other pages' are written by scripts/pages.mjs -->
 <div class="nojs">
   <h1>Just say it. X0 does it.</h1>
-  <p>X0 Bot is an AI assistant for iPhone, Android, Windows, Mac and Linux that does what you ask. Say it out loud or type it, and X0 does the work. Anything that matters waits for your yes.</p>
+  <p>X0 Bot is an AI assistant for <span class="asis">iPhone</span>, Android, Windows, Mac and Linux that does what you ask. Say it out loud or type it, and X0 does the work. Anything that matters waits for your yes.</p>
   <h2>What can X0 Bot do?</h2>
   <p>It plans your day and your trips, writes letters and messages, takes meeting notes, works with your files, builds and fixes code, and does small jobs on your computer.</p>
   <h2>Does it do things without asking?</h2>
   <p>Not the things that matter. X0 asks before it books, pays or messages anyone, and no code goes live until you say yes.</p>
   <h2>You forgot a birthday. Now what?</h2>
   <p>Say so. X0 orders the cake, asks the full hotel nicely for a table at nine, catches the wrong time on the booking, tells you when to leave, says happy birthday in Italian, and reminds you next year.</p>
+  <h2>Is it X0 Bot, XO Bot or Xobot?</h2>
+  <p>X0 Bot, with a zero. People also write it Xobot, XO Bot, X0Bot or X Zero Bot, and they all mean this one: the AI assistant at <span class="asis">x0bot.com</span>.</p>
   <!-- LINKS -->
   <ul>
     <li><a href="/day">A day with X0</a></li>
     <li><a href="/ai-assistant">What X0 Bot does</a></li>
+    <li><a href="/ai-meeting-notes">Meeting notes</a></li>
     <li><a href="/faq">Questions, answered</a></li>
     <li><a href="/pricing">Pricing</a></li>
     <li><a href="/languages">Every language</a></li>
@@ -91,7 +94,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- /WORDS -->
 <div class="nojs">
   <p class="get">
-    <a href="https://apps.apple.com/app/id6784811357" data-place="noscript">iPhone</a>
+    <a href="https://apps.apple.com/app/id6784811357" data-place="noscript"><span class="asis">iPhone</span></a>
     <a href="https://play.google.com/store/apps/details?id=com.tulmi.app" data-place="noscript">Android</a>
     <a href="https://get.microsoft.com/installer/download/9N3GX0XHQ7MX?referrer=appbadge&amp;source=x0bot.com" data-place="noscript">Windows</a>
     <a href="https://api.x0bot.com/downloads/Tailzu.dmg" data-place="noscript">Mac</a>
@@ -113,7 +116,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>
   <nav aria-label="Footer"><a href="/day">A day with X0</a><a href="/#town">Around town</a><a href="/pricing">Pricing</a><a href="/faq">Questions</a><a href="/#contact">Contact</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/download" data-place="foot">Download</a><button type="button" aria-expanded="false" aria-controls="credits">Credits</button></nav>
-  <p class="credits" id="credits" hidden>The turning pen adapts <a href="https://commons.wikimedia.org/wiki/File:Pen_spinning_-_Fingerpass_Normal.gif" target="_blank" rel="noopener">Pen spinning, Fingerpass Normal</a> by Raphael Henrique Figueira, reframed, retimed and drawn in dots, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The small objects are Microsoft’s Fluent Emoji (MIT). The town is drawn with three.js (MIT).</p>
+  <p class="credits" id="credits" hidden>X0 Bot is written with a zero. Xobot, XO Bot and X0Bot all mean this one. The turning pen adapts <a href="https://commons.wikimedia.org/wiki/File:Pen_spinning_-_Fingerpass_Normal.gif" target="_blank" rel="noopener">Pen spinning, Fingerpass Normal</a> by Raphael Henrique Figueira, reframed, retimed and drawn in dots, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The small objects are Microsoft’s Fluent Emoji (MIT). The town is drawn with <span class="asis">three.js</span> (MIT).</p>
 </footer>
 <script type="module" src="/js/app.js"></script>
 </body>

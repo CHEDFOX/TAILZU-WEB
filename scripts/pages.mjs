@@ -42,6 +42,7 @@ function modules(f = "js/app.js", seen = new Set()) {
 /* the backend's pages that say more in words */
 const MORE = [
   ["/ai-assistant", "What X0 Bot does"],
+  ["/ai-meeting-notes", "Meeting notes"],
   ["/faq", "Questions, answered"],
   ["/pricing", "Pricing"],
   ["/languages", "Every language"],

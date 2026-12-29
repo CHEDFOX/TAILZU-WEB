@@ -40,7 +40,7 @@ const table = (n, seats) =>
 const DAY = [
   {
     kind: "phone",
-    at: "7:45 am",
+    at: "7:45 AM",
     hue: "red",
     chat: [
       me("What needs me today?"),
@@ -62,7 +62,7 @@ const DAY = [
   },
   {
     kind: "phone",
-    at: "8:10 am",
+    at: "8:10 AM",
     hue: "ochre",
     h: "Know when to leave. And how slowly.",
     p: "X0 works back from where you need to be.",
@@ -71,9 +71,9 @@ const DAY = [
       x0(
         "Leave at 10:20. One coffee first, nowhere near the cake.",
         steps([
-          ["Coffee, at a distance", "10 am"],
+          ["Coffee, at a distance", "10 AM"],
           ["Leave, slowly", "10:20, 35 min drive, 5 to carry the cake"],
-          ["The wedding", "11 am. Hand over the cake. Breathe"],
+          ["The wedding", "11 AM. Hand over the cake. Breathe"],
         ]),
       ),
     ],
@@ -107,7 +107,7 @@ const DAY = [
   },
   {
     kind: "phone",
-    at: "9:05 am",
+    at: "9:05 AM",
     hue: "sand",
     h: "Say it crossly. Send it kindly.",
     p: "X0 turns the grumble into a letter you’d sign. You press send.",
@@ -163,7 +163,7 @@ const DAY = [
   },
   {
     kind: "phone",
-    at: "1:15 pm",
+    at: "1:15 PM",
     hue: "moss",
     h: "Someone bought minus one cake. Fix it from the queue.",
     p: "X0 finds the bug and tests the fix. You merge it.",
@@ -191,7 +191,7 @@ const DAY = [
     p: "Same shop, now at your desk. X0 runs the tests on your own computer and waits for you to merge.",
     html:
       win("shop", "Cake shop", `<p>Lemon cake</p><dl><dt>Deliver to</dt><dd class="to">The Moon</dd><dt>Arrives</dt><dd class="when">Tomorrow, by 9</dd></dl>`) +
-      `<div class="win term"><i class="perch" data-perch="1" data-z="150"></i><pre><span data-at="1">reading checkout.js</span><span data-at="2">found it: any address will do</span><span data-at="3">testing on this computer</span><span data-at="4">48 of 48 passed</span></pre><div class="keys" data-at="5"><button type="button" data-desk="merge">Merge</button><small role="status">Your yes first.</small></div></div>`,
+      `<div class="win term"><i class="perch" data-perch="1" data-z="150"></i><pre><span data-at="1">reading <b class="asis">checkout.js</b></span><span data-at="2">found it: any address will do</span><span data-at="3">testing on this computer</span><span data-at="4">48 of 48 passed</span></pre><div class="keys" data-at="5"><button type="button" data-desk="merge">Merge</button><small role="status">Your yes first.</small></div></div>`,
     things: [
       ["moon", 846, 176, 100, 12, 1],
       ["rocket", 26, 440, 96, -8],
@@ -219,7 +219,7 @@ const DAY = [
   },
   {
     kind: "phone",
-    at: "4 pm",
+    at: "4 PM",
     hue: "sea",
     h: "Walk off an argument about soup.",
     p: "X0 starts at sunset and plans back to now.",
@@ -228,9 +228,9 @@ const DAY = [
       x0(
         "Go now. Sunset fixes most soup.",
         steps([
-          ["Pick up a picnic, no soup", "4:30 pm"],
-          ["Walk it off along the shore", "5:15 pm"],
-          ["The end of the pier", "7:30 pm, sunset is at 8"],
+          ["Pick up a picnic, no soup", "4:30 PM"],
+          ["Walk it off along the shore", "5:15 PM"],
+          ["The end of the pier", "7:30 PM, sunset is at 8"],
         ]),
       ),
     ],
@@ -243,7 +243,7 @@ const DAY = [
   },
   {
     kind: "phone",
-    at: "9 pm",
+    at: "9 PM",
     hue: "pine",
     h: "Learn to say sorry. In Italian. To a goat.",
     p: "X0 plays the other side. You answer out loud.",

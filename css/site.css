@@ -47,6 +47,26 @@ body {
     sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  /* the owner's two rules for the whole site: every word starts with a capital, and nothing can be selected (or dragged: js/app.js) */
+  text-transform: capitalize;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* what someone types is theirs: selectable, and in their own letters */
+input,
+textarea {
+  text-transform: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+::placeholder,
+button {
+  text-transform: capitalize;
+}
+/* a name with letters of its own: iPhone, three.js */
+.asis {
+  text-transform: none;
 }
 a {
   color: inherit;
@@ -686,6 +706,7 @@ p {
   min-width: 0;
   padding-left: 4px;
   color: #8a8a8a;
+  letter-spacing: -0.015em;
   white-space: pre;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2866,6 +2887,9 @@ footer a:hover {
   }
 }
 @media (max-width: 350px) {
+  .said p {
+    font-size: 15px;
+  }
   .step.list h2 {
     font-size: 24px;
   }

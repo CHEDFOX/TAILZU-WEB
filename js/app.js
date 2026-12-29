@@ -9,6 +9,7 @@ import { dayFlow } from "./pages/day.js";
 import { aroundTown } from "./pages/town.js";
 import { contact } from "./pages/contact.js";
 import { CONTACT, DAY, HOME, TOWN } from "./pages/places.js";
+import "./pixel.js";
 
 const main = Object.fromEntries(["home", "day"].map((id) => [id, $("#at-" + id)]));
 
@@ -111,6 +112,9 @@ function header() {
   top.classList.toggle("lit", street && town.dark);
   top.classList.toggle("solid", !over);
 }
+
+/* pictures and links stay where they are (css: nothing can be selected either) */
+addEventListener("dragstart", (e) => e.target.closest?.("input, textarea") || e.preventDefault());
 
 $("footer button").addEventListener("click", (e) => {
   const box = $("#credits");

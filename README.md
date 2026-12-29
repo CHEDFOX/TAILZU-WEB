@@ -38,6 +38,11 @@ swipe or one arrow key goes to the next whole screen.
 
 The header and the foot lead to both, and to the backend's pages. The credits are in the foot.
 
+Every word starts with a capital, and nothing can be selected or dragged but what someone types: both are one rule on `body` in
+`css/site.css`, so words are written here in ordinary case. A name with letters of its own (iPhone, three.js) goes in
+`class="asis"`, a time is written `7:45 AM`, and words drawn on a canvas are written with their capitals. The backend's pages do the
+same in `src/routes/site/capitals.ts`.
+
 Where a browser has no 3D, stills of the same town stand in, and X0 is drawn flat. With reduced motion nothing moves by
 itself. Without JavaScript every page still has its words and the download links.
 
@@ -68,7 +73,7 @@ The rest is drawn by script; a crawler that runs none reads the head and
 the `<noscript>` block. `pages.xml` lists the site's own pages, `sitemap.xml`
 the backend's.
 
-`/languages`, `/languages/<name>`, `/faq`, `/ai-assistant`, `/ai-keyboard*`, `/voice-typing*`,
+`/languages`, `/languages/<name>`, `/faq`, `/ai-assistant`, `/ai-meeting-notes`, `/ai-keyboard*`, `/voice-typing*`,
 `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are the backend's (src/seo),
 served through the rewrites and canonical here. `/privacy`, `/terms`,
 `/pricing` and `/download` are served by the backend too, at these paths
@@ -146,7 +151,12 @@ when a link to an installer or a store is clicked. Each Lead is also posted
 to `/v1/site/event`, which copies it to the Conversions
 API under the same event id.
 
-It does not load for a visitor whose browser asks not to be tracked (Global
+`js/pixel.js` adds our second pixel, 1727731381617176, on the home page and the day. The
+backend's pages get that one from the Google tag they carry (GTM-KH975V6M), so it belongs
+in neither `/site-events.js` nor GTM-N85T8VCW: a page would be counted twice. It starts only when
+the first one has started.
+
+Neither loads for a visitor whose browser asks not to be tracked (Global
 Privacy Control, Do Not Track), nor, while there is no consent banner, for one
 whose clock is in Europe.
 

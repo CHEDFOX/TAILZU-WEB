@@ -38,6 +38,7 @@ css/nojs.css            the same page without JavaScript: only the words
 js/                     one ES module for each part (no build step; the CSP allows scripts from this origin)
   app.js                which page is showing, the block growing into the page behind it, the header's colour, the one clock
   where.js              addresses: from a page's name to its path and back, and going there without loading the site again
+  pixel.js              the second Meta pixel, on these two pages only; it starts only when /site-events.js has started the first
   step.js               one turn of the wheel, one swipe, one key: one screen
   common.js             what every page shares: X0's weight, the town as a picture (live, or a still), small portraits, captions
   pages/

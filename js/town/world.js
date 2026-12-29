@@ -226,7 +226,7 @@ function build() {
   sx.textAlign = "center";
   sx.textBaseline = "middle";
   sx.letterSpacing = "-4px";
-  sx.fillText("bakery", 520, 72);
+  sx.fillText("Bakery", 520, 72);
   const sign = new Mesh(new PlaneGeometry(2.7, 0.39), new MeshBasicMaterial({ map: texOf(sg), toneMapped: false }));
   sign.position.set(0, 1.71, 1.215);
   bak.add(sign);
