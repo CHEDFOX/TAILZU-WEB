@@ -214,7 +214,7 @@ if when in('dusk','night'):
     for x,y,z in lights:
         a=bpy.data.lights.new('lamp','POINT'); a.energy=(190 if when=='dusk' else 520); a.shadow_soft_size=.2; put(a,None,(x,y,z))
     for i in range(11): a=bpy.data.lights.new('str','POINT'); a.energy=(12 if when=='dusk' else 34); a.shadow_soft_size=.3; put(a,None,(136+i*3,py,3.05))
-if when=='night': a=bpy.data.lights.new('cnd','POINT'); a.energy=5; a.shadow_soft_size=.03; put(a,None,(TX,TY+.02,1.52))
+if when=='night': a=bpy.data.lights.new('cnd','POINT'); a.energy=1 if shot=='cake' else 5; a.shadow_soft_size=.03; put(a,None,(TX,TY+.02,1.52))
 # ---------- the camera
 SHOTS=dict( # where it stands, what it looks at, lens, shift, focus, f-stop
  bake=((1.8,-24.5,1.7),(-6.4,0,1.7),34,.205,25,4.), bake2=((-5.2,-14.6,1.45),(2.6,-3.4,1.75),36,.05,11.6,2.4), mia=((-7.3,-1.9,1.22),(-6.13,.5,.985),56,.02,2.66,1.8), hotel=((57.6,-13.2,1.6),(61.6,6,1.6),30,.13,10,2.4), office=((90.5,-24,17.4),(94.6,0,17.4),62,-.01,24.5,2.), stop=((121.0,-15.6,.95),(117.2,-4,2.0),34,.08,12,2.4), cab=((118.4,-11.2,1.05),(109,-6.0,1.15),40,.05,9.6,1.6),

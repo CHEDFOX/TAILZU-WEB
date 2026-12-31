@@ -31,12 +31,18 @@ def cab_():
     def f(t): u=min(1,t/T); CAB.location.x=x1-X*(1-u)**2.0; v=2*X*(1-u)/T; CAB.rotation_euler.y=.012*math.sin(max(0,t-T+.12)*16)*math.exp(-max(0,t-T+.12)*5) if t>T-.12 else .006*(1-u); now()
     return 92,(0,1,0,.8),f
 def cake_():
-    fl=[o for o in bpy.data.objects if o.data and o.active_material and o.active_material.name.startswith('flame') and o.parent and o.parent.name.startswith('cake')]; rr=random.Random(4); lp=[o for o in bpy.data.objects if o.name.startswith('o') and o.type=='LIGHT']
+    """five flames: each stands on its wick, its tip sways and stretches; the turn ends where it began. The light they throw on the cake is a picture of its own (lamp.exr), laid on more or less strongly by comp.py"""
+    fl=[o for o in bpy.data.objects if o.data and o.active_material and o.active_material.name.startswith('flame') and o.parent and o.parent.name.startswith('cake')]; rr=random.Random(4); n=48
+    for o in fl: o.data=o.data.copy()
+    rest=[[v.co.copy() for v in o.data.vertices] for o in fl]; wave=[[[(k,a/k**.8,rr.uniform(0,TAU)) for k,a in((1,.5),(2,1),(3,.8),(5,.7))] for _ in range(3)] for o in fl]
     def f(t):
-        for o in fl: a,b=rr.uniform(-.1,.1),rr.uniform(-.1,.1); o.rotation_euler=(a,b,rr.uniform(0,6)); o.scale=(1,1,rr.uniform(.86,1.16))
-        for o in bpy.data.lights:
-            if o.name.startswith('cnd'): o.energy=5*rr.uniform(.8,1.15)
-    return 10,(0,1,0,1),f
+        for o,R,W in zip(fl,rest,wave):
+            x,y,z=(sum(a*math.sin(TAU*k*t*fps/n+p) for k,a,p in w) for w in W)
+            for v,c in zip(o.data.vertices,R): h=max(0,c.z-.079); s=(h/.0255)**2; v.co=(c.x*(1-.05*z)+x*.0021*s,c.y*(1-.05*z)+y*.0021*s,c.z+h*.11*z)
+            o.data.update()
+        for l in bpy.data.lights:
+            if l.name.startswith('cnd'): l.energy=0
+    return n,(0,1,.42,1),f
 def two_(): return 72,(0,1,.09,.36),swim
 N_,box_,mv=dict(bake=bake_,hotel=hotel_,table=table_,office=office_,bake2=bake2_,stop=stop_,cab=cab_,cake=cake_,two=two_)[shot]()
 json_=__import__('json'); json_.dump(dict(n=N_,box=box_,fps=fps),open(out+'/clip.json','w')); S.render.use_persistent_data=True; t0=time.time()
@@ -47,3 +53,8 @@ for f_ in ([-1]+list(range(N_)) if not FR else [f for f in range(FR[0],FR[1]+1,F
     if f_<0: S.render.use_border=False; S.cycles.samples=max(spp*2,48)
     else: S.render.use_border=True; S.render.use_crop_to_border=True; S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=box_; S.cycles.samples=spp
     bpy.ops.render.render(write_still=True); print('CLIP',shot,f_,'%.1fs'%(time.time()-t0),flush=True)
+if shot=='cake' and not os.path.exists(out+'/lamp.exr'):
+    mv(0)
+    for l in bpy.data.lights:
+        if l.name.startswith('cnd'): l.energy=1
+    S.render.use_border=False; S.cycles.samples=max(spp*2,48); S.render.filepath=out+'/lamp.exr'; bpy.ops.render.render(write_still=True)

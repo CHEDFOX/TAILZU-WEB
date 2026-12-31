@@ -33,7 +33,7 @@ swipe or one arrow key goes to the next whole screen.
   lake. The whole street is in view all the time while the light on it goes from morning to night, and a framed picture hangs over it with a
   close look at the spot the story is at, two thin lines running down to it; it cuts to the answer when X0 has it. The words under it stay
   short and small, with a small block filled for each thing sorted, and it ends in white fireworks. The town is a set built and lit in
-  Blender (`scripts/town/`), shown as pictures; only the fireworks are drawn live.
+  Blender (`scripts/town/`), shown as pictures and, in the frame, short clips; only the fireworks are drawn live.
 - **A day with X0** (`/day`). Eight moments of one day on one screen that turns from a phone into a computer and then a
   cinema: a day put in order, three songs (scroll, or press one to hear it), a desktop that gets tidied, a slow line of code,
   the phone from the kitchen worked on the computer, a film, and a talk at night. What goes on in each spills out behind the

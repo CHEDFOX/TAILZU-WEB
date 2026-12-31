@@ -63,7 +63,8 @@ js/                     one ES module for each part (no build step; the CSP allo
   vendor/three.js       three.js, only the parts used (MIT, three.LICENSE beside it)
 media/home/             the pen's clip and its first frame, the face beside the contact form (calm.mp4, calm.jpg), the picture shown when a page is shared (card.jpg), the one before it (x0-team.jpg, for links already shared)
 media/town/             the town, made by scripts/town: the whole street at five hours (`wide-*`; `along-*` for tall windows; `*-flash` is the night lit by
-                        a firework), two close-ups for each stop (`cake-1`, `cake-2`, ...), and `wall.webp`, the desktop's wallpaper
+                        a firework), two close-ups for each stop (`cake-1`, `cake-2`, ...), nine of them also as a short clip (`*.mp4`), and
+                        `wall.webp`, the desktop's wallpaper
 media/day/              the day's sounds and pictures, all made for this site: three songs (mp3) and how loud each band of them is (json),
                         the film (film.mp4), its drawings and stills, the photos on the desktop
 media/faces/            X0 in each of its colours
@@ -103,6 +104,7 @@ README.md               how the pages behave, what to run after a change, how pu
 | The story: what you say, what X0 answers | `js/pages/town.js` (`STORY`), `.said`, `#sorted` in `css/site.css` |
 | The contact form (`/#contact`), and where a message goes | `js/pages/contact.js` (`FORM`, a form of Xooteq Mail's; the inbox it lands in is set in its dashboard), `.tribe`, `.letter` in `css/site.css`; the CSP's `connect-src` in `vercel.json` names its host |
 | A building, a camera, the light at an hour | `scripts/town/town.py` (`SHOTS`, `LIGHT`); then `final.sh` and `export.py` |
+| What moves in a close-up; which clips go round and which play once | `scripts/town/clips.py`, then `clips.sh`; `js/pages/town.js` (`MOVES`) |
 | Where the close-up hangs over the street, and the outline of what it shows | `js/pages/town.js` (`HANG`, `SPOT`; the corners come from `scripts/town/where.py`), `.shot`, `.sight` in `css/site.css` |
 | How the day ends (the foot slides in under the screen; on a phone they leave together) | `.step.last` and `[data-view="day"] footer` in `css/site.css`, `--foot` in `js/app.js` |
 | The fireworks: when, where and how big | `js/town/fireworks.js` (`SHOW`) |

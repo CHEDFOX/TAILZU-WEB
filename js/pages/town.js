@@ -1,7 +1,7 @@
 /* Around town: it is Mia's birthday, you forgot, and there is one day to put it right.
    The whole street is in one wide picture, from the bakery to the lake, and the light on it changes with the hour; a framed picture over it goes in close on the place where something could still go wrong.
    A few small words stand on the ground in front, and a small block is filled for each thing that is sorted.
-   The pictures are made by tools/town (a set built and lit in Blender); only the fireworks are drawn live. */
+   The pictures and the short clips are made by scripts/town (a set built and lit in Blender); only the fireworks are drawn live. */
 import { $, ss, cl, calm, size, bars } from "../common.js";
 import { MEDIA } from "../where.js";
 import { fireworks, mirror } from "../town/fireworks.js";
@@ -217,8 +217,18 @@ const SPOT = {
     ],
   ],
 };
-/* the framed pictures that move: a short clip (`<name>.mp4`) takes over from the still once it is here. Those marked true go round and round, the others play once and rest */
-const MOVES = {};
+/* the framed pictures that move, each a short clip (`<name>.mp4`). Those marked true go round and round and take over from their still whenever they are here. The others tell something once and rest on it: their still already shows the end, so one that is not here in time is left out */
+const MOVES = {
+  "cake-1": false,
+  "table-1": false,
+  "table-2": true,
+  "time-1": false,
+  "time-2": false,
+  "leave-1": false,
+  "leave-2": false,
+  "say-1": true,
+  "say-2": true,
+};
 /* where the framed picture hangs at each stop: its middle across the window; and on a phone lying on its side */
 const HANG = [
   [0.4, 0.74],
@@ -290,30 +300,49 @@ const photo = (cls) => Object.assign(new Image(), { className: cls, alt: "", dec
 function view(name) {
   const im = photo(""),
     clip = name in MOVES && !calm ? Object.assign(document.createElement("video"), { muted: true, playsInline: true, preload: "none", loop: MOVES[name], tabIndex: -1 }) : null,
-    parts = clip ? [im, clip] : [im];
-  if (clip) clip.addEventListener("playing", () => clip.classList.toggle("on", clip.classList.contains("go")));
+    parts = clip ? [im, clip] : [im],
+    /* a browser that will not play it (a phone saving its battery) gets the still */
+    play = () =>
+      clip.play().catch((e) => {
+        if (!live || e.name !== "NotAllowedError") return;
+        live = false;
+        im.classList.add("on");
+        clip.classList.remove("on");
+      });
+  let up = false, // it is this picture's turn
+    live = false; // and the clip is what is seen
+  clip?.addEventListener("playing", () => clip.classList.toggle("on", live));
   return {
     parts,
     ready: () => ready(im),
     ask() {
       if (im.getAttribute("src")) return;
       im.src = `${MEDIA}town/${name}.webp`;
-      if (clip) Object.assign(clip, { preload: "auto", src: `${MEDIA}town/${name}.mp4` });
+      if (!clip) return;
+      Object.assign(clip, { preload: "auto", src: `${MEDIA}town/${name}.mp4` });
+      /* a phone only fetches a film it has begun to play */
+      play().then(() => {
+        if (live) return;
+        clip.pause();
+        clip.currentTime = 0;
+      });
     },
     show(yes) {
-      im.classList.toggle("on", yes);
+      if (yes === up) return;
+      up = yes;
       parts.forEach((el) => el.classList.toggle("go", yes));
+      live = yes && !!clip && (clip.loop || clip.readyState > 2);
+      const once = live && !clip.loop;
+      im.classList.toggle("on", yes && !once);
       if (!clip) return;
-      if (!yes) {
-        clip.pause();
-        clip.classList.remove("on");
-      } else {
+      clip.classList.toggle("on", once);
+      if (live) {
         if (clip.currentTime) clip.currentTime = 0;
-        clip.play().catch(() => {}); // a browser that will not play it keeps the still
-      }
+        play();
+      } else clip.pause();
     },
     rest(yes) {
-      if (clip?.classList.contains("go") && !clip.ended) yes ? clip.pause() : clip.play().catch(() => {});
+      if (live && !clip.ended) yes ? clip.pause() : play();
     },
   };
 }
@@ -571,7 +600,10 @@ export function aroundTown(root, go) {
       shown = "";
       words.clear();
       found.clear();
-      STORY.forEach((q) => q.tab.classList.remove("found"));
+      STORY.forEach((q) => {
+        q.tab.classList.remove("found");
+        q.shots.forEach((v) => v.show(false));
+      });
       fetchFor(0);
     },
     tick(dt, clock) {
@@ -583,8 +615,8 @@ export function aroundTown(root, go) {
       if (calm) S = at;
       const q = STORY[at],
         there = calm || ride.u >= 1;
-      if (!turned && there && now - saidAt > (calm ? 1.2 : 2.4)) turned = now;
-      if (turned && said < q.then.length && now - (said ? saidAt : turned) > (said ? 2.5 : 0.2)) {
+      if (!turned && there && now - saidAt > (calm ? 1.2 : 3.4)) turned = now;
+      if (turned && said < q.then.length && now - (said ? saidAt : turned) > (!said ? 0.2 : q.then[said - 1].you ? 1.4 : 2.5)) {
         const line = q.then[said++];
         if (line.you) words.ask(line.you);
         else words.say(line);
