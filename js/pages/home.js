@@ -26,7 +26,7 @@ function device(el) {
   const dev = $(".wee", el),
     on = $(".who", el),
     bits = $$("i", dev),
-    X = rider(on, $("canvas", on), 160);
+    X = rider(on, $("canvas", on), 240);
   let m = 0,
     v = 0,
     t = 0,
@@ -58,7 +58,7 @@ function device(el) {
       b.style.width = (q[2] * w).toFixed(1) + "px";
       b.style.height = (q[3] * tall).toFixed(1) + "px";
     });
-    X.tick([W / 2, y + 1, Math.min(168, H * 0.42)], "edge", dt);
+    X.tick([W / 2, y + 1, H * 0.42], "edge", dt);
   };
 }
 

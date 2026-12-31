@@ -2,7 +2,7 @@
    The whole street is in one wide picture, from the bakery to the lake, and the light on it changes with the hour; a framed picture over it goes in close on the place where something could still go wrong.
    A few small words stand on the ground in front, and a small block is filled for each thing that is sorted.
    The pictures and the short clips are made by scripts/town (a set built and lit in Blender); only the fireworks are drawn live. */
-import { $, ss, cl, calm, size, bars } from "../common.js";
+import { $, ss, cl, calm, size, bars, tall } from "../common.js";
 import { MEDIA } from "../where.js";
 import { fireworks, mirror } from "../town/fireworks.js";
 
@@ -55,166 +55,82 @@ const STORY = [
     kept: "next year",
   },
 ];
-/* the wide pictures. w: computers and phones on their side; t: tall windows. shape: width over height; sky and page: how light the top and the ground are at each hour, morning to night;
+/* the wide pictures, the same on every window. shape: width over height; sky and page: how light the top and the ground are at each hour, morning to night;
    lake: where the fireworks go up; water: the corners of the open lake, which carries their light */
 const WIDE = {
-  w: {
-    file: "wide",
-    sizes: [1400, 2400],
-    shape: 2.464,
-    sky: [255, 255, 253, 139, 15],
-    page: [255, 255, 255, 23, 16],
-    lake: [0.93, 0.62],
-    water: [
-      [0.682, 0.43],
-      [1.02, 0.43],
-      [1.02, 0.96],
-      [0.818, 0.96],
-    ],
-  },
-  t: { file: "along", sizes: [720, 1080], shape: 0.64, sky: [254, 254, 246, 183, 16], page: [255, 255, 255, 23, 16], lake: [0.62, 0.17] },
+  sizes: [1400, 2400],
+  shape: 2.464,
+  sky: [255, 255, 253, 139, 15],
+  page: [255, 255, 255, 23, 16],
+  lake: [0.93, 0.62],
+  water: [
+    [0.682, 0.43],
+    [1.02, 0.43],
+    [1.02, 0.96],
+    [0.818, 0.96],
+  ],
 };
 /* where each framed picture lies in the wide ones: the corners, as parts of the picture */
 const SPOT = {
   "cake-1": [
-    [
-      [0.076, 0.685],
-      [0.153, 0.68],
-      [0.157, 0.806],
-      [0.081, 0.812],
-    ],
-    [
-      [0.112, 0.78],
-      [0.213, 0.694],
-      [0.221, 0.778],
-      [0.124, 0.867],
-    ],
+    [0.076, 0.685],
+    [0.153, 0.68],
+    [0.157, 0.806],
+    [0.081, 0.812],
   ],
   "cake-2": [
-    [
-      [0.085, 0.771],
-      [0.13, 0.767],
-      [0.131, 0.806],
-      [0.086, 0.81],
-    ],
-    [
-      [0.127, 0.833],
-      [0.187, 0.779],
-      [0.19, 0.805],
-      [0.131, 0.859],
-    ],
+    [0.085, 0.771],
+    [0.13, 0.767],
+    [0.131, 0.806],
+    [0.086, 0.81],
   ],
   "table-1": [
-    [
-      [0.389, 0.677],
-      [0.487, 0.67],
-      [0.487, 0.771],
-      [0.39, 0.779],
-    ],
-    [
-      [0.437, 0.495],
-      [0.52, 0.424],
-      [0.519, 0.483],
-      [0.438, 0.556],
-    ],
+    [0.389, 0.677],
+    [0.487, 0.67],
+    [0.487, 0.771],
+    [0.39, 0.779],
   ],
   "table-2": [
-    [
-      [0.894, 0.687],
-      [0.947, 0.683],
-      [0.945, 0.733],
-      [0.893, 0.738],
-    ],
-    [
-      [0.761, 0.229],
-      [0.788, 0.206],
-      [0.786, 0.23],
-      [0.759, 0.254],
-    ],
+    [0.894, 0.687],
+    [0.947, 0.683],
+    [0.945, 0.733],
+    [0.893, 0.738],
   ],
   "time-1": [
-    [
-      [0.537, 0.555],
-      [0.665, 0.547],
-      [0.664, 0.593],
-      [0.537, 0.602],
-    ],
-    [
-      [0.58, 0.327],
-      [0.668, 0.256],
-      [0.667, 0.281],
-      [0.58, 0.353],
-    ],
+    [0.537, 0.555],
+    [0.665, 0.547],
+    [0.664, 0.593],
+    [0.537, 0.602],
   ],
   "time-2": [
-    [
-      [0.117, 0.774],
-      [0.183, 0.769],
-      [0.185, 0.827],
-      [0.119, 0.832],
-    ],
-    [
-      [0.243, 0.79],
-      [0.32, 0.718],
-      [0.322, 0.755],
-      [0.246, 0.829],
-    ],
+    [0.117, 0.774],
+    [0.183, 0.769],
+    [0.185, 0.827],
+    [0.119, 0.832],
   ],
   "leave-1": [
-    [
-      [0.69, 0.714],
-      [0.748, 0.709],
-      [0.746, 0.772],
-      [0.689, 0.777],
-    ],
-    [
-      [0.708, 0.33],
-      [0.742, 0.3],
-      [0.74, 0.332],
-      [0.706, 0.364],
-    ],
+    [0.69, 0.714],
+    [0.748, 0.709],
+    [0.746, 0.772],
+    [0.689, 0.777],
   ],
   "leave-2": [
-    [
-      [0.655, 0.748],
-      [0.703, 0.744],
-      [0.703, 0.785],
-      [0.654, 0.789],
-    ],
-    [
-      [0.706, 0.365],
-      [0.734, 0.338],
-      [0.733, 0.359],
-      [0.704, 0.386],
-    ],
+    [0.655, 0.748],
+    [0.703, 0.744],
+    [0.703, 0.785],
+    [0.654, 0.789],
   ],
   "say-1": [
-    [
-      [0.909, 0.694],
-      [0.934, 0.692],
-      [0.933, 0.721],
-      [0.908, 0.723],
-    ],
-    [
-      [0.76, 0.227],
-      [0.773, 0.216],
-      [0.772, 0.23],
-      [0.759, 0.241],
-    ],
+    [0.909, 0.694],
+    [0.934, 0.692],
+    [0.933, 0.721],
+    [0.908, 0.723],
   ],
   "say-2": [
-    [
-      [0.89, 0.676],
-      [0.95, 0.672],
-      [0.948, 0.733],
-      [0.888, 0.738],
-    ],
-    [
-      [0.759, 0.226],
-      [0.789, 0.2],
-      [0.787, 0.229],
-      [0.757, 0.256],
-    ],
+    [0.89, 0.676],
+    [0.95, 0.672],
+    [0.948, 0.733],
+    [0.888, 0.738],
   ],
 };
 /* the framed pictures that move, each a short clip (`<name>.mp4`). Those marked true go round and round and take over from their still whenever they are here. The others tell something once and rest on it: their still already shows the end, so one that is not here in time is left out */
@@ -229,14 +145,8 @@ const MOVES = {
   "say-1": true,
   "say-2": true,
 };
-/* where the framed picture hangs at each stop: its middle across the window; and on a phone lying on its side */
-const HANG = [
-  [0.4, 0.74],
-  [0.56, 0.66],
-  [0.36, 0.3],
-  [0.4, 0.3],
-  [0.32, 0.26],
-];
+/* where the framed picture hangs at each stop: its middle across the window */
+const HANG = [0.4, 0.56, 0.36, 0.4, 0.32];
 
 /* the two lines that would hold both shapes together, like a band around them: they never cross either one */
 function around(A, B) {
@@ -359,7 +269,8 @@ export function aroundTown(root, go) {
     [eyeOf, lines] = root.querySelectorAll(".sight path"),
     beats = $("#beats", root),
     row = $("#sorted", root),
-    words = talk($(".said", root)),
+    voice = $(".said", root),
+    words = talk(voice),
     found = new Set();
   const flashes = [photo("flash"), photo("flash")];
   for (const q of STORY) {
@@ -391,7 +302,8 @@ export function aroundTown(root, go) {
     time = 0,
     seenAt = 0,
     party = 0,
-    form = null,
+    base = 0,
+    pan = null,
     shown = "",
     sky = 1,
     ground = 1,
@@ -401,28 +313,15 @@ export function aroundTown(root, go) {
   /* nothing plays while nobody can see it */
   new IntersectionObserver(([e]) => STORY.forEach((q) => q.shots.forEach((v) => v.rest(!e.isIntersecting)))).observe(stage);
 
-  const wide = () => innerWidth > 860 && innerWidth > innerHeight * 1.05,
-    /* a phone on its side: the framed picture stands beside the words */
-    low = () => innerHeight < 480 && innerWidth > innerHeight,
-    lie = () => wide() || low();
-
   /* this stop's pictures and the next one's */
   function fetchFor(i) {
-    const f = lie() ? WIDE.w : WIDE.t;
-    if (form !== f) {
-      form = f;
-      shown = "";
-      STORY.forEach((q) => (q.asked = false));
-    }
     STORY.slice(Math.max(0, i - 1), i + 2).forEach((q) => {
       if (q.asked) return;
       q.asked = true;
-      const src = (light) => f.sizes.map((w) => `${MEDIA}town/${f.file}-${light}-${w}.webp ${w}w`).join(),
-        want = "105vw",
-        fill = (im, light) => {
-          im.sizes = want;
-          im.srcset = src(light);
-        };
+      const fill = (im, light) => {
+        im.sizes = "max(105vw, 135vh)";
+        im.srcset = WIDE.sizes.map((w) => `${MEDIA}town/wide-${light}-${w}.webp ${w}w`).join();
+      };
       fill(q.plate, q.light);
       q.shots.forEach((v) => v.ask());
       if (q.id === "say") {
@@ -475,40 +374,48 @@ export function aroundTown(root, go) {
     S = ride.from + (ride.to - ride.from) * u * u * (3 - 2 * u);
   }
 
-  /* where the wide picture lies in the window: the street stands just above the words; on a tall window the picture slides along so the place in question is in the open part of it */
-  function lay(spot) {
+  /* where the wide picture lies in the window: the street stands just above the words, and never gets smaller than half the window. Where it is wider than the window, it slides along until the place in question is in the middle */
+  function lay(spot, dt) {
     const W = stage.clientWidth,
       H = stage.clientHeight,
-      f = form;
-    let w, h, x, y;
-    if (f === WIDE.w) {
-      w = W * 1.05;
-      h = w / f.shape;
-      x = -(w - W) * (S / (STORY.length - 1));
-      y = H - (low() ? 74 : 116) - h * 0.93;
-    } else {
-      w = W * 1.06;
-      h = w / f.shape;
-      const top = shot.offsetTop + shot.offsetHeight,
-        foot = H - 158,
-        my = spot.reduce((t, p) => t + p[1], 0) / 4,
-        [a, b] = [top - 0.02 * h, foot - 0.92 * h];
-      x = -(w - W) * (S / (STORY.length - 1));
-      y = Math.min(Math.max((top + foot) / 2 - my * h, Math.min(a, b)), Math.max(a, b));
-    }
-    return { W, H, w, h, x, y };
+      w = Math.max(W * 1.05, H * 0.55 * WIDE.shape),
+      h = w / WIDE.shape;
+    if (!base || base.H !== H || base.W !== W) base = { W, H, foot: parseFloat(getComputedStyle(voice).bottom) * 1.93 };
+    const middle = spot.reduce((t, p) => t + p[0], 0) / 4,
+      to = cl((middle * w - W / 2) / (w - W), 0, 1);
+    /* a camera on rails: it leaves slowly and arrives slowly */
+    if (calm || !pan) pan = [to, 0];
+    else
+      for (let i = 0, n = Math.ceil(dt / 0.008); i < n; i++) {
+        pan[1] += ((to - pan[0]) * 6.2 - pan[1] * 5) * (dt / n);
+        pan[0] += pan[1] * (dt / n);
+      }
+    return { W, H, w, h, x: -(w - W) * pan[0], y: H - base.foot - h * 0.93 };
   }
-  let hung = "";
-  function hang(L, spot) {
+  let hung = "",
+    aside = null;
+  /* how far the framed picture steps aside in a low window, where it would hang over the very place it shows */
+  function clear(L, spot, mid, w, foot) {
+    const xs = spot.map((p) => L.x + p[0] * L.w),
+      gap = L.W * 0.012,
+      x = mid - w / 2,
+      left = Math.min(...xs) - gap - w,
+      right = Math.max(...xs) + gap;
+    if (Math.min(...spot.map((p) => L.y + p[1] * L.h)) > foot + 4 || x <= left || x >= right) return 0;
+    return right + w <= L.W * 0.99 && (right - x < x - left || left < L.W * 0.01) ? right - x : Math.max(left, L.W * 0.01) - x;
+  }
+  function hang(L, spot, to, ease) {
     const { W, H } = L,
       w = shot.offsetWidth,
       h = shot.offsetHeight,
       a = Math.floor(S),
       b = Math.min(STORY.length - 1, a + 1),
-      k = low() ? 1 : 0,
-      mid = HANG[a][k] + (HANG[b][k] - HANG[a][k]) * (S - a),
-      x = lie() ? cl(mid, w / 2 / W + 0.025, 1 - w / 2 / W - 0.025) * W - w / 2 : (W - w) / 2,
+      mid = HANG[a] + (HANG[b] - HANG[a]) * (S - a),
       y = shot.offsetTop,
+      over = (m) => cl(m, w / 2 / W + 0.025, 1 - w / 2 / W - 0.025) * W,
+      off = tall.matches ? 0 : clear(L, to, over(HANG[at]), w, y + h);
+    aside = aside === null ? off : aside + (off - aside) * ease;
+    const x = tall.matches ? (W - w) / 2 : over(mid) - w / 2 + aside,
       e = spot.map(([p, q]) => [cl(L.x + p * L.w, 6, W - 6), L.y + q * L.h]),
       key = [x, W, H, w, h, ...e.flat()].map((v) => v.toFixed(1)).join();
     if (key === hung) return;
@@ -544,8 +451,8 @@ export function aroundTown(root, go) {
     STORY.forEach((q, n) => {
       const o = n ? ss(n - 0.85, n - 0.12, S) * (ready(q.plate) ? 1 : 0) : 1;
       q.shown = o;
-      a += (form.sky[n] - a) * o;
-      p += (form.page[n] - p) * o;
+      a += (WIDE.sky[n] - a) * o;
+      p += (WIDE.page[n] - p) * o;
     });
     STORY.forEach((q, n) => {
       const under = STORY.slice(n + 1).some((x) => x.shown === 1);
@@ -571,16 +478,17 @@ export function aroundTown(root, go) {
     const k = burst.width / L.W,
       g = burst.getContext("2d"),
       n = near.getContext("2d"),
-      lake = [L.x + form.lake[0] * L.w, L.y + form.lake[1] * L.h],
+      lake = [L.x + WIDE.lake[0] * L.w, L.y + WIDE.lake[1] * L.h],
       under = shot.offsetTop + shot.offsetHeight,
-      big = lie() ? Math.min(L.W * 0.125, L.H * 0.24) : L.W * 0.27,
-      room = lie() ? [L.W * 0.62, 70, L.W * 0.34, lake[1] - 70 - big * 0.55] : [L.W * 0.1, under + big * 0.3, L.W * 0.8, Math.max(big * 0.4, lake[1] - under - big * 0.5)];
+      big = Math.min(L.w * 0.12, L.H * 0.24, L.W * 0.27),
+      /* the sky over the lake, beside the framed picture or under it */
+      room = tall.matches ? [L.W * 0.1, under + big * 0.3, L.W * 0.8, Math.max(big * 0.4, lake[1] - under - big * 0.5)] : [L.W * 0.62, 70, L.W * 0.34, lake[1] - 70 - big * 0.55];
     g.clearRect(0, 0, burst.width, burst.height);
     const light = fireworks(g, t, { sky: room.map((v) => v * k), from: lake.map((v) => v * k), size: big * k });
-    if (form.water) {
+    {
       g.save();
       g.beginPath();
-      form.water.forEach(([p, q]) => g.lineTo((L.x + p * L.w) * k, (L.y + q * L.h) * k));
+      WIDE.water.forEach(([p, q]) => g.lineTo((L.x + p * L.w) * k, (L.y + q * L.h) * k));
       g.clip();
       mirror(g, burst, t, { line: lake[1] * k, top: (lake[1] + 4) * k, bottom: (lake[1] + L.h * 0.3) * k, step: 5 * k, stretch: 2.2, strength: 0.34 });
       g.restore();
@@ -628,18 +536,12 @@ export function aroundTown(root, go) {
       if (q.id !== "say" || !answered) party = 0;
       else if (!party) party = now + (calm ? 0 : 0.5);
       /* the outline glides along the street to the next place, and the lines swing with it */
-      const to = SPOT[shown][form === WIDE.w ? 0 : 1],
+      const to = SPOT[shown],
         e = calm || !eye ? 1 : 1 - Math.exp(-dt * 3.2);
-      eye =
-        eye && eye.form === form
-          ? eye
-          : Object.assign(
-              to.map((p) => [...p]),
-              { form },
-            );
+      eye ||= to.map((p) => [...p]);
       eye.forEach((p, i) => [0, 1].forEach((c) => (p[c] += (to[i][c] - p[c]) * e)));
-      const L = lay(eye);
-      hang(L, eye);
+      const L = lay(to, dt);
+      hang(L, eye, to, e);
       daylight();
       lights(L, now);
       stage.classList.add("up");
@@ -656,7 +558,7 @@ export function aroundTown(root, go) {
       if (ride) ride.t0 = -9e9;
       read(now);
       saidAt = -9;
-      eye = null;
+      eye = pan = aside = null;
     },
   };
 }

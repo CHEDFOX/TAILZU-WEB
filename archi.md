@@ -50,7 +50,7 @@ js/                     one ES module for each part (no build step; the CSP allo
     day.js              plays it: the one screen that turns from phone to computer to cinema, X0 on its edge, the scroll
     song.js             the songs at half past eight: the player, the covers drawn from the music, the words on the beat
     film.js             the film at seven: three drawings, then the clip
-    night.js            the talk at twenty to twelve
+    night.js            the talk at twenty to twelve: X0 fills the screen, its look at each line (`LOOK`), the threads of the voice
     spill.js            what goes on behind the screen: notes, strings, rain, a voice (one canvas)
     desk.js             ten past ten in the day: the desktop X0 tidies, what you say to it, the cards that wait for a yes;
                         one stop of the scroll for each thing said (`follow` in day.js keeps the page and the clip together)
@@ -58,12 +58,11 @@ js/                     one ES module for each part (no build step; the CSP allo
   x0/shape.js           X0's shape and colours, measured from the app
   x0/head.js            X0 in 3D
   x0/flat.js            X0 drawn flat, where there is no 3D
-  x0/screen.js          what shows on its visor
+  x0/screen.js          what shows on its visor, and the two lids of dark that are its only face (`eye`)
   x0/rider.js           X0 riding on the edge of a screen
   vendor/three.js       three.js, only the parts used (MIT, three.LICENSE beside it)
 media/home/             the pen's clip and its first frame, the face beside the contact form (calm.mp4, calm.jpg), the picture shown when a page is shared (card.jpg), the one before it (x0-team.jpg, for links already shared)
-media/town/             the town, made by scripts/town: the whole street at five hours (`wide-*`; `along-*` for tall windows; `*-flash` is the night lit by
-                        a firework), two close-ups for each stop (`cake-1`, `cake-2`, ...), nine of them also as a short clip (`*.mp4`), and
+media/town/             the town, made by scripts/town: the whole street at five hours (`wide-*`; `wide-flash` is the night lit by a firework), two close-ups for each stop (`cake-1`, `cake-2`, ...), nine of them also as a short clip (`*.mp4`), and
                         `wall.webp`, the desktop's wallpaper
 media/day/              the day's sounds and pictures, all made for this site: three songs (mp3) and how loud each band of them is (json),
                         the film (film.mp4), its drawings and stills, the photos on the desktop
@@ -100,6 +99,9 @@ README.md               how the pages behave, what to run after a change, how pu
 
 | Looking for | Where |
 |---|---|
+| How large anything is, on any window | `--u` and `--s` at the top of `css/site.css`; the screen of the day: `SHAPE` and `room()` in `js/pages/day.js` |
+| What changes on a window that stands upright (only where the words are) | the last `@media (max-aspect-ratio: 1/1)` in `css/site.css`; `tall` in `js/common.js` |
+| What X0 and you say at night, and X0's look meanwhile | `talk` in `js/pages/scenes.js`; `LOOK` in `js/pages/night.js` |
 | The block on the home page | `js/pages/home.js`, `.opening`, `.block` in `css/site.css`; its words in `js/pages/places.js` (`DAY`) |
 | The story: what you say, what X0 answers | `js/pages/town.js` (`STORY`), `.said`, `#sorted` in `css/site.css` |
 | The contact form (`/#contact`), and where a message goes | `js/pages/contact.js` (`FORM`, a form of Xooteq Mail's; the inbox it lands in is set in its dashboard), `.tribe`, `.letter` in `css/site.css`; the CSP's `connect-src` in `vercel.json` names its host |

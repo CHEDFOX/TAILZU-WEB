@@ -4,7 +4,7 @@ import sys,time; T0=time.time()
 from kit import *
 import houses as H, life as L
 out,shot,when,width,spp=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5]); O=dict(a.split('=') for a in sys.argv[6:]); opt=lambda k,d: type(d)(O.get(k,d))
-WIDE=shot in('wide','along'); CLIP='clip' in O; H.materials(); H.towers(); L.materials(); L.crowd(); L.trees(); r=random.Random(11); lights=[]
+WIDE=shot=='wide'; CLIP='clip' in O; H.materials(); H.towers(); L.materials(); L.crowd(); L.trees(); r=random.Random(11); lights=[]
 M('asphalt',.075,.82,'asphalt'); M('paving',.33,.8,'paving'); M('kerb',.42,.8,'concrete'); M('line',.7,.7,'concrete'); M('quay',.3,.85,'concrete'); M('earth',.2,.95,'grass'); M('rail',.4,.25,metal=1,var=0); M('hill',.1,1,'grass')
 def thin(name,tint=.93):
     m=bpy.data.materials.new(name); m.use_nodes=True; k=N(m.node_tree); a=k.new('BsdfTransparent'); a.inputs[0].default_value=(tint,)*3+(1,); g=k.new('BsdfGlossy'); g.inputs['Roughness'].default_value=.01; f=k.new('Fresnel'); f.inputs[0].default_value=1.5; x=k.new('MixShader'); k.l.new(k.m('ADD',f.outputs[0],.015),x.inputs[0]); k.l.new(a.outputs[0],x.inputs[1]); k.l.new(g.outputs[0],x.inputs[2]); MAT[name]=m; hazed(m,x.outputs[0])
@@ -221,8 +221,8 @@ SHOTS=dict( # where it stands, what it looks at, lens, shift, focus, f-stop
  table=((TX-1.95,1.3,1.78),(TX+.12,TY-.2,1.0),42,.035,4.0,2.2), cake=((TX+.34,TY-1.05,1.47),(TX,TY+.05,1.27),58,.04,1.12,2.), two=((TX+.5,-1.1,1.5),(TX+.0,9,1.62),33,.075,5.4,2.2))
 cd=bpy.data.cameras.new('c'); cam=put(cd,None); S.camera=cam; cd.sensor_width=36; cd.clip_end=3000; asp=opt('asp',1.86)
 if WIDE:
-    lk,side,across,fov=((74,6,0),(-.09,-1,opt('up',.38)),opt('across',208.),18) if shot=='wide' else ((66,2,0),(-1,-.36,.62),opt('across',86.),30)
-    asp=opt('asp',1.8 if shot=='wide' else .64); dist=across/(2*math.tan(math.radians(fov)/2)*asp) if shot=='wide' else across/(2*math.tan(math.radians(fov)/2)*asp); cd.sensor_fit='VERTICAL'; cd.sensor_height=24; cd.lens=12/math.tan(math.radians(fov)/2); s_=Vector(side).normalized(); cam.location=Vector(lk)+s_*dist; cam.rotation_euler=(-s_).to_track_quat('-Z','Y').to_euler(); cd.shift_y=opt('sy',.05 if shot=='wide' else 0.); now(fade0=opt('f0',-19.),fade1=opt('f1',-46. if shot=='wide' else -40.),haze0=dist*opt('h0',1.02 if shot=='wide' else 1.18),haze=opt('hz',.0044 if shot=='wide' else .0042)*(1 if when!='night' else .6))
+    lk,side,across,fov=(74,6,0),(-.09,-1,opt('up',.38)),opt('across',208.),18
+    asp=opt('asp',1.8); dist=across/(2*math.tan(math.radians(fov)/2)*asp); cd.sensor_fit='VERTICAL'; cd.sensor_height=24; cd.lens=12/math.tan(math.radians(fov)/2); s_=Vector(side).normalized(); cam.location=Vector(lk)+s_*dist; cam.rotation_euler=(-s_).to_track_quat('-Z','Y').to_euler(); cd.shift_y=opt('sy',.05 if shot=='wide' else 0.); now(fade0=opt('f0',-19.),fade1=opt('f1',-46. if shot=='wide' else -40.),haze0=dist*opt('h0',1.02 if shot=='wide' else 1.18),haze=opt('hz',.0044 if shot=='wide' else .0042)*(1 if when!='night' else .6))
 else:
     p0,p1,lens,sh,foc,fs=SHOTS[shot]; p0=Vector(p0)+Vector((opt('dx',0.),opt('dy',0.),opt('dz',0.))); cam.location=p0; cam.rotation_euler=(Vector(p1)-p0).to_track_quat('-Z','Y').to_euler(); cd.lens=opt('lens',float(lens)); cd.shift_y=opt('sy',sh); cd.dof.use_dof=True; cd.dof.focus_distance=opt('foc',float(foc)); cd.dof.aperture_fstop=opt('f',fs); now(haze0=opt('h0',18.),haze=opt('hz',.0058)*(1 if when!='night' else .5))
 S.render.resolution_x=width; S.render.resolution_y=round(width/asp/2)*2; S.render.resolution_percentage=100

@@ -313,6 +313,10 @@ export const gl = () => init() && { R, env: S.environment };
 export function drawHead(cv, o) {
   if (!init()) return false;
   parts.glass.emissiveMap = texOf(o.screen);
+  if (o.screen.fresh) {
+    o.screen.fresh = false;
+    parts.glass.emissiveMap.needsUpdate = true;
+  }
   parts.glass.toneMapped = false;
   const w = cv.width,
     h = cv.height;

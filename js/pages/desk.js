@@ -1,6 +1,6 @@
 /* Ten past ten in the day (js/pages/day.js): you say it, X0 does it on the computer. The mess goes into folders, the lease is found, named and sent on. It stops and asks before anything that matters.
    Everything it does here is something the desktop app does; the words on its cards are the app's own. */
-import { $, $$, cl, calm, slim, bars, captions, clock } from "../common.js";
+import { $, $$, cl, calm, bars, captions, clock } from "../common.js";
 import { MEDIA } from "../where.js";
 const TICK = `<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>`;
 /* what lies about on the desktop: name, folder, what is on it */
@@ -26,11 +26,8 @@ const FILES = [
 ];
 const FOLDERS = ["Photos", "Home", "Work"],
   SAY = ["Tidy this up.", "Find the lease.", "Give it a proper name.", "Send it to Meera.", "Remind me on Friday."];
-/* the two sizes of the screen, in its own points: under the menu bar, from its top left corner */
-const L = {
-  wide: { w: 800, h: 486, bar: 29, x0: 66, y0: 74, dx: 100, dy: 118, z: 1, fx: 716, fy: [92, 212, 332], folder: 1, x0s: 122 },
-  slim: { w: 416, h: 388, bar: 29, x0: 34, y0: 58, dx: 53, dy: 80, z: 0.74, fx: 366, fy: [74, 160, 246], folder: 0.74, x0s: 104 },
-};
+/* where things lie on the screen, in its own points: under the menu bar, from its top left corner. x0, y0, dx, dy: the files; z: how large they are; fx, fy, folder: the folders; x0s: how big X0 is among them */
+const lay = { w: 600, h: 420, bar: 30, x0: 50, y0: 62, dx: 82, dy: 100, z: 0.88, fx: 544, fy: [64, 170, 276], folder: 0.86, x0s: 112 };
 const paper = (k) =>
   /^p\d$/.test(k)
     ? `<img src="${MEDIA}day/${k}.webp" alt="" draggable="false">`
@@ -66,8 +63,7 @@ export function deskTop(hop) {
     write = $(".write span", root),
     T = clock();
   const F = $$(".file", root).map((el, i) => ({ el, i, g: FILES[i][1], s: 1, x: 0, y: 0, r: 0, vx: 0, vy: 0, vs: 0, hold: 0, mode: "home", drawn: "" }));
-  let lay = L.wide,
-    run = 0,
+  let run = 0,
     k = 0,
     round = 0,
     spot = null,
@@ -107,20 +103,9 @@ export function deskTop(hop) {
     spot = f;
     path = null;
   };
-  function fit() {
-    const now = slim.matches ? L.slim : L.wide;
-    if (lay === now && root.dataset.lay) return;
-    lay = now;
-    root.dataset.lay = "1";
-    root.style.setProperty("--fz", lay.z);
-    root.style.setProperty("--dz", lay.folder);
-    folders.forEach((f, i) => (f.style.transform = `translate(${lay.fx}px,${lay.fy[i]}px)`));
-    for (const f of F)
-      if (f.mode === "home") {
-        [f.x, f.y, f.r] = home(f);
-        f.vx = f.vy = 0;
-      }
-  }
+  root.style.setProperty("--fz", lay.z);
+  root.style.setProperty("--dz", lay.folder);
+  folders.forEach((f, i) => (f.style.transform = `translate(${lay.fx}px,${lay.fy[i]}px)`));
   const say = (who, t, label) => {
       cap.say(who, t, label);
       hop(0.5);
@@ -504,7 +489,6 @@ export function deskTop(hop) {
       const mine = ++run;
       answer = null;
       cap.clear();
-      fit();
       round = 0;
       F.forEach((f) => {
         [f.x, f.y, f.r] = home(f);
@@ -528,7 +512,6 @@ export function deskTop(hop) {
       run++;
     },
     tick(dt) {
-      fit();
       T.tick(dt);
       files(dt);
     },

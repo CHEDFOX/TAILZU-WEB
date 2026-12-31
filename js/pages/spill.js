@@ -1,6 +1,7 @@
 /* What goes on behind the screen in the day: loose notes that find their way into the phone, a tune running along strings, the rain of a film, a voice.
    One canvas as large as the window. Each picture fades in when its moment comes and out when it goes; with nothing to show, nothing is drawn. */
 import { calm, cl, size, ss } from "../common.js";
+import { threads } from "./night.js";
 const TAU = Math.PI * 2,
   rnd = (i, n = 0) => {
     const v = Math.sin(i * 91.7 + n * 47.3 + 3.1) * 43758.5;
@@ -12,7 +13,7 @@ const NOTES =
     "|",
   );
 
-/** o.box(): where the screen is in the window, [x, y, w, h]; o.left(): where the words end; o.level(b, back): how loud band b was; o.voice(): how loudly somebody speaks; o.light(): the film as a few pixels. */
+/** o.box(): where the screen is in the window, [x, y, w, h]; o.left(): where the words end; o.level(b, back): how loud band b was; o.wave(): how somebody speaks; o.light(): the film as a few pixels. */
 export function spill(cv, o) {
   const g = cv.getContext("2d"),
     look = { notes: 0, strings: 0, rain: 0, voice: 0 };
@@ -41,11 +42,13 @@ export function spill(cv, o) {
         swirl = Math.sin(e * Math.PI) * (thin ? 30 : 90) * (i % 3 ? 1 : -1),
         X = px + (cx - px) * e + Math.sin(t * 0.5 + i) * 7 * (1 - e),
         Y = py + (cy - py) * e + swirl + Math.cos(t * 0.42 + i * 2) * 6 * (1 - e),
-        s = (thin ? 13 : 15 + 17 * far) * (1 - 0.72 * e);
+        s = (thin ? 13 * Math.max(1, w / 280) : (15 + 17 * far) * Math.max(0.6, w / 310)) * (1 - 0.72 * e);
       if (e > 0.985) continue;
       g.font = `${far > 0.6 ? 600 : 500} ${s.toFixed(1)}px Geist, sans-serif`;
+      /* no word is cut off by the edge of the window */
+      const half = g.measureText(NOTES[i]).width / 2 + 10;
       g.save();
-      g.translate(X, Y);
+      g.translate(cl(X, half, W - half), Y);
       g.rotate((rnd(i, 3) - 0.5) * 0.34 * (1 - e));
       g.fillStyle = line(a * (0.16 + 0.5 * far) * (1 - ss(0.8, 1, e)), false);
       g.fillText(NOTES[i], 0, 0);
@@ -139,31 +142,18 @@ export function spill(cv, o) {
     }
   }
 
-  /* a voice: a few threads that swell when somebody speaks and lie still when nobody does */
+  /* a voice: the threads on the screen go on into the room */
   function voice(a, W, H, [x, y, w, h], thin) {
-    const e = o.voice(),
-      n = thin ? 7 : 11,
-      cy = y + h * 0.5,
-      ink = g.createLinearGradient(0, 0, W, 0);
-    ink.addColorStop(0, line(thin ? 0.3 * a : 0, true));
+    const ink = g.createLinearGradient(0, 0, W, 0),
+      e = o.wave(),
+      near = (0.2 + 0.42 * e.loud) * a;
+    ink.addColorStop(0, line(0, true));
     if (!thin) ink.addColorStop(cl(o.left() / W), line(0, true));
-    ink.addColorStop(cl(x / W, 0.02, 0.97), line((0.3 + 0.5 * e) * a, true));
-    ink.addColorStop(cl((x + w) / W, 0.03, 0.98), line((0.3 + 0.5 * e) * a, true));
-    ink.addColorStop(1, line(0.12 * a, true));
+    ink.addColorStop(cl(x / W, 0.02, 0.97), line(near, true));
+    ink.addColorStop(cl((x + w) / W, 0.03, 0.98), line(near, true));
+    ink.addColorStop(1, line(near * 0.2, true));
     g.strokeStyle = ink;
-    for (let i = 0; i < n; i++) {
-      const u = i / (n - 1) - 0.5;
-      g.lineWidth = 1.5 - Math.abs(u) * 1.6;
-      g.beginPath();
-      for (let X = 0; X <= W + 8; X += 8) {
-        const q = X / W,
-          swell = 0.25 + 0.75 * Math.pow(Math.sin(q * 3.1 + t * 0.35 + 0.6), 2),
-          A = ((thin ? 12 : 30) + (thin ? 46 : 120) * e) * swell,
-          Y = cy + A * u * 2 * Math.sin(q * 9.5 - t * 2.1 + i * 0.12) + A * 0.42 * Math.sin(q * 21 - t * 3.4 + u * 2.2);
-        X ? g.lineTo(X, Y) : g.moveTo(X, Y);
-      }
-      g.stroke();
-    }
+    threads(g, x + w / 2, y + h * 0.307, w / 616, thin ? 0 : o.left(), W, e);
   }
   const DRAW = { notes, strings, rain, voice };
   return {

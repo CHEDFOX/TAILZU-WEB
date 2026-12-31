@@ -57,3 +57,34 @@ export function screen(x) {
   base(x);
   streaks(x, 1);
 }
+/* the same glass with two dark lids over its light, the only face X0 has. down, up: how far each has come (0 to 1); smile: how much the lower one arches */
+export function eye(x, { down, up, smile }) {
+  const k = x.canvas.width / W,
+    a = H * (0.03 + 0.14 * down),
+    b = H * 0.34 * smile;
+  x.setTransform(k, 0, 0, k, 0, 0);
+  screen(x);
+  x.fillStyle = "rgba(0,0,0,.3)";
+  /* a few times over, each a little further in: the edge is soft, like light and not like paper */
+  for (let i = 0; i < 9; i++) {
+    const s = (i - 6) * 7,
+      top = down * H + s,
+      low = H * (1 - up) - s;
+    if (down > 0.01) {
+      x.beginPath();
+      x.moveTo(-60, -60);
+      x.lineTo(W + 60, -60);
+      x.lineTo(W + 60, top + a);
+      x.quadraticCurveTo(W / 2, top - a, -60, top + a);
+      x.fill();
+    }
+    if (up > 0.01) {
+      x.beginPath();
+      x.moveTo(-60, H + 60);
+      x.lineTo(W + 60, H + 60);
+      x.lineTo(W + 60, low + b);
+      x.quadraticCurveTo(W / 2, low - b * 1.6, -60, low + b);
+      x.fill();
+    }
+  }
+}

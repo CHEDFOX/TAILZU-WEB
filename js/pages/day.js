@@ -2,7 +2,7 @@
    The phone is the app's own chat screen, at its own sizes. The computer does what the desktop app does. X0 rides on the edge the whole way.
    What happens when is in scenes.js; the songs, the desktop, the film and the talk at night each have a file of their own; spill.js draws behind the screen. */
 import { rider as ride } from "../x0/rider.js";
-import { bars, clock, get } from "../common.js";
+import { $, $$, bars, calm, clock, get, ss, tall } from "../common.js";
 import { deskTop } from "./desk.js";
 import { film } from "./film.js";
 import { night } from "./night.js";
@@ -10,9 +10,6 @@ import { songs } from "./song.js";
 import { spill } from "./spill.js";
 import { DAY, TICK } from "./scenes.js";
 import { MEDIA } from "../where.js";
-const $ = (s, r = document) => r.querySelector(s),
-  $$ = (s, r = document) => [...r.querySelectorAll(s)],
-  calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const I = (d, w = 1.7, z = 20) =>
   `<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const PLUS = "M12 5v14M5 12h14",
@@ -22,19 +19,18 @@ const PLUS = "M12 5v14M5 12h14",
 const TALK = `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 11.8v-1.6a7.4 7.4 0 0 1 14.8 0v1.6" stroke-width="2.1"/><path d="M4.5 10.8h.4a1.9 1.9 0 0 1 1.9 1.9v3.2a1.9 1.9 0 0 1-1.9 1.9h-.4a1.9 1.9 0 0 1-1.9-1.9v-3.2a1.9 1.9 0 0 1 1.9-1.9zM19.1 10.8h.4a1.9 1.9 0 0 1 1.9 1.9v3.2a1.9 1.9 0 0 1-1.9 1.9h-.4a1.9 1.9 0 0 1-1.9-1.9v-3.2a1.9 1.9 0 0 1 1.9-1.9z" fill="#fff" stroke-width=".8"/><path d="M19.3 17.8v.4a2.6 2.6 0 0 1-2.6 2.6h-2.4" stroke-width="1.8"/><path d="M12.1 19.2h1a1.5 1.5 0 0 1 0 3h-1a1.5 1.5 0 0 1 0-3zM10.9 6h2.2a3.6 3.6 0 0 1 3.6 3.6v4.4a3.6 3.6 0 0 1-3.6 3.6h-2.2a3.6 3.6 0 0 1-3.6-3.6V9.6A3.6 3.6 0 0 1 10.9 6z" fill="#fff" stroke-width=".6"/><path d="M10.2 10.6v2.2M13.8 10.6v2.2" stroke="#0a0a0a" stroke-width="2"/></svg>`;
 const ring = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`,
   DOCK = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path fill="none" d="M6.4 9.8C7.6 13.4 10.6 15.6 12 18.6M17.6 9.8C16.4 13.4 13.4 15.6 12 18.6M12 7.5C12.5 11.8 11.6 15.4 12 18.6M10.6 20.4c1-1.4 1.8-1.4 2.8 0"/>${ring(6.4, 7.1, 2.7)}${ring(17.6, 7.1, 2.7)}${ring(12, 4.8, 2.7)}</svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h17v6h-17zM3.5 13.5h7.5v6H3.5zM14 13.5h6.5v6H14z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7C10.2 5.6 7.3 5 3.2 5.3v12.9c4.1-.3 7 .3 8.8 1.8M12 7c1.8-1.4 4.7-2 8.8-1.7v12.9c-4.1-.3-7 .3-8.8 1.8M12 7v13M5.6 9c1.6 0 3 .3 4.2.9M5.6 12c1.6 0 3 .3 4.2.9M14.2 9.9c1.2-.6 2.6-.9 4.2-.9M14.2 12.9c1.2-.6 2.6-.9 4.2-.9M14.2 15.9c1.2-.6 2.6-.9 4.2-.9"/></svg>`;
-/* the shapes, measured from the middle of the stage (on a phone's own small window: from its top) */
+/* the shapes of the screen, the same on every window: how wide and tall, how round, how big X0 is on it, and the room it needs over it (for X0) and under it (the stand, what you say).
+   Everything is measured from the middle of all that. */
 const SHAPE = {
-  wide: {
-    phone: { x: -203, y: -321, w: 406, h: 730, r: 58, px: 0, py: -327, z: 222 },
-    desk: { x: -408, y: -242, w: 816, h: 502, r: 30, px: 0, py: -238, z: 196 },
-    cine: { x: -470, y: -186, w: 940, h: 400, r: 20, px: 0, py: -182, z: 176 },
-  },
-  slim: {
-    phone: { x: -203, y: 90, w: 406, h: 730, r: 58, px: 0, py: 88, z: 180 },
-    desk: { x: -216, y: 78, w: 432, h: 404, r: 26, px: 0, py: 82, z: 170 },
-    cine: { x: -216, y: 110, w: 432, h: 286, r: 20, px: 0, py: 112, z: 160 },
-  },
+  phone: { w: 406, h: 730, r: 58, z: 222, lift: -6, over: 120, under: 12 },
+  desk: { w: 616, h: 436, r: 28, z: 176, lift: 4, over: 86, under: 58 },
+  cine: { w: 640, h: 276, r: 20, z: 164, lift: 4, over: 80, under: 46 },
 };
+for (const q of Object.values(SHAPE)) {
+  q.x = -q.w / 2;
+  q.y = (q.over - q.h - q.under) / 2;
+  q.py = q.y + q.lift;
+}
 const tools = `<p class="tools" aria-hidden="true"><span>Copy</span><span>Share</span><span>Report</span></p>`;
 const POINTER = `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 3l14 8.2-6.3 1.6L9.2 19z" fill="#0a0a0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 /** onHop: X0 gives a little jump. still(): whether nobody is scrolling right now. */
@@ -46,9 +42,10 @@ export function dayFlow(root, onHop, still) {
         last = i === DAY.length - 1,
         body = i
           ? `<h2>${d.h}</h2><p>${d.p}</p>${n ? `<ol class="${Array.isArray(d.says) ? "todo" : "todo-here"}">${Array.isArray(d.says) ? d.says.map((q, j) => `<li><button type="button" data-take="${j}"><i>${TICK}</i>${q}</button></li>`).join("") : ""}</ol>` : ""}${d.get ? get("day", last ? "Get X0 Bot" : "Get it for your computer") : ""}`
-          : `<h1>Just say it.</h1><p>A song, a film, a tidy desk, a fixed bug. You have the last word.</p>${get("first")}`;
-      if (n) return `<section class="step list n${n}"><div class="pin">${body}</div>${'<i class="mark" data-stop></i>'.repeat(n)}</section>`;
-      return last ? `<section class="step last" data-stop><div class="pin">${body}</div></section>` : `<section class="step${i ? "" : " first"}" data-stop>${body}</section>`;
+          : `<h1>Just say it.</h1><p>A song, a film, a tidy desk, a fixed bug. You have the last word.</p>${get("first")}`,
+        copy = `<div class="copy">${body}</div>`;
+      if (n) return `<section class="step list n${n}"><div class="pin">${copy}</div>${'<i class="mark" data-stop></i>'.repeat(n)}</section>`;
+      return last ? `<section class="step last" data-stop><div class="pin">${copy}</div></section>` : `<section class="step" data-stop>${copy}</section>`;
     },
   ).join("")}</div>`;
   const set = $(".set", root),
@@ -62,9 +59,10 @@ export function dayFlow(root, onHop, still) {
     rider = $(".rider", root),
     holder = $(".holder", root),
     parts = $$(".step", root),
+    copies = $$(".copy", root),
     marks = parts.map((q) => $$(".mark", q)),
     takes = $$("[data-take]", root),
-    slim = matchMedia("(max-width: 860px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 21/20)"),
+    menu = $(".top"),
     EMPTY = "Say it…  / a bot, @ someone";
   let step = -1,
     run = 0,
@@ -72,7 +70,6 @@ export function dayFlow(root, onHop, still) {
     line = 0,
     kind = "phone";
   const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms)),
-    shapes = () => SHAPE[slim.matches ? "slim" : "wide"],
     add = (cls, html) => {
       const d = document.createElement("div");
       d.className = cls;
@@ -107,7 +104,7 @@ export function dayFlow(root, onHop, still) {
     late = night(DAY.find((d) => d.talk).talk, onHop),
     behind = $(".spill", root),
     backdrop = { w: 0, x: 0 },
-    back = spill(behind, { box: () => box, left: () => backdrop.x, level: song.level, voice: late.voice, light: movie.light });
+    back = spill(behind, { box: () => box, left: () => backdrop.x, level: song.level, wave: late.wave, light: movie.light });
   glassEl.append(movie.root);
   $(".todo-here", root).replaceWith(desk.todo);
   /* moments with several stops: which one it is at, and how to go to another */
@@ -126,38 +123,59 @@ export function dayFlow(root, onHop, still) {
   let take = 0,
     box = [0, 0, 1, 1];
   const mix = (a, b, u) => a + (b - a) * u,
-    ss = (a, b, v) => {
-      v = Math.min(1, Math.max(0, (v - a) / (b - a)));
-      return v * v * (3 - 2 * v);
-    },
     px = (v) => v.toFixed(2) + "px",
-    KEYS = ["x", "y", "w", "h", "r", "px", "py", "z"];
+    KEYS = ["x", "y", "w", "h", "r", "py", "z"];
   let m = 0,
     mv = 0,
     /* and a second number for the cinema: 0 is not at all */
     c = 0,
     cv = 0,
-    aim = "0 0",
+    /* how large the screen is drawn and how far down its middle is, each with its speed; and where the two are going */
+    place = null,
+    goal = null,
+    sized = "",
+    left = 0,
+    aim = "",
     since = 9,
     drawn = "",
     G = null,
     spotKey = "",
     spot = null;
+  /* what the words of this step leave for the screen: beside them, or over them */
+  function room() {
+    const H = Math.min(innerHeight, parts[0].offsetHeight),
+      W = holder.clientWidth,
+      up = tall.matches,
+      top = menu.offsetHeight,
+      gap = parseFloat(getComputedStyle(copies[step]).rowGap),
+      foot = up ? H - copies[step].offsetHeight - gap * 3.4 : H,
+      { w, h, over, under } = SHAPE[kind],
+      k = Math.min((foot - top) / (over + h + under + (up ? 0 : 10)), W / (w + (up ? 18 : 44)));
+    /* on an upright window the words of the step before go under this much of it */
+    root.style.setProperty("--room", px(foot));
+    return [k, (top + foot) / 2];
+  }
   function form(dt) {
     const H = innerHeight,
       W = innerWidth,
-      thin = slim.matches,
       cw = holder.clientWidth,
       to = kind === "phone" ? 0 : 1,
-      tc = kind === "cine" ? 1 : 0;
-    if (`${to} ${tc}` !== aim) {
-      aim = `${to} ${tc}`;
+      tc = kind === "cine" ? 1 : 0,
+      win = [W, H, cw].join();
+    if (`${step} ${win}` !== aim) {
+      aim = `${step} ${win}`;
       since = 0;
+      goal = room();
+      left = tall.matches ? 0 : holder.offsetLeft;
+      /* a window that changes its size takes the screen along at once */
+      if (!place || win !== sized) place = goal.map((v) => [v, 0]);
+      sized = win;
     }
     if (calm || !G) {
       m = to;
       c = tc;
       mv = cv = 0;
+      place = goal.map((v) => [v, 0]);
     } else {
       const n = Math.ceil(dt / 0.004),
         h = dt / n;
@@ -170,6 +188,12 @@ export function dayFlow(root, onHop, still) {
         m += mv * h;
         cv += (-(c - tc) * pull - cv * drag) * h;
         c += cv * h;
+        /* over the words it makes room at once: they are already on their way */
+        const [far, slow] = tall.matches ? [340, 37] : [pull, drag];
+        place.forEach((p, i) => {
+          p[1] += (-(p[0] - goal[i]) * far - p[1] * slow) * h;
+          p[0] += p[1] * h;
+        });
       }
       if (Math.abs(m - to) < 0.0004 && Math.abs(mv) < 0.004) {
         m = to;
@@ -179,20 +203,22 @@ export function dayFlow(root, onHop, still) {
         c = tc;
         cv = 0;
       }
+      place.forEach((p, i) => {
+        if (Math.abs(p[0] - goal[i]) < 0.0004 * goal[i] && Math.abs(p[1]) < 0.004 * goal[i]) {
+          p[0] = goal[i];
+          p[1] = 0;
+        }
+      });
     }
-    const key = [m.toFixed(5), c.toFixed(5), W, H, cw].join();
+    const [k, down] = place.map((p) => p[0]),
+      key = [m, c, k, down, W, H, cw].map((v) => v.toFixed(5)).join();
     if (key === drawn) return;
     drawn = key;
-    const { phone: a, desk: b, cine: e } = shapes(),
-      sa = thin ? Math.min((H * 0.66 - 66) / 588, W / 432) : Math.min(1.3, (H - 92) / 840, cw / 640),
-      sb = thin ? Math.min((H * 0.66 - 66) / 568, W / 452) : Math.min(1.12, (H - 96) / 690, cw / 890),
-      sc = thin ? sb : Math.min(1.2, (H - 96) / 560, cw / 980),
+    const { phone: a, desk: b, cine: e } = SHAPE,
       u = Math.min(1, Math.max(0, m)),
       w = Math.min(1, Math.max(0, c));
     G = {};
     for (const q of KEYS) G[q] = mix(mix(a[q], b[q], m), e[q], c);
-    const k = mix(mix(sa, sb, m), sc, c),
-      down = thin ? 66 : H / 2 + mix(mix(32 + 11 * sa, 26, m), 30, c);
     set.dataset.kind = kind;
     set.style.top = px(down);
     set.style.transform = `scale(${k.toFixed(4)})`;
@@ -205,7 +231,6 @@ export function dayFlow(root, onHop, still) {
     dev.style.setProperty("--st", (ss(0.6, 1, u) * (1 - ss(0, 0.4, w))).toFixed(3));
     shade.style.transform = `translate(${px(G.x + G.w / 2 - 500)},${px(G.y + G.h - 60)}) scale(${(G.w / 840).toFixed(4)},1)`;
     /* where the screen is in the window, for what goes on behind it */
-    const left = thin ? 0 : holder.offsetLeft;
     if (backdrop.w !== W || backdrop.x !== left) {
       backdrop.w = W;
       backdrop.x = left;
@@ -238,9 +263,9 @@ export function dayFlow(root, onHop, still) {
       to = [G.x + G.w / 2 + at.to[0], G.y + G.h / 2 + at.to[1], at.to[2]];
       how = at.how;
     } else if (on && DAY[step].night) {
-      /* at night it comes down off the edge and sits by the words */
+      /* at night it comes down off the edge and fills the screen */
       id = "night";
-      to = slim.matches ? [G.x + G.w - 92, G.y + 128, 170] : [G.x + G.w - 128, G.y + G.h - 112, 262];
+      to = [G.x + G.w / 2, G.y + 134, 340];
     } else if (on) {
       const el = $$("[data-perch]", scene)
         .filter((q) => +q.dataset.perch <= k)
@@ -250,19 +275,22 @@ export function dayFlow(root, onHop, still) {
         const key = id + drawn + scene.className + (el.offsetParent?.offsetHeight || 0);
         if (key !== spotKey) {
           spotKey = key;
-          const g = shapes().desk;
-          let x = g.x + 8,
-            y = g.y + 37;
+          let x = SHAPE.desk.x + 8,
+            y = SHAPE.desk.y + 38;
           for (let n = el; n && n !== scene; n = n.offsetParent) {
             x += n.offsetLeft;
             y += n.offsetTop;
           }
-          spot = [x, y, +el.dataset.z * (slim.matches ? 0.86 : 1)];
+          spot = [x, y, +el.dataset.z];
         }
         to = spot;
       }
     }
     X.tick(to, id, dt, how);
+    rider.zoom = Math.min(2, Math.max(1, Math.round((to[2] * place[0][0]) / 120) / 2));
+    /* and for that one talk it has a look on its face */
+    rider.face = id === "night" ? late.face : null;
+    if (rider.face) for (const [q, v] of Object.entries(late.pose)) rider.extra[q] = (rider.extra[q] || 0) + v;
   }
   const upto = (n) => {
     k = n;
@@ -403,7 +431,7 @@ export function dayFlow(root, onHop, still) {
         const w = l.offsetWidth,
           q = w / 31;
         [...l.children].forEach((x, n) => {
-          x.style.setProperty("--s", px(Math.min(12, q * 0.76)));
+          x.style.setProperty("--sq", px(Math.min(12, q * 0.76)));
           x.style.setProperty("--a", px(w * 0.46 - 12 - n * q));
           x.style.setProperty("--b", px(w - 18 - n * q));
           x.style.setProperty("--d", l.classList.contains("slow") ? `${(0.1 + n * 0.19).toFixed(2)}s` : "0.1s");
@@ -508,8 +536,8 @@ export function dayFlow(root, onHop, still) {
       step = -1;
       run++;
       kind = "phone";
-      drawn = spotKey = "";
-      G = null;
+      drawn = spotKey = aim = "";
+      G = place = null;
       m = mv = c = cv = 0;
       X.reset();
       back.reset();
@@ -527,7 +555,7 @@ export function dayFlow(root, onHop, still) {
       leave();
     },
     tick(dt) {
-      const mid = innerHeight * (slim.matches ? 0.76 : 0.55);
+      const mid = innerHeight * 0.55;
       const at = last(parts, mid);
       if (at !== step) line = marks[at].length ? last(marks[at], mid) : 0;
       show(at);
@@ -540,7 +568,7 @@ export function dayFlow(root, onHop, still) {
       if (D.night) late.tick(dt);
       if (D.html) clocks(dt);
       stand(dt);
-      back.tick(dt, slim.matches);
+      back.tick(dt, tall.matches);
     },
     now: () => ({ m, c, box: G, x0: X.now(), sound: song.on() }),
   };

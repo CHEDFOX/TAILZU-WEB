@@ -36,11 +36,17 @@ swipe or one arrow key goes to the next whole screen.
   Blender (`scripts/town/`), shown as pictures and, in the frame, short clips; only the fireworks are drawn live.
 - **A day with X0** (`/day`). Eight moments of one day on one screen that turns from a phone into a computer and then a
   cinema: a day put in order, three songs (scroll, or press one to hear it), a desktop that gets tidied, a slow line of code,
-  the phone from the kitchen worked on the computer, a film, and a talk at night. What goes on in each spills out behind the
+  the phone from the kitchen worked on the computer, a film, and a talk at night, where X0 fills the screen like a friend on a call. What goes on in each spills out behind the
   screen, and the page turns black for the evening. It stops and asks before anything that matters, and nothing makes a sound
   until somebody asks for it. The songs and the film are samples made for the site (`media/day/`), not recordings of X0's own work.
 
 The header and the foot lead to both, and to the backend's pages. The credits are in the foot.
+
+Every window shows the same page: the same menu, words, buttons and pictures, and on the day's screen everything in the same
+place. Sizes are never written for one kind of device; they are a number of `--u` (or `--s`, for small words, which stop
+shrinking where they would be hard to read), and the screen takes the room the words leave. Only one thing changes: on a window
+that stands upright the words are under the picture, not beside it. So a new part is drawn once, at one size, and needs no
+second version for phones.
 
 Every word starts with a capital, and nothing can be selected or dragged but what someone types: both are one rule on `body` in
 `css/site.css`, so words are written here in ordinary case. A name with letters of its own (iPhone, three.js) goes in

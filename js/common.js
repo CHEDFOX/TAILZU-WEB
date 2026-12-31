@@ -11,7 +11,8 @@ export const $ = (s, r = document) => r.querySelector(s),
     return v * v * (3 - 2 * v);
   };
 export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
-  slim = matchMedia("(max-width: 860px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 21/20)");
+  /* a window that stands upright has the words under the picture (css/site.css); everything else is the same everywhere */
+  tall = matchMedia("(max-aspect-ratio: 1/1)");
 export const glass = document.createElement("canvas");
 [glass.width, glass.height] = SIZE;
 /* The live 3D is a file of its own, asked for once the page is up. Until it is here (or where a browser has none) stills and a flat X0 stand in. noGL: no live 3D; soon: it is on its way */
@@ -92,15 +93,16 @@ export const RGB = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)),
     return `rgb(${o.map(Math.round)})`;
   };
 export const mini = (cv, pose, e = 1) => {
-  size(cv, 4.4e6, Math.max(0.85, env.quality));
+  /* zoom: drawn larger than it is laid out (js/pages/day.js), so with more pixels */
+  size(cv, 4.4e6, Math.max(0.85, env.quality) * (cv.zoom || 1));
   const x = cv.extra,
     o = {
       ...pose,
-      ...(x && { yaw: (pose.yaw || 0) * 0.5 + x.yaw, pitch: (pose.pitch || 0) + x.pitch, sway: (pose.sway || 0) + x.sway }),
-      screen: glass,
+      ...(x && { yaw: (pose.yaw || 0) * 0.5 + x.yaw, pitch: (pose.pitch || 0) + x.pitch, sway: (pose.sway || 0) + x.sway, roll: (pose.roll || 0) + (x.roll || 0), glow: x.glow }),
+      screen: cv.face || glass,
       tint: blend((cv.hue ||= RGB(tintOf(cv.dataset.hue))), tintOf(cv.dataset.hue), e),
     };
-  if (env.noGL || !live.head(cv, o)) flatHead(cv, o, glass);
+  if (env.noGL || !live.head(cv, o)) flatHead(cv, o, o.screen);
 };
 export const seen = (el) => {
   if (!el) return false;
