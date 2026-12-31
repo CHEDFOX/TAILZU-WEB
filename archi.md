@@ -40,11 +40,11 @@ js/                     one ES module for each part (no build step; the CSP allo
   where.js              addresses: from a page's name to its path and back, and going there without loading the site again
   pixel.js              the second Meta pixel, on these two pages only; it starts only when /site-events.js has started the first
   step.js               one turn of the wheel, one swipe, one key: one screen
-  common.js             what every page shares: X0's weight, the town as a picture (live, or a still), small portraits, captions
+  common.js             what every page shares: X0's weight, small portraits, captions
   pages/
     places.js           the names, summaries and titles of the day, the town and the contact form
     home.js             the home page's block: the phone that turns into a computer, and the pen
-    town.js             Around town: the forgotten birthday. Its five stops and the small blocks that fill as things are sorted
+    town.js             Around town: the forgotten birthday. Its five stops, the wide picture and the framed one, and the small blocks that fill as things are sorted
     contact.js          the home page's last screen: the form people write to us with
     scenes.js           A day with X0, moment by moment: the times, the words, what is on the screen
     day.js              plays it: the one screen that turns from phone to computer to cinema, X0 on its edge, the scroll
@@ -54,8 +54,7 @@ js/                     one ES module for each part (no build step; the CSP allo
     spill.js            what goes on behind the screen: notes, strings, rain, a voice (one canvas)
     desk.js             ten past ten in the day: the desktop X0 tidies, what you say to it, the cards that wait for a yes;
                         one stop of the scroll for each thing said (`follow` in day.js keeps the page and the clip together)
-  town/world.js         the town in 3D: streets, houses, the van, the table, the pier; where the camera is at each point of the road
-  town/signs.js         the blocks that turn over, and what is written on them
+  town/fireworks.js     the fireworks over the lake, drawn live, and their light on the water
   x0/shape.js           X0's shape and colours, measured from the app
   x0/head.js            X0 in 3D
   x0/flat.js            X0 drawn flat, where there is no 3D
@@ -63,12 +62,17 @@ js/                     one ES module for each part (no build step; the CSP allo
   x0/rider.js           X0 riding on the edge of a screen
   vendor/three.js       three.js, only the parts used (MIT, three.LICENSE beside it)
 media/home/             the pen's clip and its first frame, the face beside the contact form (calm.mp4, calm.jpg), the picture shown when a page is shared (card.jpg), the one before it (x0-team.jpg, for links already shared)
-media/town/             stills of the town, for a browser with no live 3D: the five stops of the story, and `wall.webp`, the desktop's wallpaper
+media/town/             the town, made by scripts/town: the whole street at five hours (`wide-*`; `along-*` for tall windows; `*-flash` is the night lit by
+                        a firework), two close-ups for each stop (`cake-1`, `cake-2`, ...), and `wall.webp`, the desktop's wallpaper
 media/day/              the day's sounds and pictures, all made for this site: three songs (mp3) and how loud each band of them is (json),
                         the film (film.mp4), its drawings and stills, the photos on the desktop
 media/faces/            X0 in each of its colours
 media/fonts/            the typeface (Geist)
 scripts/pages.mjs       writes day.html, the early-fetch list in index.html and pages.xml (`--check` in CI)
+scripts/town/           the town itself, a set built and lit in Blender (Python): kit.py materials, light, haze; houses.py the buildings; life.py people, trees,
+                        cars, the table; town.py the street, the hours, the cameras; look.py the look of the photographs; export.py writes media/town/
+                        final.sh draws the pictures, clips.sh the close-ups that move (clips.py the motion, comp.py lays it on the still ground)
+scripts/film/           the rickshaw film, the same way: scene.py the street, the rain, the three shots; grade.py its look; stills.py the drawings and photos
 scripts/gen-web-icons.py  the app icon in every size, from the brand's master picture
 api/                    the serverless functions Vercel ran (unused on the VPS: the API serves both routes; to delete once the move is settled)
   _meta.js              shared Meta pixel / Conversions API helpers (reads the dataset id and token from Vercel env)
@@ -98,18 +102,16 @@ README.md               how the pages behave, what to run after a change, how pu
 | The block on the home page | `js/pages/home.js`, `.opening`, `.block` in `css/site.css`; its words in `js/pages/places.js` (`DAY`) |
 | The story: what you say, what X0 answers | `js/pages/town.js` (`STORY`), `.said`, `#sorted` in `css/site.css` |
 | The contact form (`/#contact`), and where a message goes | `js/pages/contact.js` (`FORM`, a form of Xooteq Mail's; the inbox it lands in is set in its dashboard), `.tribe`, `.letter` in `css/site.css`; the CSP's `connect-src` in `vercel.json` names its host |
-| The words on the blocks in the town | `js/town/signs.js` (`SIGNS`); the time on the wall is `TIME` in `js/town/world.js` |
-| Where the camera goes | `js/town/world.js` (the list of points along the road); the wide shot of the whole street is `WHOLE`, on tall windows `ALONG` |
-| Where the close-up hangs over the street | `js/pages/town.js` (`HANG`), `.shot`, `.sight` in `css/site.css` |
+| A building, a camera, the light at an hour | `scripts/town/town.py` (`SHOTS`, `LIGHT`); then `final.sh` and `export.py` |
+| Where the close-up hangs over the street, and the outline of what it shows | `js/pages/town.js` (`HANG`, `SPOT`; the corners come from `scripts/town/where.py`), `.shot`, `.sight` in `css/site.css` |
 | How the day ends (the foot slides in under the screen; on a phone they leave together) | `.step.last` and `[data-view="day"] footer` in `css/site.css`, `--foot` in `js/app.js` |
-| The fireworks: when, where and how big | `js/town/world.js` (`SHOW`) |
+| The fireworks: when, where and how big | `js/town/fireworks.js` (`SHOW`) |
 | The day's moments, their words and times | `js/pages/scenes.js` |
 | The songs: names, words, covers | `js/pages/song.js` (`TUNES`); a new one is `media/day/<name>.mp3` and its `.json` (seven bands, 30 a second, one character each from `0` to `X`) |
 | What you say at ten past ten, the files and the folders | `js/pages/desk.js` (`SAY`, `FILES`, `FOLDERS`) |
 | A new page | an entry in `js/pages/places.js` and in `PAGES` in `scripts/pages.mjs`, a view for it in `js/app.js`, its address in `vercel.json`'s second CSP rule and in `deploy/check.sh`, then `node scripts/pages.mjs && node csp.mjs` |
 | A page's address | `js/where.js` (`PATH`) |
 | X0's colours | `js/x0/shape.js` (`TINT`); each scene of the day names its own (`hue`) |
-| The stills, when the town changes | taken from the live town at the same stops, 1600 × 1000, into `media/town/` |
 | The title, the summary and the shared link's card of every page | `js/pages/places.js`; `scripts/pages.mjs` writes them into the HTML |
 | What X0 Bot is, for search engines (structured data) | between `FACTS` markers in `index.html` |
 | Pricing, privacy, terms, support, delete-account, FAQ, language and SEO pages, and `/device` (signing in to Xode in the terminal) | served by the backend (`api.x0bot.com`), mapped here in `vercel.json` `rewrites` |
@@ -122,7 +124,7 @@ README.md               how the pages behave, what to run after a change, how pu
 ## How it fits together
 
 - Every address loads the same page and `js/app.js`, which draws what the address asks for; a link inside the site changes the
-  address without loading it again. The 3D comes in by itself afterwards, and stills stand in until then.
+  address without loading it again. X0's 3D head comes in by itself afterwards, and it is drawn flat until then.
 - One clock moves everything. A page that is not on the screen is not drawn, and a computer that cannot keep up gets fewer
   pixels, not fewer frames.
 - Everything dynamic belongs to the backend: nginx (from `vercel.json`'s rewrites) sends `/v1/...`, `/download`, the installers and the

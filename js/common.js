@@ -2,7 +2,7 @@
 import { TINT, tintOf } from "./x0/shape.js";
 import { flatHead } from "./x0/flat.js";
 import { SIZE, cl } from "./x0/screen.js";
-import { MEDIA, away } from "./where.js";
+import { away } from "./where.js";
 export { TINT, tintOf, cl };
 export const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)],
@@ -26,9 +26,9 @@ export function load3D() {
     document.body.classList.remove("soon");
   };
   setTimeout(done, 3000);
-  Promise.all([import("./x0/head.js"), import("./town/world.js")])
-    .then(([h, w]) => {
-      live = { head: h.drawHead, town: w.frame };
+  import("./x0/head.js")
+    .then((h) => {
+      live = { head: h.drawHead };
       env.noGL = !h.gl();
     })
     .catch(() => {})
@@ -73,51 +73,6 @@ export function body(dt, now) {
   return { yaw: P.yaw, pitch: P.pitch, roll: -P.sway * 0.16, sway: P.sway, nod: P.nod, squash: P.squash };
 }
 
-/* the town at s, and the whole street around it on a second canvas (o.whole); where a browser has no live 3D, one still of the same stop: how light its sky is, and what to keep in the middle of a tall window */
-const STILL = { cake: [1, 0.49], table: [1, 0.51], time: [1, 0.48], leave: [0.556, 0.5], say: [0.045, 0.55] },
-  IM = {};
-function still(cv, id) {
-  const [bg, fx] = STILL[id],
-    g = cv.getContext("2d"),
-    w = cv.width,
-    h = cv.height,
-    im = (IM[id] ||= Object.assign(new Image(), { src: `${MEDIA}town/${id}.webp` })),
-    v = Math.round(bg * 255),
-    tone = `rgb(${v},${v},${v})`,
-    tall = w < h * 1.05,
-    k = tall ? Math.min(w * 1.6, h * 1.1) / 1600 : Math.max(w / 1900, h / 1000) * (cv.clientHeight < 480 ? 0.86 : 1),
-    W = 1600 * k,
-    H = 1000 * k,
-    x = (w - W) / 2 - (tall ? (fx - 0.5) * W : 0),
-    y = tall ? h * 0.88 - H : 0;
-  g.fillStyle = tone;
-  g.fillRect(0, 0, w, h);
-  if (im.complete && im.width) {
-    g.drawImage(im, x, y, W, H);
-    const fade = (x0, y0, x1, y1) => {
-      const l = g.createLinearGradient(x0, y0, x1, y1);
-      l.addColorStop(0, tone);
-      l.addColorStop(1, `rgba(${v},${v},${v},0)`);
-      g.fillStyle = l;
-      g.fillRect(Math.min(x0, x1) - 1, Math.min(y0, y1) - 1, x0 === x1 ? w + 2 : Math.abs(x1 - x0) + 1, y0 === y1 ? h + 2 : Math.abs(y1 - y0) + 1);
-    };
-    fade(0, y, 0, y + H * (tall ? 0.08 : 0.02));
-    fade(0, y + H, 0, y + H * 0.9);
-    if (x > 0) {
-      fade(x, 0, x + W * 0.1, 0);
-      fade(x + W, 0, x + W * 0.9, 0);
-    }
-  }
-  return { dark: bg < 0.47, bg };
-}
-export const picture = (cv, s, id, o) => {
-  if (!env.noGL) {
-    const r = live.town(cv, s, o);
-    if (r) return r;
-    env.noGL = true;
-  }
-  return still(o.whole ? o.whole.cv : cv, id);
-};
 export const size = (cv, cap = 4.4e6, q = env.quality) => {
   const w = cv.clientWidth,
     h = cv.clientHeight,

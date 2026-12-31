@@ -28,11 +28,12 @@ swipe or one arrow key goes to the next whole screen.
 
 - **Home** (`/`). Two screens. First one block, *A day with X0*: a phone turns into a computer with X0 riding on its edge,
   beside a hand that turns a pen. The whole block is the way in, and grows into the page behind it. One scroll down is
-  *Around town* (`/#town`): a short story in a 3D town. It is Mia's birthday, you forgot, and there are twelve hours to put
-  it right: the cake, the table, a wrong time, when to leave, and "happy birthday" in Italian. Large blocks in the town turn
-  to show each answer. The whole street is in view all the time, and a framed picture hangs over it with a close look at the spot
-  the story is at, two thin lines running down to it; the words under it stay short and small, with a small block filled for each thing sorted, and it ends in white
-  fireworks.
+  *Around town* (`/#town`): a short story in one town, on one day. It is Mia's birthday and you forgot: the last cake at
+  the bakery, a full hotel and a table on the pier, a cake to collect while you are stuck at work, a cancelled tram, and dinner by the
+  lake. The whole street is in view all the time while the light on it goes from morning to night, and a framed picture hangs over it with a
+  close look at the spot the story is at, two thin lines running down to it; it cuts to the answer when X0 has it. The words under it stay
+  short and small, with a small block filled for each thing sorted, and it ends in white fireworks. The town is a set built and lit in
+  Blender (`scripts/town/`), shown as pictures; only the fireworks are drawn live.
 - **A day with X0** (`/day`). Eight moments of one day on one screen that turns from a phone into a computer and then a
   cinema: a day put in order, three songs (scroll, or press one to hear it), a desktop that gets tidied, a slow line of code,
   the phone from the kitchen worked on the computer, a film, and a talk at night. What goes on in each spills out behind the
@@ -46,7 +47,7 @@ Every word starts with a capital, and nothing can be selected or dragged but wha
 `class="asis"`, a time is written `7:45 AM`, and words drawn on a canvas are written with their capitals. The backend's pages do the
 same in `src/routes/site/capitals.ts`.
 
-Where a browser has no 3D, stills of the same town stand in, and X0 is drawn flat. With reduced motion nothing moves by
+Where a browser has no 3D, X0 is drawn flat. With reduced motion nothing moves by
 itself. Without JavaScript every page still has its words and the download links.
 
 ## The download is always a link

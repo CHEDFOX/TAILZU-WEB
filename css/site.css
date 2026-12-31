@@ -1746,12 +1746,14 @@ p {
 #around {
   position: relative;
 }
+/* --sky and --page: how light the top of the picture and the ground in front of it are at this hour; --cut: where one gives way to the other, behind the picture */
 #stage {
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  background: linear-gradient(rgb(var(--sky, 255, 255, 255)) var(--cut, 50%), rgb(var(--page, 255, 255, 255)) 0);
   color: var(--on);
   --on: #0b0b0c;
   --off: #fff;
@@ -1760,17 +1762,42 @@ p {
   --on: #fff;
   --off: #0b0b0c;
 }
-#town {
+/* the wide picture: its upper edge melts into the sky, its lower one already is the ground */
+.street {
+  position: absolute;
+  left: 0;
+  top: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 26%, #000 90%, transparent);
+  will-change: transform;
+}
+.street img,
+.shot :is(img, video) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+}
+#burst {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.party #burst {
+  visibility: visible;
 }
 /* the sky comes down a little behind the menu, so lit windows do not swallow it */
 #stage::before {
   content: "";
   position: absolute;
-  z-index: 5;
+  z-index: 3;
   inset: 0 0 auto;
   height: 78px;
   background: linear-gradient(rgba(var(--sky, 255, 255, 255), 0.94) 46%, rgba(var(--sky, 255, 255, 255), 0));
@@ -1785,9 +1812,14 @@ p {
   height: 100vh;
   height: 100svh;
 }
-/* the framed picture over the wide one, and the lines to the piece of the street it shows; a browser with no live 3D has one still of the stop instead */
-.flat :is(.shot, .sight) {
-  visibility: hidden;
+/* the framed picture over the wide one, and the lines to the piece of the street it shows */
+.shot,
+.sight {
+  opacity: 0;
+  transition: opacity 0.6s 0.3s;
+}
+.up :is(.shot, .sight) {
+  opacity: 1;
 }
 .shot {
   position: absolute;
@@ -1798,15 +1830,55 @@ p {
   aspect-ratio: 1.86;
   overflow: hidden;
   border-radius: 22px;
+  background: var(--off);
   box-shadow:
     0 0 0 1.5px var(--on),
     0 30px 70px -20px rgba(0, 0, 0, 0.35);
   will-change: transform;
 }
+.shot :is(img, video) {
+  transition: opacity 0.22s;
+}
+.shot .on {
+  opacity: 1;
+}
+.shot .go {
+  animation: closer 16s cubic-bezier(0.2, 0.4, 0.4, 1) both;
+}
+@keyframes closer {
+  from {
+    transform: scale(1.015);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+.shot .flash {
+  transition: none;
+}
 .shot canvas {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  visibility: hidden;
+}
+.party .shot canvas {
+  visibility: visible;
+}
+/* the hour, on a small tab in the corner of the picture */
+.hour {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 7px 13px 6px 15px;
+  border-bottom-right-radius: 11px;
+  background: var(--off);
+  color: var(--on);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
 }
 .sight {
   position: absolute;
@@ -1827,10 +1899,6 @@ p {
   stroke-width: 1;
   opacity: 0.45;
 }
-body.soon .shot,
-body.soon .sight {
-  opacity: 0;
-}
 .said {
   position: absolute;
   z-index: 6;
@@ -1846,8 +1914,8 @@ body.soon .sight {
   letter-spacing: -0.018em;
   line-height: 1.5;
   text-shadow:
-    0 0 0.4em rgb(var(--sky, 255, 255, 255)),
-    0 0 0.8em rgb(var(--sky, 255, 255, 255));
+    0 0 0.4em rgb(var(--page, 255, 255, 255)),
+    0 0 0.8em rgb(var(--page, 255, 255, 255));
   animation: speak 0.45s cubic-bezier(0.2, 1.1, 0.4, 1) both;
 }
 .said b {
@@ -2967,7 +3035,7 @@ footer a:hover {
     z-index: 4;
     inset: auto 0 0;
     height: 190px;
-    background: linear-gradient(to top, rgba(var(--sky, 255, 255, 255), 0.96) 52%, rgba(var(--sky, 255, 255, 255), 0));
+    background: linear-gradient(to top, rgba(var(--page, 255, 255, 255), 0.96) 56%, rgba(var(--page, 255, 255, 255), 0));
     pointer-events: none;
   }
   #flow {
@@ -3359,6 +3427,17 @@ footer a:hover {
   }
   .step h2 {
     font-size: clamp(26px, 3.4vw, 44px);
+  }
+}
+@media (max-height: 660px) and (min-aspect-ratio: 5/4) {
+  .shot {
+    top: 80px;
+    width: min(46vw, 66svh);
+  }
+}
+@media (max-width: 340px) {
+  .said p {
+    font-size: 14.5px;
   }
 }
 @media (max-height: 460px) and (min-aspect-ratio: 5/4) {
