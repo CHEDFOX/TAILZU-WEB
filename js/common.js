@@ -73,7 +73,7 @@ export function body(dt, now) {
   return { yaw: P.yaw, pitch: P.pitch, roll: -P.sway * 0.16, sway: P.sway, nod: P.nod, squash: P.squash };
 }
 
-/* the town at s; where a browser has no live 3D, a still of the same stop: how light its sky is, and what to keep in the middle of a tall window */
+/* the town at s, and the whole street around it on a second canvas (o.whole); where a browser has no live 3D, one still of the same stop: how light its sky is, and what to keep in the middle of a tall window */
 const STILL = { cake: [1, 0.49], table: [1, 0.51], time: [1, 0.48], leave: [0.556, 0.5], say: [0.045, 0.55] },
   IM = {};
 function still(cv, id) {
@@ -116,7 +116,7 @@ export const picture = (cv, s, id, o) => {
     if (r) return r;
     env.noGL = true;
   }
-  return still(cv, id);
+  return still(o.whole ? o.whole.cv : cv, id);
 };
 export const size = (cv, cap = 4.4e6, q = env.quality) => {
   const w = cv.clientWidth,

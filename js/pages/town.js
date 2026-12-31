@@ -1,5 +1,6 @@
 /* Around town: it is Mia's birthday, you forgot, and there are twelve hours to put it right.
-   Each stop is the next thing that could still go wrong. The town shows it, a few small words stand on the ground in front, and a small block is filled for each thing that is sorted. */
+   The whole street is in one wide picture, from the bakery to the lake, and a framed one over it goes in close on the place where something could still go wrong.
+   A few small words stand on the ground in front, and a small block is filled for each thing that is sorted. */
 import { $, ss, cl, calm, env, picture, size, bars } from "../common.js";
 
 /* id: the still for browsers without 3D; stop: where the camera rests; turn: how far along the street the answer comes; sign: which blocks, and which of their faces
@@ -55,8 +56,47 @@ const STORY = [
     kept: "next year",
   },
 ];
-/* when each set of blocks is built, as the camera comes near */
-const BUILT = { roof: [0.98, 1.12], hotel: [1.82, 2.12], lake: [4.0, 4.2] };
+/* the blocks, in the order they land as the page opens */
+const BLOCKS = ["roof", "hotel", "lake"];
+/* where the framed picture hangs as you go down the street: [how far along, its middle across the window]. At the end it leaves the sky over the lake to the fireworks */
+const HANG = [
+  [1.4, 0.29, 0.74],
+  [2.87, 0.42, 0.79],
+  [3.815, 0.44, 0.2],
+  [4.47, 0.4, 0.2],
+  [5.74, 0.31, 0.24],
+];
+const hangAt = (s, k) => {
+  const i =
+      s > HANG[HANG.length - 1][0]
+        ? HANG.length - 1
+        : Math.max(
+            1,
+            HANG.findIndex(([a]) => a >= s),
+          ),
+    [a, x] = [HANG[i - 1][0], HANG[i - 1][k]],
+    [b, y] = [HANG[i][0], HANG[i][k]];
+  return x + (y - x) * ss(a, b, s);
+};
+
+/* the two lines that would hold both shapes together, like a band around them: they never cross either one */
+function around(A, B) {
+  const all = [...A.map((p) => [...p, 0]), ...B.map((p) => [...p, 1])].sort((a, b) => a[0] - b[0] || a[1] - b[1]),
+    half = (l) => {
+      const o = [];
+      for (const p of l) {
+        while (o.length > 1) {
+          const [a, b] = o.slice(-2);
+          if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 0) break;
+          o.pop();
+        }
+        o.push(p);
+      }
+      return o;
+    },
+    ring = [...half(all).slice(0, -1), ...half(all.reverse()).slice(0, -1)];
+  return ring.map((p, i) => [p, ring[(i + 1) % ring.length]]).filter(([a, b]) => a[2] !== b[2]);
+}
 
 /* What is being said: what you say, and under it what X0 answers. */
 function talk(box) {
@@ -95,9 +135,12 @@ function talk(box) {
 
 /** root: where the street goes; go(): the pager. */
 export function aroundTown(root, go) {
-  root.innerHTML = `<div id="stage"><canvas id="town" aria-hidden="true"></canvas><h2 class="sr">Around town: you forgot a birthday</h2><div class="said" role="status"></div><nav id="sorted" aria-label="What is sorted"></nav></div><div id="beats"></div>`;
+  root.innerHTML = `<div id="stage"><canvas id="town" aria-hidden="true"></canvas><svg class="sight" aria-hidden="true"><path/><path/></svg><div class="shot"><canvas id="near" aria-hidden="true"></canvas></div><h2 class="sr">Around town: you forgot a birthday</h2><div class="said" role="status"></div><nav id="sorted" aria-label="What is sorted"></nav></div><div id="beats"></div>`;
   const stage = $("#stage", root),
     canvas = $("#town", root),
+    near = $("#near", root),
+    shot = $(".shot", root),
+    [eyeOf, lines] = root.querySelectorAll(".sight path"),
     beats = $("#beats", root),
     row = $("#sorted", root),
     words = talk($(".said", root)),
@@ -127,7 +170,8 @@ export function aroundTown(root, go) {
     seenAt = 0,
     voice = 0,
     glow = 0,
-    party = 0;
+    party = 0,
+    drawn = 0;
 
   const turn = (id, to, now, quick) => {
     const r = (roll[id] ||= { from: 0, to: 0, t0: -9 });
@@ -180,8 +224,54 @@ export function aroundTown(root, go) {
     goal = ride.from + (ride.to - ride.from) * u * u * (3 - 2 * u);
   }
   const wide = () => innerWidth > 860 && innerWidth > innerHeight * 1.05,
-    /* a phone on its side: the town steps back and up, the words need the ground */
+    /* a phone on its side: the framed picture stands beside the words */
     low = () => innerHeight < 480 && innerWidth > innerHeight;
+  /* the framed picture, and the two lines from it to the piece of the street it shows */
+  let hung = "";
+  function hang(eye) {
+    const W = stage.clientWidth,
+      H = stage.clientHeight,
+      w = shot.offsetWidth,
+      h = shot.offsetHeight,
+      x = wide() || low() ? cl(hangAt(S, low() ? 2 : 1), w / 2 / W + 0.025, 1 - w / 2 / W - 0.025) * W - w / 2 : (W - w) / 2,
+      y = shot.offsetTop,
+      key = [x.toFixed(1), W, H, w, h, ...eye.flat().map((v) => v.toFixed(4))].join();
+    if (key === hung) return;
+    hung = key;
+    shot.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    let e = eye.map(([a, b]) => [cl(a, 0.004, 0.996) * W, Math.min(b * H, H - (low() ? 94 : 8))]);
+    if (!wide() && !low()) {
+      /* on a tall window the wide shot looks along the street, where the piece it shows would lie askew: a plain frame around its middle instead */
+      const [a, b] = [0, 1].map((k) => eye.reduce((t, q) => t + q[k], 0) / 4),
+        rx = W * 0.17,
+        ry = W * 0.15,
+        cx = cl((a - 0.09 * (1 - ss(4, 4.47, S))) * W, rx + 8, W - rx - 8),
+        cy = cl((b + 0.012) * H, y + h + ry + 16, H - 120 - ry); // the words stand under it
+      e = [
+        [cx - rx, cy - ry],
+        [cx + rx, cy - ry],
+        [cx + rx, cy + ry],
+        [cx - rx, cy + ry],
+      ];
+    }
+    const q = ([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`,
+      r = 6;
+    eyeOf.setAttribute("d", `M${e.map(q).join("L")}Z`);
+    lines.setAttribute(
+      "d",
+      around(
+        [
+          [x + r, y + r],
+          [x + w - r, y + r],
+          [x + w - r, y + h - r],
+          [x + r, y + h - r],
+        ],
+        e,
+      )
+        .map(([a, b]) => `M${q(a)}L${q(b)}`)
+        .join(""),
+    );
+  }
 
   return {
     start() {
@@ -231,23 +321,33 @@ export function aroundTown(root, go) {
       /* on a wide window the towers fill the sky: step back and leave it to the fireworks */
       const open = !party ? 0 : calm ? 1 : ss(-0.4, 2.4, now - party);
       const signs = {};
-      for (const id in BUILT) {
-        const r = roll[id] || { from: 0, to: 0, t0: -9 },
-          [a, b] = BUILT[id];
-        if (S > a) signs[id] = { up: calm ? 1 : id === "roof" ? cl((now - rise - 0.5) / 1.3) : ss(a, b, S), from: r.from, to: r.to, u: cl((now - r.t0) / 1.5) };
-      }
-      if (S > 2.6) delete signs.roof;
-      size(canvas);
-      last = picture(canvas, S, q.id, {
+      BLOCKS.forEach((id, n) => {
+        const r = roll[id] || { from: 0, to: 0, t0: -9 };
+        signs[id] = { up: calm ? 1 : cl((now - rise - 0.5 - n * 0.35) / 1.3), from: r.from, to: r.to, u: cl((now - r.t0) / 1.5) };
+      });
+      size(canvas, 3.4e6);
+      size(near, 1.5e6);
+      const tall = !W && !low();
+      last = picture(near, S, q.id, {
         t: now,
         rise: calm ? 1 : ss(0, 1.3, now - rise),
         signs,
         say: voice,
         glow,
         party: !party ? 0 : calm ? 1.62 : now - party,
-        lift: low() ? -0.11 + open * 0.05 : W ? -0.06 + open * 0.15 : 0.12,
-        room: low() ? 1.2 + open * 0.3 : W ? 1.06 + open * 0.46 : 1.02,
+        lift: open * 0.07,
+        room: 1 + open * 0.3,
+        /* the wide picture changes slowly: every other frame is enough for it */
+        whole: {
+          cv: canvas,
+          id: q.id,
+          lift: tall ? 0.15 : low() ? 0.12 : 0.17,
+          sky: tall ? [0.3, 0.3, 0.5, 0.4, 0.5] : [0.5, 0.52, 0.42, 0.62, 0.72],
+          skip: drawn++ % 2 && !calm,
+        },
       });
+      if (last.eye) hang(last.eye);
+      stage.classList.toggle("flat", !last.eye);
       stage.classList.toggle("night", last.dark);
       const v = Math.round(cl(last.bg) * 255);
       stage.style.setProperty("--sky", `${v},${v},${v}`);

@@ -17,14 +17,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/site-events.js" async></script>
 <!-- HEAD: the title, the summary and the shared link's card, written by scripts/pages.mjs from js/pages/places.js -->
 <title>A Day With X0 Bot: What One AI Assistant Can Do</title>
-<meta name="description" content="One day with an AI assistant, on one screen. Ask on your phone, carry on at your desk: plans, letters, code, files and meeting notes, all done by X0.">
+<meta name="description" content="One day with an AI assistant, on your phone and at your desk: your day in order, a new song, a tidy desktop, fixed code and a short film, all done by X0.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://x0bot.com/day">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="X0 Bot">
 <meta property="og:url" content="https://x0bot.com/day">
 <meta property="og:title" content="A Day With X0">
-<meta property="og:description" content="One day with an AI assistant, on one screen. Ask on your phone, carry on at your desk: plans, letters, code, files and meeting notes, all done by X0.">
+<meta property="og:description" content="One day with an AI assistant, on your phone and at your desk: your day in order, a new song, a tidy desktop, fixed code and a short film, all done by X0.">
 <meta property="og:image" content="https://x0bot.com/media/home/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="https://x0bot.com/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="https://x0bot.com/apple-touch-icon.png">
 <!-- /HEAD -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://x0bot.com/day","url":"https://x0bot.com/day","name":"A day with X0","description":"One day with an AI assistant, on one screen. Ask on your phone, carry on at your desk: plans, letters, code, files and meeting notes, all done by X0.","inLanguage":"en","isPartOf":{"@id":"https://x0bot.com/#website"},"about":{"@id":"https://x0bot.com/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"X0 Bot","item":"https://x0bot.com/"},{"@type":"ListItem","position":2,"name":"A day with X0","item":"https://x0bot.com/day"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://x0bot.com/day","url":"https://x0bot.com/day","name":"A day with X0","description":"One day with an AI assistant, on your phone and at your desk: your day in order, a new song, a tidy desktop, fixed code and a short film, all done by X0.","inLanguage":"en","isPartOf":{"@id":"https://x0bot.com/#website"},"about":{"@id":"https://x0bot.com/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"X0 Bot","item":"https://x0bot.com/"},{"@type":"ListItem","position":2,"name":"A day with X0","item":"https://x0bot.com/day"}]}]}</script>
 <!-- the PNG favicon and the web manifest (the home-screen icons, a maskable one too) -->
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="manifest" href="/site.webmanifest">
@@ -54,6 +54,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/x0/rider.js">
 <link rel="modulepreload" href="/js/pages/day.js">
 <link rel="modulepreload" href="/js/pages/desk.js">
+<link rel="modulepreload" href="/js/pages/film.js">
+<link rel="modulepreload" href="/js/pages/night.js">
+<link rel="modulepreload" href="/js/pages/song.js">
+<link rel="modulepreload" href="/js/pages/spill.js">
+<link rel="modulepreload" href="/js/pages/scenes.js">
 <link rel="modulepreload" href="/js/pages/town.js">
 <link rel="modulepreload" href="/js/pages/contact.js">
 <!-- /PRELOAD -->
@@ -68,27 +73,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- WORDS: what a page says without JavaScript; the other pages' are written by scripts/pages.mjs -->
 <div class="nojs">
   <h1>A day with X0</h1>
-  <p>One day with an AI assistant, on one screen. Ask on your phone, carry on at your desk: plans, letters, code, files and meeting notes, all done by X0.</p>
-  <h2>Know when to leave. And how slowly.</h2>
-  <p>X0 works back from where you need to be.</p>
-  <h2>Ask why your ex is at table 4.</h2>
-  <p>At your desk, X0 looks at what’s on the screen and points. Like the answer? It does the small job too.</p>
-  <h2>Say it crossly. Send it kindly.</h2>
-  <p>X0 turns the grumble into a letter you’d sign. You press send.</p>
-  <h2>Talk to your computer. It types.</h2>
-  <p>In any app, wherever your cursor is. The ums stay with you.</p>
+  <p>One day with an AI assistant, on your phone and at your desk: your day in order, a new song, a tidy desktop, fixed code and a short film, all done by X0.</p>
+  <h2>Your day, already in order.</h2>
+  <p>X0 finds what’s due, what clashes and when to leave.</p>
+  <h2>Say a song. Hear it.</h2>
+  <p>Any style, any mood, sung or not. Don’t like a line? Say so.</p>
   <h2>Say it. It’s done.</h2>
   <p>X0 works on your computer. Anything that matters waits for your yes.</p>
-  <h2>Someone bought minus one cake. Fix it from the queue.</h2>
-  <p>X0 finds the bug and tests the fix. You merge it.</p>
-  <h2>Stop the shop delivering to the Moon.</h2>
-  <p>Same shop, now at your desk. X0 runs the tests on your own computer and waits for you to merge.</p>
-  <h2>Say “take notes”. Then just listen.</h2>
-  <p>X0 writes down what was agreed, and who does what.</p>
-  <h2>Walk off an argument about soup.</h2>
-  <p>X0 starts at sunset and plans back to now.</p>
-  <h2>Learn to say sorry. In Italian. To a goat.</h2>
-  <p>X0 plays the other side. You answer out loud.</p>
+  <h2>Nine seconds, gone.</h2>
+  <p>X0 finds the slow line, fixes it and tests it on your computer. You merge.</p>
+  <h2>Leave the phone in the kitchen.</h2>
+  <p>Your phone comes up on your screen, and X0 works it. You keep typing.</p>
+  <h2>Say it. Watch it.</h2>
+  <p>X0 writes it, draws every shot, films them and cuts it together.</p>
+  <h2>Talk to it like a friend.</h2>
+  <p>Late, early, about nothing much. Out loud, and it answers.</p>
   <ul>
     <li><a href="/day">A day with X0</a></li>
     <li><a href="/ai-assistant">What X0 Bot does</a></li>
@@ -123,7 +122,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>
   <nav aria-label="Footer"><a href="/day">A day with X0</a><a href="/#town">Around town</a><a href="/pricing">Pricing</a><a href="/faq">Questions</a><a href="/#contact">Contact</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/download" data-place="foot">Download</a><button type="button" aria-expanded="false" aria-controls="credits">Credits</button></nav>
-  <p class="credits" id="credits" hidden>X0 Bot is written with a zero. Xobot, XO Bot and X0Bot all mean this one. The turning pen adapts <a href="https://commons.wikimedia.org/wiki/File:Pen_spinning_-_Fingerpass_Normal.gif" target="_blank" rel="noopener">Pen spinning, Fingerpass Normal</a> by Raphael Henrique Figueira, reframed, retimed and drawn in dots, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The small objects are Microsoft’s Fluent Emoji (MIT). The town is drawn with <span class="asis">three.js</span> (MIT).</p>
+  <p class="credits" id="credits" hidden>X0 Bot is written with a zero. Xobot, XO Bot and X0Bot all mean this one. The turning pen adapts <a href="https://commons.wikimedia.org/wiki/File:Pen_spinning_-_Fingerpass_Normal.gif" target="_blank" rel="noopener">Pen spinning, Fingerpass Normal</a> by Raphael Henrique Figueira, reframed, retimed and drawn in dots, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The town is drawn with <span class="asis">three.js</span> (MIT).</p>
 </footer>
 <script type="module" src="/js/app.js"></script>
 </body>

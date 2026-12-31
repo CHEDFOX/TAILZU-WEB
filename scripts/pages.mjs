@@ -22,11 +22,11 @@ const swap = (s, name, inner) => {
   return s.replace(re, (_, a, b) => a + inner + b);
 };
 
-/* The day's moments, as js/pages/day.js shows them: what is on the page, for the crawlers that run no script (most of the AI ones). */
-const day = read("js/pages/day.js"),
+/* The day's moments, as js/pages/scenes.js has them: what is on the page, for the crawlers that run no script (most of the AI ones). */
+const day = read("js/pages/scenes.js"),
   part = (k) => [...day.matchAll(new RegExp(`^ {4}${k}: ("(?:[^"\\\\]|\\\\.)*"),?$`, "gm"))].map((m) => JSON.parse(m[1])),
   [heads, lines] = [part("h"), part("p")];
-if (heads.length < 8 || heads.length !== lines.length) throw new Error(`js/pages/day.js: ${heads.length} headings, ${lines.length} lines`);
+if (heads.length < 6 || heads.length !== lines.length) throw new Error(`js/pages/scenes.js: ${heads.length} headings, ${lines.length} lines`);
 const moments = heads.map((h, i) => `  <h2>${esc(h)}</h2>\n  <p>${esc(lines[i])}</p>`);
 
 /** Every page but the home page: its name, its title, what it is about, and its words. */

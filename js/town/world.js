@@ -105,7 +105,7 @@ function build() {
   if (!G) return (W = false);
   const S = new Scene(),
     C = new PerspectiveCamera(24, 1, 0.1, 200);
-  W = { ...G, S, C };
+  W = { ...G, S, C, C2: new PerspectiveCamera(WHOLE.fov, 1, 1, 400) };
   const mat = new MeshLambertMaterial({ vertexColors: true, toneMapped: false }),
     flat = (c) => new MeshBasicMaterial({ color: new Color(c, c, c), toneMapped: false });
   W.mat = mat;
@@ -189,6 +189,17 @@ function build() {
   W.line = new Mesh(ribbon(W.u0, 1, 0.17, 0.03, 200), flat(0.004));
   W.line.material.side = 2;
   S.add(W.line);
+
+  /* street lamps, from the bakery down to the pier: only their light, after dark */
+  const LAMPS = 46;
+  W.lamps = new InstancedMesh(new SphereGeometry(0.075, 10, 8), new MeshBasicMaterial({ toneMapped: false, fog: false }), LAMPS);
+  W.lamps.frustumCulled = false;
+  for (let i = 0; i < LAMPS; i++) {
+    const u = i / (LAMPS - 1),
+      p = u < 0.62 ? P.getPointAt(0.14 + (u / 0.62) * 0.86) : V(17 + ((u - 0.62) / 0.38) * 17, 0, 0.2 + ((u - 0.62) / 0.38) * 2.2 + Math.sin(((u - 0.62) / 0.38) * Math.PI) * 1.1);
+    W.lamps.setMatrixAt(i, new Matrix4().setPosition(p.x, 0.62, p.z + (i % 2 ? 0.95 : -0.95)));
+  }
+  S.add(W.lamps);
 
   /* the bakery */
   const stripes = [];
@@ -607,13 +618,17 @@ const rideAt = (s, asp, P, L, room) => {
     P.setComponent(i, l + mix(a[2][i] * da, b[2][i] * db, u));
   }
 };
+/* The whole street in one picture: what it looks at, from which side, how much must fit across, and how high above the middle it stands. On a tall window you look along the street instead. */
+const WHOLE = { look: [20.4, 0, -4.4], side: [-0.1, 0.5, 1], across: 64, fov: 18 },
+  ALONG = { look: [17.5, 0, -2.6], side: [-1, 0.62, 0.3], across: 24.5, fov: 30 };
 const M = new Matrix4(),
   Q = new Quaternion(),
   E = new Euler(),
   P3 = new Vector3(),
   S3 = new Vector3(),
   CO = new Color(),
-  LOOK = new Vector3();
+  LOOK = new Vector3(),
+  LOOK2 = new Vector3();
 
 /* The fireworks. Each: when it goes up, where it opens (across and up the window, -1 to 1; then the same on a tall one) and how big. The round starts again after ROUND seconds. */
 const SHOW = [
@@ -630,31 +645,34 @@ const SHOW = [
   LIFE = 1.9, // and seconds open
   SPARKS = 58,
   TAIL = 5,
-  FAR = -12; // how far back they are: behind the blocks, in front of the towers
+  FAR = -12, // how far back they are: behind the blocks, in front of the towers
+  BACK = -24; // in the picture of the whole street: behind the towers too
 /* where a point of the window lies on that plane */
-const through = (C, x, y) => {
+const through = (C, x, y, far = FAR) => {
   P3.set(x, y, 0.5).unproject(C).sub(C.position);
-  const k = (FAR - C.position.z) / P3.z;
+  const k = (far - C.position.z) / P3.z;
   return [C.position.x + P3.x * k, C.position.y + P3.y * k];
 };
 /** p: seconds since the first went up; returns how much light they throw on the town just now, 0 to 1 */
-function fireworks(C, asp, p) {
+/* sky: [across, up, how wide, how high, how big], the piece of the window they get; without it, all of it */
+function fireworks(C, asp, p, sky) {
   let n = 0,
     flash = 0;
-  const mid = through(C, 0, 0),
-    half = through(C, 0, 1)[1] - mid[1],
-    tall = asp < 1.05,
+  const far = sky ? BACK : FAR,
+    mid = through(C, 0, sky ? sky[1] - 1 : 0, far),
+    half = (through(C, 0, 1, far)[1] - through(C, 0, 0, far)[1]) * (sky ? sky[4] : 1),
+    tall = !sky && asp < 1.05,
     dot = (x, y, r, light) => {
-      M.makeScale(r, r, 1).setPosition(x, y, FAR);
+      M.makeScale(r, r, 1).setPosition(x, y, far);
       W.sparks.setMatrixAt(n, M);
       W.sparks.setColorAt(n++, CO.setScalar(light));
     };
   SHOW.forEach(([start, x, y, tx, ty, big], j) => {
     if (p < start) return;
     const a = (p - start) % ROUND,
-      [X, Y] = through(C, tall ? tx : x, tall ? ty : y),
+      [X, Y] = sky ? through(C, sky[0] + x * sky[2], sky[1] + (y - 0.56) * sky[3], far) : through(C, tall ? tx : x, tall ? ty : y),
       R = half * Math.min(0.42, asp * 0.42) * big,
-      dotR = half * (tall ? 0.0062 : 0.0082);
+      dotR = half * (sky ? 0.012 : tall ? 0.0062 : 0.0082);
     if (a < RISE) {
       /* up from behind the houses, slower and slower */
       for (let k = 0; k < TAIL * 3; k++) {
@@ -710,6 +728,7 @@ export function frame(cv, s, o) {
     tall = asp < 0.8,
     say = o.say || 0,
     glow = o.glow || 0,
+    all = !!o.whole, // the whole street is in the picture too: nothing may be missing from it
     far = 1.2 * cl(1.5 / asp, 1, 1.75);
   /* night */
   const n = ss(4.2, 4.95, s),
@@ -760,20 +779,22 @@ export function frame(cv, s, o) {
   const low = ss(4.08, 4.6, s);
   W.sun.position.set(LOOK.x + mix(-7, 17, low), mix(15, 3.2, low), LOOK.z + mix(9, -10, low));
   /* the town comes up out of the page */
-  const reach = Math.min(mix(-3, 62, o.rise ?? 1), mix(26, 62, ss(1.35, 4, s))),
+  const reach = Math.min(mix(-3, 62, o.rise ?? 1), all ? 62 : mix(26, 62, ss(1.35, 4, s))),
     near0 = 1;
   W.grow.forEach((m) => {
     const d = m.userData,
-      q = d.late !== undefined ? back(seg(s, 4.74 + d.late, 4.96 + d.late)) : back((reach - d.born) / 3.2) * near0;
+      q = d.late !== undefined && !all ? back(seg(s, 4.74 + d.late, 4.96 + d.late)) : back((reach - d.born) / 3.2) * near0;
     m.visible = q > 0.002;
     const z = d.k * mix(0.7, 1, cl(q));
     m.scale.set(z, Math.max(0.0001, q * d.k), z);
   });
   W.road.material.opacity = 1;
-  W.road.visible = W.van.visible = W.line.visible = s < 4.6;
+  W.road.visible = W.van.visible = W.line.visible = all || s < 4.6;
   W.road.geometry.setDrawRange(0, Math.floor(160 * cl((o.rise ?? 1) * 1.4)) * 6);
   /* windows: glass by day, lamps by night, a voice you can see, and in the end every lamp in town */
-  const lamp = 1 - 0.42 * ss(0, 1.8, o.party || 0); // they give way to the fireworks
+  const lamp = 1 - (all ? 0.12 : 0.42) * ss(0, 1.8, o.party || 0); // they give way to the fireworks
+  W.lamps.visible = n > 0.02;
+  W.lamps.material.color.setScalar(mix(0.05, 1, n));
   W.win.forEach((q, j) => {
     q.m.updateMatrixWorld();
     M.multiplyMatrices(q.m.matrixWorld, q.l);
@@ -817,18 +838,18 @@ export function frame(cv, s, o) {
   [W.table, ...W.seats].forEach((m, j) => {
     const q = seg(s, 2.47 + j * 0.035, 2.6 + j * 0.035),
       land = q < 1 ? (1 - q * q) * 5 : 0;
-    m.visible = q > 0 && s < 3.14;
+    m.visible = q > 0 && (all || s < 3.14);
     m.position.set(21.75, land, 0.75);
     m.rotation.y = 0.18 + (1 - q) * 0.8;
     m.scale.setScalar(1.55);
   });
   /* 3: read along the time, find the one block that is wrong, take it out */
-  const up = seg(s, 2.86, 3.14),
+  const up = all ? cl((o.rise ?? 1) * 1.6 - 0.6) : seg(s, 2.86, 3.14),
     scan = scanAt(s),
     pull = ez(seg(s, 3.57, 3.67)),
     fall = seg(s, 3.67, 3.73),
     fix = back(seg(s, 3.7, 3.8)),
-    hid = s > 4.3;
+    hid = !all && s > 4.3;
   W.cells.forEach((q, j) => {
     const a = back(cl(up * 2.2 - (q.c + q.r) * 0.055)),
       wv = Math.exp(-Math.pow(q.c - scan, 2) * 0.9) * 0.42;
@@ -863,8 +884,8 @@ export function frame(cv, s, o) {
   W.disc.quaternion.copy(C.quaternion);
   W.halo.quaternion.copy(C.quaternion);
   W.halo.material.opacity = dusk * (1 - ss(4.6, 4.9, s));
-  W.lake.visible = s > 3.2;
-  W.lake.scale.setScalar(Math.max(0.001, ss(3.3, 3.95, s)));
+  W.lake.visible = all || s > 3.2;
+  W.lake.scale.setScalar(Math.max(0.001, all ? ss(0.2, 1, o.rise ?? 1) : ss(3.3, 3.95, s)));
   W.flow = ((W.flow || 0) + cl(t - (W.was ?? t), 0, 0.1) * (0.09 + say * 0.22)) % 1;
   W.was = t;
   W.rings.forEach((m, j) => {
@@ -889,7 +910,7 @@ export function frame(cv, s, o) {
   W.glit.instanceMatrix.needsUpdate = true;
 
   /* the table on the pier: the box is there before you are; after dark it is open, and there are candles to light */
-  const out = s > 3.6,
+  const out = all ? (o.rise ?? 1) > 0.8 : s > 3.6,
     open = back(seg(s, 4.86, 5));
   for (const m of W.dinner) m.visible = out;
   W.you.position.x = mix(34.8, W.youTo, ss(4.5, 5.4, s));
@@ -906,7 +927,16 @@ export function frame(cv, s, o) {
   W.shine.quaternion.copy(C.quaternion);
   W.shine.material.opacity = cl(glow * 4) * (0.34 + Math.sin(t * 7) * 0.015);
 
-  const sz = R.getSize(new LOOK.constructor());
+  shoot(cv, C);
+  const eye = all ? wholeStreet(o.whole, s, o, { n, dusk, sy, bg }) : null;
+  return { dark: bg < 0.47, bg, eye };
+}
+/* one camera's picture, onto one canvas */
+function shoot(cv, C) {
+  const { R, S } = W,
+    w = cv.width,
+    h = cv.height,
+    sz = R.getSize(new LOOK.constructor());
   if (sz.x < w || sz.y < h) R.setSize(Math.max(sz.x, w), Math.max(sz.y, h), false);
   const D = R.domElement.height;
   R.shadowMap.enabled = true;
@@ -916,5 +946,89 @@ export function frame(cv, s, o) {
   R.clear();
   R.render(S, C);
   cv.getContext("2d").drawImage(R.domElement, 0, 0, w, h, 0, 0, w, h);
-  return { dark: bg < 0.47, bg };
+}
+const CORNER = [
+  [-1, 1],
+  [1, 1],
+  [1, -1],
+  [-1, -1],
+];
+/* The whole street at once, on a canvas of its own: { cv, lift, sky }. Returns where in it the first camera is looking: four corners, 0 to 1 across and down. */
+function wholeStreet(whole, s, o, { n, dusk, sy, bg }) {
+  const { S, C, C2 } = W,
+    { cv, lift = 0, sky } = whole,
+    w = cv.width,
+    h = cv.height,
+    asp = w / h,
+    v = asp < 1.05 ? ALONG : WHOLE,
+    T = 2 * Math.tan((v.fov * Math.PI) / 360),
+    dist = v.across / (T * asp),
+    k = dist / Math.hypot(...v.side);
+  C2.fov = v.fov;
+  C2.aspect = asp;
+  LOOK2.set(...v.look);
+  C2.position
+    .set(...v.side)
+    .multiplyScalar(k)
+    .add(LOOK2);
+  C2.lookAt(LOOK2);
+  C2.setViewOffset(w, h, 0, -h * lift, w, h);
+  C2.updateProjectionMatrix();
+  C2.updateMatrixWorld();
+  /* what the first camera sees, at the distance it looks at */
+  const d = C.position.distanceTo(LOOK),
+    hh = Math.tan((C.fov * Math.PI) / 360) * d,
+    eye = CORNER.map(([x, y]) => {
+      P3.set(x * hh * C.aspect, y * hh, -d).applyMatrix4(C.matrixWorld);
+      /* the foot of its picture is the ground nearer to it */
+      if (P3.y < 0) P3.lerp(C.position, Math.min(0.45, P3.y / (P3.y - C.position.y)));
+      P3.project(C2);
+      return [(P3.x + 1) / 2, (1 - P3.y) / 2];
+    });
+  if (whole.skip) return eye;
+  /* a longer look: no mist over the far end, light over all of it, and a sun of its own */
+  const near = S.fog.near,
+    far = S.fog.far,
+    c = W.sun.shadow.camera,
+    at = W.sun.position.clone(),
+    to = W.sun.target.position.clone();
+  S.fog.near = dist * 1.12;
+  S.fog.far = dist * 1.12 + 46;
+  W.sun.position.set(at.x - to.x + 20, at.y, at.z);
+  W.sun.position
+    .sub(P3.set(20, 0, to.z))
+    .multiplyScalar(2.4)
+    .add(P3);
+  W.sun.target.position.set(20, 0, to.z);
+  const was = [c.left, c.right, c.bottom, c.top, c.far];
+  c.left = c.bottom = -40;
+  c.right = c.top = 40;
+  c.far = 130;
+  c.updateProjectionMatrix();
+  /* the sun goes down behind the far end of the street */
+  const down = dusk * (1 - ss(4.6, 4.9, s));
+  W.disc.visible = W.halo.visible = down > 0.01;
+  W.disc.position.set(v === ALONG ? 86 : 51, sy * 0.9 + 1, v === ALONG ? -34 : -40);
+  W.halo.position.copy(W.disc.position);
+  W.disc.scale.setScalar(0.8);
+  W.disc.quaternion.copy(C2.quaternion);
+  W.halo.quaternion.copy(C2.quaternion);
+  W.halo.material.opacity = down * 0.9;
+  const tone = W.roadMat.color.r;
+  W.roadMat.color.setScalar(mix(0.5, 0.2, n));
+  const day = W.hemi.intensity;
+  W.hemi.intensity = day * mix(0.84, 1, n);
+  W.shine.quaternion.copy(C2.quaternion);
+  if (W.sparks.visible) fireworks(C2, asp, o.party, sky);
+  shoot(cv, C2);
+  [c.left, c.right, c.bottom, c.top, c.far] = was;
+  c.updateProjectionMatrix();
+  W.sun.position.copy(at);
+  W.sun.target.position.copy(to);
+  W.roadMat.color.setScalar(tone);
+  W.hemi.intensity = day;
+  W.disc.scale.setScalar(1);
+  S.fog.near = near;
+  S.fog.far = far;
+  return eye;
 }

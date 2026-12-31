@@ -11,7 +11,7 @@ export const DAY = {
   line: "You say it. X0 does it. On your phone, then at your desk.",
   title: "A Day With X0 Bot: What One AI Assistant Can Do",
   card: "A Day With X0",
-  about: "One day with an AI assistant, on one screen. Ask on your phone, carry on at your desk: plans, letters, code, files and meeting notes, all done by X0.",
+  about: "One day with an AI assistant, on your phone and at your desk: your day in order, a new song, a tidy desktop, fixed code and a short film, all done by X0.",
 };
 /* the home page's other screens, so they have no pages of their own */
 export const TOWN = { id: "town", name: "Around town" };

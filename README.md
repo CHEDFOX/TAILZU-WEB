@@ -30,11 +30,14 @@ swipe or one arrow key goes to the next whole screen.
   beside a hand that turns a pen. The whole block is the way in, and grows into the page behind it. One scroll down is
   *Around town* (`/#town`): a short story in a 3D town. It is Mia's birthday, you forgot, and there are twelve hours to put
   it right: the cake, the table, a wrong time, when to leave, and "happy birthday" in Italian. Large blocks in the town turn
-  to show each answer; the words under it stay short and small, with a small block filled for each thing sorted, and it ends in white
+  to show each answer. The whole street is in view all the time, and a framed picture hangs over it with a close look at the spot
+  the story is at, two thin lines running down to it; the words under it stay short and small, with a small block filled for each thing sorted, and it ends in white
   fireworks.
-- **A day with X0** (`/day`). Eleven moments of one day on one screen that turns from phone to computer and back. At ten
-  past twelve X0 tidies a desktop: scroll through the five things you say, press one, or just watch. It stops and asks before
-  anything that matters.
+- **A day with X0** (`/day`). Eight moments of one day on one screen that turns from a phone into a computer and then a
+  cinema: a day put in order, three songs (scroll, or press one to hear it), a desktop that gets tidied, a slow line of code,
+  the phone from the kitchen worked on the computer, a film, and a talk at night. What goes on in each spills out behind the
+  screen, and the page turns black for the evening. It stops and asks before anything that matters, and nothing makes a sound
+  until somebody asks for it. The songs and the film are samples made for the site (`media/day/`), not recordings of X0's own work.
 
 The header and the foot lead to both, and to the backend's pages. The credits are in the foot.
 

@@ -109,7 +109,7 @@ const top = $(".top"),
 function header() {
   const street = inTown() && under(town.stage),
     over = street || (on === "home" && under(door.section));
-  top.classList.toggle("lit", street && town.dark);
+  top.classList.toggle("lit", (street && town.dark) || (on === "day" && day.dark() && under($("#flow"))));
   top.classList.toggle("solid", !over);
 }
 

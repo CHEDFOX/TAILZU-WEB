@@ -46,8 +46,13 @@ js/                     one ES module for each part (no build step; the CSP allo
     home.js             the home page's block: the phone that turns into a computer, and the pen
     town.js             Around town: the forgotten birthday. Its five stops and the small blocks that fill as things are sorted
     contact.js          the home page's last screen: the form people write to us with
-    day.js              A day with X0: its eleven moments, and the one screen that turns from phone to computer
-    desk.js             ten past twelve in the day: the desktop X0 tidies, what you say to it, the cards that wait for a yes;
+    scenes.js           A day with X0, moment by moment: the times, the words, what is on the screen
+    day.js              plays it: the one screen that turns from phone to computer to cinema, X0 on its edge, the scroll
+    song.js             the songs at half past eight: the player, the covers drawn from the music, the words on the beat
+    film.js             the film at seven: three drawings, then the clip
+    night.js            the talk at twenty to twelve
+    spill.js            what goes on behind the screen: notes, strings, rain, a voice (one canvas)
+    desk.js             ten past ten in the day: the desktop X0 tidies, what you say to it, the cards that wait for a yes;
                         one stop of the scroll for each thing said (`follow` in day.js keeps the page and the clip together)
   town/world.js         the town in 3D: streets, houses, the van, the table, the pier; where the camera is at each point of the road
   town/signs.js         the blocks that turn over, and what is written on them
@@ -59,7 +64,8 @@ js/                     one ES module for each part (no build step; the CSP allo
   vendor/three.js       three.js, only the parts used (MIT, three.LICENSE beside it)
 media/home/             the pen's clip and its first frame, the face beside the contact form (calm.mp4, calm.jpg), the picture shown when a page is shared (card.jpg), the one before it (x0-team.jpg, for links already shared)
 media/town/             stills of the town, for a browser with no live 3D: the five stops of the story, and `wall.webp`, the desktop's wallpaper
-media/things/           the small objects by the screens (Microsoft Fluent Emoji, MIT, LICENSE beside them)
+media/day/              the day's sounds and pictures, all made for this site: three songs (mp3) and how loud each band of them is (json),
+                        the film (film.mp4), its drawings and stills, the photos on the desktop
 media/faces/            X0 in each of its colours
 media/fonts/            the typeface (Geist)
 scripts/pages.mjs       writes day.html, the early-fetch list in index.html and pages.xml (`--check` in CI)
@@ -93,11 +99,13 @@ README.md               how the pages behave, what to run after a change, how pu
 | The story: what you say, what X0 answers | `js/pages/town.js` (`STORY`), `.said`, `#sorted` in `css/site.css` |
 | The contact form (`/#contact`), and where a message goes | `js/pages/contact.js` (`FORM`, a form of Xooteq Mail's; the inbox it lands in is set in its dashboard), `.tribe`, `.letter` in `css/site.css`; the CSP's `connect-src` in `vercel.json` names its host |
 | The words on the blocks in the town | `js/town/signs.js` (`SIGNS`); the time on the wall is `TIME` in `js/town/world.js` |
-| Where the camera goes | `js/town/world.js` (the list of points along the road) |
+| Where the camera goes | `js/town/world.js` (the list of points along the road); the wide shot of the whole street is `WHOLE`, on tall windows `ALONG` |
+| Where the close-up hangs over the street | `js/pages/town.js` (`HANG`), `.shot`, `.sight` in `css/site.css` |
 | How the day ends (the foot slides in under the screen; on a phone they leave together) | `.step.last` and `[data-view="day"] footer` in `css/site.css`, `--foot` in `js/app.js` |
 | The fireworks: when, where and how big | `js/town/world.js` (`SHOW`) |
-| The day's moments, their words and times | `js/pages/day.js` (the list at its top) |
-| What you say at ten past twelve, the files and the folders | `js/pages/desk.js` (`SAY`, `FILES`, `FOLDERS`) |
+| The day's moments, their words and times | `js/pages/scenes.js` |
+| The songs: names, words, covers | `js/pages/song.js` (`TUNES`); a new one is `media/day/<name>.mp3` and its `.json` (seven bands, 30 a second, one character each from `0` to `X`) |
+| What you say at ten past ten, the files and the folders | `js/pages/desk.js` (`SAY`, `FILES`, `FOLDERS`) |
 | A new page | an entry in `js/pages/places.js` and in `PAGES` in `scripts/pages.mjs`, a view for it in `js/app.js`, its address in `vercel.json`'s second CSP rule and in `deploy/check.sh`, then `node scripts/pages.mjs && node csp.mjs` |
 | A page's address | `js/where.js` (`PATH`) |
 | X0's colours | `js/x0/shape.js` (`TINT`); each scene of the day names its own (`hue`) |

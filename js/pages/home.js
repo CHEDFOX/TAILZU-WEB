@@ -22,7 +22,7 @@ const PHONE = [
 
 /* the phone that turns into a computer; returns what to do on every frame */
 function device(el) {
-  el.innerHTML = `<img src="${MEDIA}things/cake.webp" alt=""><img src="${MEDIA}things/rooster.webp" alt=""><div class="wee"><i></i><i></i><i></i><i></i></div><div class="who"><canvas class="mini" data-hue="red" aria-hidden="true"></canvas></div>`;
+  el.innerHTML = `<div class="wee"><i></i><i></i><i></i><i></i></div><div class="who"><canvas class="mini" data-hue="red" aria-hidden="true"></canvas></div>`;
   const dev = $(".wee", el),
     on = $(".who", el),
     bits = $$("i", dev),

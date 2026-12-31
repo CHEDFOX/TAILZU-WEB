@@ -1,63 +1,60 @@
-/* Ten past twelve in the day (js/pages/day.js): you say it, X0 does it on the computer. The mess goes into folders, the invoice is found, named and sent on. It stops and asks before anything that matters.
+/* Ten past ten in the day (js/pages/day.js): you say it, X0 does it on the computer. The mess goes into folders, the lease is found, named and sent on. It stops and asks before anything that matters.
    Everything it does here is something the desktop app does; the words on its cards are the app's own. */
 import { $, $$, cl, calm, slim, bars, captions, clock } from "../common.js";
 import { MEDIA } from "../where.js";
 const TICK = `<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>`;
 /* what lies about on the desktop: name, folder, what is on it */
 const FILES = [
-  ["IMG_2041", 0, "cake"],
-  ["seating v7", 1, "grid"],
-  ["4am.m4a", 2, "wave"],
-  ["vows FINAL", 1, "text"],
-  ["scan_0047", 0, "bill"],
-  ["Gerald", 2, "rooster"],
-  ["ring", 1, "ring"],
-  ["sponge", 0, "text"],
-  ["4am again", 2, "wave"],
-  ["IMG_2042", 0, "slice"],
-  ["band", 1, "text"],
-  ["petition", 2, "text"],
-  ["vows REAL", 1, "text"],
-  ["alarm", 2, "alarm"],
-  ["cake cake", 0, "text"],
-  ["letter", 2, "text"],
-  ["shades", 1, "shades"],
-  ["40 swans", 0, "grid"],
+  ["IMG_2041", 0, "p1"],
+  ["budget v7", 2, "grid"],
+  ["scan_0047", 1, "bill"],
+  ["notes FINAL", 2, "text"],
+  ["IMG_2042", 0, "p2"],
+  ["memo 12", 2, "wave"],
+  ["IMG_1180", 0, "p3"],
+  ["gas bill", 1, "text"],
+  ["pitch", 2, "dark"],
+  ["IMG_2050", 0, "p4"],
+  ["notes REAL", 2, "text"],
+  ["floor plan", 1, "plan"],
+  ["warranty", 1, "text"],
+  ["IMG_0099", 0, "p5"],
+  ["q3", 2, "grid"],
+  ["untitled 9", 1, "text"],
+  ["IMG_2051", 0, "p6"],
+  ["insurance", 1, "text"],
 ];
-const FOLDERS = ["Cake", "Wedding", "Gerald"],
-  SAY = ["Tidy this up.", "Find the cake invoice.", "Give it a proper name.", "Tell #wedding it’s 40 swans.", "Remind me on Friday."];
+const FOLDERS = ["Photos", "Home", "Work"],
+  SAY = ["Tidy this up.", "Find the lease.", "Give it a proper name.", "Send it to Meera.", "Remind me on Friday."];
 /* the two sizes of the screen, in its own points: under the menu bar, from its top left corner */
 const L = {
   wide: { w: 800, h: 486, bar: 29, x0: 66, y0: 74, dx: 100, dy: 118, z: 1, fx: 716, fy: [92, 212, 332], folder: 1, x0s: 122 },
   slim: { w: 416, h: 388, bar: 29, x0: 34, y0: 58, dx: 53, dy: 80, z: 0.74, fx: 366, fy: [74, 160, 246], folder: 0.74, x0s: 104 },
 };
 const paper = (k) =>
-  /^(cake|rooster|ring|slice|alarm|shades)$/.test(k)
-    ? `<img src="${MEDIA}things/${k}.webp" alt="">`
+  /^p\d$/.test(k)
+    ? `<img src="${MEDIA}day/${k}.webp" alt="" draggable="false">`
     : k === "bill"
-      ? "<u></u><u></u><b>€</b>"
-      : k === "grid"
+      ? "<u></u><u></u><u></u><q></q>"
+      : k === "grid" || k === "plan"
         ? "<em></em>"
         : k === "wave"
           ? "<s></s>"
           : "<u></u><u></u><u></u>";
 const el = (tag, cls, html = "") => Object.assign(document.createElement(tag), { className: cls, innerHTML: html });
-/** How many things you say here: the page has a stop for each. */
-export const LINES = SAY.length;
-/** hop: X0 gives a little jump. middle(): where the middle of the screen is, for the one that runs across it. */
-export function deskTop(hop, middle) {
+/** hop: X0 gives a little jump. The page has a stop for each thing you say (`says` in scenes.js). */
+export function deskTop(hop) {
   const root = el(
       "div",
       "top3",
-      `${FOLDERS.map((f, i) => `<div class="folder" data-f="${i}"><img src="${MEDIA}things/${["cake", "ring", "rooster"][i]}.webp" alt=""><i></i><b>${f}</b><small></small></div>`).join("")}${FILES.map(([n, , k]) => `<div class="file"><i class="${k}">${paper(k)}</i><b>${n}</b></div>`).join("")}
-      <div class="win pdf"><header aria-hidden="true"><i></i><i></i><i></i><span class="roll"><span>scan_0047</span></span></header><div class="bill2"><p><span>Swan cake</span><span>40</span></p><p><span>One each</span><span>99.50</span></p><p class="sum"><span>Total</span><span>3,980.00</span></p></div></div>
-      <div class="win room"><header aria-hidden="true"><i></i><i></i><i></i><span>#wedding</span></header><div class="talkers"><p><b>Noor</b>How many cakes are coming?</p><p class="late"><b>You</b>It’s 40 swans. The invoice agrees.</p><p class="later"><b>Noor</b>Forty.</p></div><div class="write"><span></span></div></div>
-      <div class="fri"><b>Fri</b><span>40 swans to the hotel<small>Added to your plan</small></span></div>
+      `${FOLDERS.map((f, i) => `<div class="folder" data-f="${i}"><em>${i ? "" : `<img src="${MEDIA}day/p2.webp" alt="" draggable="false">`}</em><i></i><b>${f}</b><small></small></div>`).join("")}${FILES.map(([n, , k]) => `<div class="file"><i class="${k}">${paper(k)}</i><b>${n}</b></div>`).join("")}
+      <div class="win pdf"><header aria-hidden="true"><i></i><i></i><i></i><span class="roll"><span>scan_0047</span></span></header><div class="lease"><h4>Lease agreement</h4><p><span>Flat 4B, Marine Lines</span></p><p><span>From</span><span>1 April</span></p><p><span>Rent, monthly</span><span>42,000</span></p><p class="signed"><svg viewBox="0 0 150 44" width="150" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32c9-22 17-28 19-20 2 9-13 24-8 24 6 0 11-21 17-20 4 1-4 15 1 15s8-12 13-12-2 12 3 12 9-20 15-27c4-4 6 1 2 8-5 9-12 19-8 21 7 2 13-14 19-14 4 0-3 12 2 12 7 0 14-9 26-9"/></svg></p></div></div>
+      <div class="win room"><header aria-hidden="true"><i></i><i></i><i></i><span>Meera</span></header><div class="talkers"><p><b>Meera</b>Do you still have the lease?</p><p class="late"><b>You</b>Here it is. Page two is the fun one.<u>Lease, Flat 4B</u></p><p class="later"><b>Meera</b>You named it properly. Who are you?</p></div><div class="write"><span></span></div></div>
+      <div class="fri"><b>Fri</b><span>Sign the new lease<small>Added to your plan</small></span></div>
       <div class="yes"><p></p><div class="keys"><button type="button" class="pri" data-yes>Do it</button><button type="button" data-no>Not now</button></div></div>`,
     ),
     caps = Object.assign(el("div", "caps"), { role: "status" }),
     todo = el("ol", "todo", SAY.map((t, i) => `<li><button type="button" data-say="${i}"><i>${TICK}</i>${t}</button></li>`).join("")),
-    bird = Object.assign(el("img", "bird"), { src: `${MEDIA}things/rooster.webp`, alt: "" }),
     cap = captions(caps),
     list = $$("[data-say]", todo),
     folders = $$(".folder", root),
@@ -78,7 +75,6 @@ export function deskTop(hop, middle) {
     path = null,
     trail = [],
     answer = null,
-    birdT = -1,
     count = [0, 0, 0];
   const rnd = (i, n) => {
       const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5;
@@ -157,12 +153,11 @@ export function deskTop(hop, middle) {
       f.vx = f.vy = f.vs = 0;
     }
     pdf.classList.toggle("on", n === 2 || n === 3);
-    roll.innerHTML = `<span>${n > 2 ? "Cake invoice, 40 swans" : "scan_0047"}</span>`;
+    roll.innerHTML = `<span>${n > 2 ? "Lease, Flat 4B" : "scan_0047"}</span>`;
     room.className = "win room";
     write.textContent = "";
     fri.classList.remove("on");
     yes.classList.remove("on");
-    birdT = -1;
     path = null;
     go("edge");
   }
@@ -288,10 +283,10 @@ export function deskTop(hop, middle) {
       say("x0", "Here. It was called scan_0047.");
       await wait(2.1);
     } else if (n === 2) {
-      if (!(await ask("I’ll rename scan_0047 to Cake invoice, 40 swans.", "low", mine))) return no();
+      if (!(await ask("I’ll rename scan_0047 to Lease, Flat 4B.", "low", mine))) return no();
       if (!ok()) return;
       go("pdf", over(pdf, 0.9));
-      roll.innerHTML = "<span class='up'>scan_0047</span><span class='in'>Cake invoice, 40 swans</span>";
+      roll.innerHTML = "<span class='up'>scan_0047</span><span class='in'>Lease, Flat 4B</span>";
       await wait(0.5);
       if (!ok()) return;
       say("x0", "Now it has a name.");
@@ -302,7 +297,7 @@ export function deskTop(hop, middle) {
       await wait(0.35);
       if (!ok()) return;
       room.classList.add("on");
-      const text = "It’s 40 swans. The invoice agrees.";
+      const text = "Here it is. Page two is the fun one.";
       go("type", () => {
         const a = over(write.parentNode, 0, lay.x0s * 0.82)();
         return [a[0] + 58 * lay.z + write.offsetWidth, a[1] - 16 * lay.z, a[2]];
@@ -313,7 +308,7 @@ export function deskTop(hop, middle) {
         write.textContent = text.slice(0, i);
         if (!calm) await T.wait(0.028);
       }
-      if (!(await ask("Send this to #wedding?", "low", mine))) return no();
+      if (!(await ask("Send this to Meera?", "low", mine))) return no();
       if (!ok()) return;
       write.textContent = "";
       room.classList.add("sent");
@@ -342,16 +337,16 @@ export function deskTop(hop, middle) {
       say("x0", "Anything else?");
       await wait(1.5);
       if (!ok()) return;
-      say("you", bars + "No. Lunch.");
-      await wait(1.7);
+      say("you", bars + "No. Coffee time.");
+      await wait(2.6);
       if (!ok() || calm) return;
-      /* and then the rooster comes through, so there is something to tidy again */
-      cap.clear();
-      birdT = 0;
-      await T.wait(2.2);
+      /* and a few days later there is something to tidy again */
+      cap.say("later", "Three days later.", " ");
+      await T.wait(0.9);
       if (!ok()) return;
-      say("goat", "Cock-a-doodle-doo.", "Gerald");
-      await wait(1.7);
+      folders.forEach((f) => f.classList.remove("on"));
+      drop();
+      await wait(1.9);
       if (!ok()) return;
       round++;
       return play(0, ++run);
@@ -361,6 +356,18 @@ export function deskTop(hop, middle) {
       list[n].classList.add("did");
       play(n + 1, ++run);
     }
+  }
+  /* the files come down one by one, wherever they like */
+  function drop() {
+    count = [0, 0, 0];
+    tally();
+    F.forEach((f) => {
+      f.mode = "home";
+      [f.x, f.y, f.r] = home(f);
+      f.s = 0;
+      f.vs = f.vx = f.vy = 0;
+      f.hold = 0.12 + f.i * 0.022;
+    });
   }
   function no() {
     yes.classList.remove("on");
@@ -486,36 +493,11 @@ export function deskTop(hop, middle) {
         if (t !== "off") f.el.style.transform = t;
       }
     }
-    /* Gerald, straight through the middle: whatever he passes flies back out */
-    if (birdT >= 0) {
-      birdT += dt;
-      const u = birdT / 1.9,
-        c = middle(),
-        x = (1 - u) * (lay.w / 2 + 170) + u * (-lay.w / 2 - 190),
-        y = lay.h * 0.2 - Math.abs(Math.sin(birdT * 11)) * 30;
-      bird.style.transform = `translate(${(c[0] + x - 70).toFixed(1)}px,${(c[1] + y - 70).toFixed(1)}px) rotate(${(Math.sin(birdT * 22) * 9).toFixed(1)}deg)`;
-      bird.classList.toggle("on", u < 1);
-      if (u > 0.2) folders.forEach((f) => f.classList.remove("on"));
-      for (const f of F)
-        if (f.mode === "in" && u > 0.12 + f.i * 0.02) {
-          const [a, b] = P0(f.x, f.y);
-          f.mode = "home";
-          f.vx = (x - a) * 5 + rnd(f.i, 7) * 1400;
-          f.vy = -500 + rnd(f.i, 8) * 1100;
-          f.vs = 6;
-          if (count[0]) {
-            count = [0, 0, 0];
-            tally();
-          }
-        }
-      if (u > 1.3) birdT = -1;
-    }
   }
   return {
-    /* what the day puts on the screen, beside it, and across it */
+    /* what the day puts on the screen, and beside it */
     on: [root, caps],
     todo,
-    bird,
     /* the files drop in one by one, then the first command is said; coming back up the page, it starts from the last one */
     start(n = 0) {
       T.drop();
@@ -544,8 +526,6 @@ export function deskTop(hop, middle) {
     stop() {
       T.drop();
       run++;
-      birdT = -1;
-      bird.classList.remove("on");
     },
     tick(dt) {
       fit();
