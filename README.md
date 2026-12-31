@@ -38,7 +38,7 @@ swipe or one arrow key goes to the next whole screen.
   cinema: a day put in order, three songs (scroll, or press one to hear it), a desktop that gets tidied, a slow line of code,
   the phone from the kitchen worked on the computer, a film, and a talk at night, where X0 fills the screen like a friend on a call. What goes on in each spills out behind the
   screen, and the page turns black for the evening. It stops and asks before anything that matters, and nothing makes a sound
-  until somebody asks for it. The songs and the film are samples made for the site (`media/day/`), not recordings of X0's own work.
+  until somebody asks for it. The songs, the film and the two voices of the talk are samples made for the site (`media/day/`), not recordings of X0's own work.
 
 The header and the foot lead to both, and to the backend's pages. The credits are in the foot.
 

@@ -50,7 +50,7 @@ js/                     one ES module for each part (no build step; the CSP allo
     day.js              plays it: the one screen that turns from phone to computer to cinema, X0 on its edge, the scroll
     song.js             the songs at half past eight: the player, the covers drawn from the music, the words on the beat
     film.js             the film at seven: three drawings, then the clip
-    night.js            the talk at twenty to twelve: X0 fills the screen, its look at each line (`LOOK`), the threads of the voice
+    night.js            the talk at twenty to twelve: X0 fills the screen, its look at each line (`LOOK`), the threads of the voice, and the recording that leads it all once somebody taps for sound
     spill.js            what goes on behind the screen: notes, strings, rain, a voice (one canvas)
     desk.js             ten past ten in the day: the desktop X0 tidies, what you say to it, the cards that wait for a yes;
                         one stop of the scroll for each thing said (`follow` in day.js keeps the page and the clip together)
@@ -65,7 +65,7 @@ media/home/             the pen's clip and its first frame, the face beside the 
 media/town/             the town, made by scripts/town: the whole street at five hours (`wide-*`; `wide-flash` is the night lit by a firework), two close-ups for each stop (`cake-1`, `cake-2`, ...), nine of them also as a short clip (`*.mp4`), and
                         `wall.webp`, the desktop's wallpaper
 media/day/              the day's sounds and pictures, all made for this site: three songs (mp3) and how loud each band of them is (json),
-                        the film (film.mp4), its drawings and stills, the photos on the desktop
+                        the film (film.mp4), its drawings and stills, the photos on the desktop; the talk at night (talk.mp3) and when each word of it is said (talk.json)
 media/faces/            X0 in each of its colours
 media/fonts/            the typeface (Geist)
 scripts/pages.mjs       writes day.html, the early-fetch list in index.html and pages.xml (`--check` in CI)
@@ -73,6 +73,7 @@ scripts/town/           the town itself, a set built and lit in Blender (Python)
                         cars, the table; town.py the street, the hours, the cameras; look.py the look of the photographs; export.py writes media/town/
                         final.sh draws the pictures, clips.sh the close-ups that move (clips.py the motion, comp.py lays it on the still ground)
 scripts/film/           the rickshaw film, the same way: scene.py the street, the rain, the three shots; grade.py its look; stills.py the drawings and photos
+scripts/talk/           the talk, said out loud: say.py makes the takes of each line, mix.py cuts the ones that were kept into media/day/talk.mp3 and talk.json
 scripts/gen-web-icons.py  the app icon in every size, from the brand's master picture
 api/                    the serverless functions Vercel ran (unused on the VPS: the API serves both routes; to delete once the move is settled)
   _meta.js              shared Meta pixel / Conversions API helpers (reads the dataset id and token from Vercel env)
@@ -101,7 +102,7 @@ README.md               how the pages behave, what to run after a change, how pu
 |---|---|
 | How large anything is, on any window | `--u` and `--s` at the top of `css/site.css`; the screen of the day: `SHAPE` and `room()` in `js/pages/day.js` |
 | What changes on a window that stands upright (only where the words are) | the last `@media (max-aspect-ratio: 1/1)` in `css/site.css`; `tall` in `js/common.js` |
-| What X0 and you say at night, and X0's look meanwhile | `talk` in `js/pages/scenes.js`; `LOOK` in `js/pages/night.js` |
+| What X0 and you say at night, and X0's look meanwhile | `talk` in `js/pages/scenes.js`; `LOOK` in `js/pages/night.js`; other words need a new recording: `scripts/talk/` |
 | The block on the home page | `js/pages/home.js`, `.opening`, `.block` in `css/site.css`; its words in `js/pages/places.js` (`DAY`) |
 | The story: what you say, what X0 answers | `js/pages/town.js` (`STORY`), `.said`, `#sorted` in `css/site.css` |
 | The contact form (`/#contact`), and where a message goes | `js/pages/contact.js` (`FORM`, a form of Xooteq Mail's; the inbox it lands in is set in its dashboard), `.tribe`, `.letter` in `css/site.css`; the CSP's `connect-src` in `vercel.json` names its host |

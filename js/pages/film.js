@@ -32,6 +32,7 @@ export function film(hop) {
   });
   return {
     root,
+    on: () => !v.muted,
     light: () => (live ? wee : null),
     async start(quick) {
       const mine = ++run,

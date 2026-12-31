@@ -101,7 +101,7 @@ export function dayFlow(root, onHop, still) {
     desk = deskTop(onHop),
     song = songs(onHop),
     movie = film(onHop),
-    late = night(DAY.find((d) => d.talk).talk, onHop),
+    late = night(DAY.find((d) => d.talk).talk, onHop, () => aloud),
     behind = $(".spill", root),
     backdrop = { w: 0, x: 0 },
     back = spill(behind, { box: () => box, left: () => backdrop.x, level: song.level, wave: late.wave, light: movie.light });
@@ -461,6 +461,11 @@ export function dayFlow(root, onHop, still) {
     await T.wait(D.press[0] - t);
     if (ok()) point(D.press[1], ok);
   }
+  /* whoever turned the sound on, or off, wants the talk at the end that way too */
+  let aloud = false;
+  root.addEventListener("click", (e) => {
+    if (e.target.closest(".hush, .snd, .bar button, .talk")) aloud = song.on() || movie.on() || late.on();
+  });
   /* whatever was playing stops when its moment has gone */
   function leave() {
     const D = DAY[step];
@@ -570,6 +575,6 @@ export function dayFlow(root, onHop, still) {
       stand(dt);
       back.tick(dt, tall.matches);
     },
-    now: () => ({ m, c, box: G, x0: X.now(), sound: song.on() }),
+    now: () => ({ m, c, box: G, x0: X.now(), sound: song.on() || movie.on() || late.on() }),
   };
 }

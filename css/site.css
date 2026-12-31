@@ -1738,9 +1738,26 @@ p {
   -webkit-mask-image: linear-gradient(90deg, #000, transparent 32% 68%, #000);
   mask-image: linear-gradient(90deg, #000, transparent 32% 68%, #000);
 }
+.talk {
+  cursor: pointer;
+}
+.talk .hush {
+  inset: auto auto 16px 50%;
+  translate: -50%;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 16px;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.talk .hush.on {
+  background: none;
+  color: #a3a3a8;
+}
 .lines {
   position: absolute;
-  inset: 228px 30px 18px;
+  inset: 226px 30px 62px;
   text-align: center;
 }
 .lines p {
