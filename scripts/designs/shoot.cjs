@@ -20,13 +20,15 @@ const css = `${face("Geist", "../geist", "100 900")}${face("Instr", "instrument-
         ? path.join(ROOT, "media/fonts/geist.woff2")
         : p.startsWith("/fonts/")
           ? path.join(fonts, p.slice(7))
-          : p.startsWith("/media/")
-            ? path.join(ROOT, p)
-            : null;
+          : p === "/asleep.webp"
+            ? path.join(__dirname, p)
+            : p.startsWith("/media/")
+              ? path.join(ROOT, p)
+              : null;
     if (!f) return r.fulfill({ body: "<!DOCTYPE html><style>" + css + "</style><body></body>", contentType: "text/html" });
     fs.existsSync(f) ? r.fulfill({ path: f }) : (console.log("missing", p), r.abort());
   });
-  const list = DESIGNS.filter(([n]) => !only.length || only.includes(n));
+  const list = DESIGNS.filter(([n, , , inner]) => inner && (!only.length || only.includes(n)));
   await Promise.all(
     [0, 1, 2, 3].map(async (k) => {
       const g = await c.newPage();

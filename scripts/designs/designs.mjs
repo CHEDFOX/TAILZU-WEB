@@ -1,5 +1,6 @@
 // Every sample design on the product pages: posters, logos, sites, covers, cards, slides, screens. Drawn here, photographed by shoot.cjs.
 // [name, width, height, what is in it]. Black, white and grey, and one idea each.
+import { DAYS } from "./day.mjs";
 import { TILES, TONES } from "./tiles.mjs";
 
 const M = "/media/";
@@ -162,20 +163,22 @@ export const DESIGNS = [
   ["poster-raga", 920, 1150, raga()],
   ["poster-riya", 920, 1150, riya()],
   ["poster-dadi", 920, 1150, dadi()],
-  [
-    "story-sale",
-    720,
-    1280,
-    photoPoster("goods/lamps.webp", "Diwali<br>sale", "Saturday<br>10 to 9", "20% off").replace("font-size:190px", "font-size:150px").replace("font-size:120px", "font-size:90px"),
-  ],
-  [
-    "banner-sale",
-    1600,
-    900,
-    photoPoster("goods/lamps.webp", "Diwali sale", "Saturday, 10 to 9", "20% off", "50% 78%")
-      .replace("font-size:190px", "font-size:230px")
-      .replace("font-size:120px", "font-size:160px"),
-  ],
+  ...["Saturday", "Sunday"].flatMap((d, i) => [
+    [
+      ["story-sale", "story-sunday"][i],
+      720,
+      1280,
+      photoPoster("goods/lamps.webp", "Diwali<br>sale", `${d}<br>10 to 9`, "20% off").replace("font-size:190px", "font-size:150px").replace("font-size:120px", "font-size:90px"),
+    ],
+    [
+      ["banner-sale", "banner-sunday"][i],
+      1600,
+      900,
+      photoPoster("goods/lamps.webp", "Diwali sale", `${d}, 10 to 9`, "20% off", "50% 78%")
+        .replace("font-size:190px", "font-size:230px")
+        .replace("font-size:120px", "font-size:160px"),
+    ],
+  ]),
 
   ["logo-kaapi", 600, 600, logo(0, MARK.kaapi, "Kaapi", "rozha", 92)],
   ["logo-phool", 600, 600, logo(1, MARK.phool, "Phool", "serif", 100)],
@@ -645,4 +648,8 @@ export const DESIGNS = [
   ],
   ...TONES.map((d, i) => [`tone-${i + 1}`, 800, 1000, d]),
   ...Object.entries(TILES).map(([n, f]) => [n, 1000, 1000, f()]),
+  ...Object.entries(DAYS).map(([n, f]) => [`day-${n}`, 1160, 1000, f()]),
+  // these two come from the studio (scripts/toys/scenes.py), already photographed
+  ["day-table", 1160, 967, null],
+  ["day-clean", 1160, 967, null],
 ];

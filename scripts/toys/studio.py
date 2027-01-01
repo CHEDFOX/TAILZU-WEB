@@ -256,7 +256,7 @@ def _fit(high, side, W, H, mm, room):
     """stand back until everything is in the picture, and in the middle of it"""
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); P = []
     for q in C.objects:
-        if q.type not in ('MESH', 'CURVE', 'FONT'): continue
+        if q.type not in ('MESH', 'CURVE', 'FONT') or q.get('far'): continue  # far: what may run out of the picture
         e = q.evaluated_get(dg); m = e.to_mesh(); v = m.vertices; P += [e.matrix_world @ v[i].co for i in range(0, len(v), max(1, len(v) // 400))]; e.to_mesh_clear()
     a, e = math.radians(side), math.radians(high); back = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
     right = Vector((math.cos(a), math.sin(a), 0)); up = right.cross(-back); L = Vector((0, 0, 1.4)); d = 17

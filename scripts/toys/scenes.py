@@ -531,8 +531,37 @@ def m_frog():
 
 
 # ---- pictures for the page about 3D, and the one about pictures
+def _lamp():
+    arch = [(.55, 0, z / 10) for z in range(1, 25, 3)] + [(-.05 + .6 * cos(q), 0, 2.45 + .6 * sin(q)) for q in range(0, 181, 15)] + [(-.65, 0, 2.3)]
+    shade = turned([(.16, .62), (.34, .6), (.62, .47), (.86, .25), (1.0, 0), (.97, 0), (.83, .23), (.6, .44), (.33, .57), (.16, .59)], mat('shade', .012, .1, 1), soft=8)
+    return [can(1.0, .13, steel(), bev=.05), can(.11, .1, steel(), (.55, 0, .12), bev=.03), tube(arch, .052, steel()), can(.19, .34, steel(), (-.65, 0, 2.06), bev=.05), group(shade, at=(-.65, 0, 1.52)), ball(.23, glow(), (-.65, 0, 1.72))]
+
+
 def m_lamp():
-    can(1.0, .14, steel(), bev=.05); tube([(.5, 0, .1), (.55, 0, 1.6), (.3, 0, 2.7), (-.55, 0, 3.0)], .055, steel()); group(turned([(.3, .55), (.6, .42), (.95, .12), (1.02, 0), (.98, 0), (.9, .12), (.56, .38), (.28, .5)], mat('shade', .25, .05, trans=.9)), can(.2, .3, steel(), (0, 0, .5), bev=.04), ball(.24, glow(), (0, 0, .2)), at=(-.6, 0, 2.3), rot=(0, -12, 0))
+    _lamp(); V.update(side=-8, high=11)
+
+
+def asleep():
+    x0((0, 0, .7), turn=-10, nod=10, tilt=-9, k=1, hue='ochre', sleep=True)
+
+
+# ---- the morning of the day page: the lamp among everything else on the table, and the lamp alone; both from the same spot
+def day_clean():
+    _lamp(); V.update(side=-8, high=11, room=.58)
+
+
+def day_table():
+    was = set(C.objects); wood = mat('table', .10, .45, .3); wall = mat('wall', .30, .95)
+    box(16, 7, .3, wood, (0, .6, -.16), bev=.03); [box(16, .012, .01, mat('gap', .01, .9), (0, y, -.008), bev=0) for y in (-2.1, -1.2, -.2, 1.0, 2.2)]; box(40, .2, 20, wall, (0, 4.3, 4), bev=0)
+    for i, (x, y, z, c, r) in enumerate(((1.9, 1.35, .34, dark, 5), (1.75, 1.2, .26, paper, -7), (1.7, 1.15, .3, light, 9), (1.45, 1.05, .22, black, -3))): h = sum((.34, .26, .3, .22)[:i]); box(x, y, z, c(), (2.55, .9, h + z / 2), (0, 0, r), bev=.03); box(x - .06, y - .03, z - .07, paper(), (2.57, .87, h + z / 2), (0, 0, r), bev=.01)
+    group(turned([(.0001, 0), (.3, 0), (.36, .1), (.38, .72), (.34, .72), (.32, .14), (.0001, .1)], white(), soft=4), can(.33, .02, mat('tea', .05, .2, 1), (0, 0, .6), bev=.005), ring(.19, .05, white(), (.44, 0, .38), (90, 0, 0)), at=(2.15, -.75, 0), rot=(0, 0, -30), k=1.15)
+    group(box(1.7, 1.3, 1.25, light(), (0, 0, .63), bev=.02), flat([(-.85, -.3), (.85, -.3), (.85, .3), (-.85, .3)], .03, paper(), (0, -.95, 1.2), (28, 0, 0), bev=.005), box(.24, 1.32, 1.27, paper(), (0, 0, .635), bev=.01), words('LAMPS', .34, black(), (-.02, -.66, .5), d=.004, bev=0), at=(-2.75, 1.1, 0), rot=(0, 0, 16))
+    tube([(-2.0, -1.5, .05), (-1.6, -1.1, .05), (-2.2, -.7, .05), (-3.0, -.9, .05), (-3.1, -1.5, .05), (-2.5, -1.9, .06), (-1.8, -1.6, .1), (-1.9, -1.0, .1), (-2.7, -.6, .08), (-3.4, -1.2, .05), (-4.6, -1.0, .05)], .04, black())
+    group(ring(.3, .12, paper(), (0, 0, .1), k=(1, 1, 1.5)), ring(.24, .05, dark(), (0, 0, .1)), at=(1.45, -1.75, 0))
+    group(ball(.42, paper(), (0, 0, .4), (1.2, .95, .85)), ball(.29, paper(), (-.3, 0, .85)), turned([(.0001, .2), (.12, 0)], dark(), (-.56, 0, .82), (0, -90, 0)), ball(.035, black(), (-.42, -.2, .94)), ball(.24, paper(), (.42, 0, .52), (1, .7, .7), (0, -30, 0)), at=(3.35, -1.2, 0), rot=(0, 0, 22))
+    for i, r in enumerate((14, -9)): slab(1.1, 1.5, .012, white(), (-1.0 - i * .25, -1.75 + i * .2, .012 + i * .014), (0, 0, r), r=.01, bev=.002)
+    for o in set(C.objects) - was: o['far'] = 1
+    day_clean()
 
 
 def m_title():

@@ -2,7 +2,7 @@
 import { hush } from "./play.js";
 
 const lines = [...document.querySelectorAll(".hours button")],
-  pics = [...document.querySelectorAll(".day .in")],
+  pics = [...document.querySelectorAll(".hour")],
   calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let at = 0,
   timer = 0;
@@ -21,6 +21,6 @@ lines.forEach((b, i) =>
   }),
 );
 if (lines.length && !calm) {
-  timer = setInterval(() => document.hidden || show((at + 1) % lines.length), 4200);
+  timer = setInterval(() => document.hidden || show((at + 1) % lines.length), 4800);
   for (const e of ["pointerdown", "keydown", "focusin"]) document.querySelector(".day").addEventListener(e, still);
 }

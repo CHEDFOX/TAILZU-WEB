@@ -1,17 +1,31 @@
 /* The products, the list of them, and the day: plain pages on a grid of 8 points (--g), in the four sizes of css/site.css.
-   Three columns of 42 with 3 between, 132 in all. Pictures stand on a ground of points, one every 16. */
+   Three columns of 42 with 3 between, 132 in all. */
 .page {
   width: min(100vw - var(--edge) * 2, var(--g) * 132);
   margin: 0 auto;
-  padding: calc(var(--bar) + var(--g) * 6) 0 calc(var(--g) * 12);
-}
-.page h1 {
-  max-width: 20em;
+  padding: calc(var(--bar) + var(--g) * 3) 0 calc(var(--g) * 12);
 }
 .page h2 {
   font-size: var(--t3);
   line-height: calc(var(--g) * 3);
   letter-spacing: -0.015em;
+}
+/* what it is on the left, its picture on the right */
+.head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: calc(var(--g) * 3);
+}
+.toy {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.head .toy {
+  width: calc(var(--g) * 54);
+  justify-self: center;
+  margin: calc(var(--g) * -2) 0 calc(var(--g) * 1);
 }
 .where {
   display: flex;
@@ -30,7 +44,7 @@
   color: var(--ink);
 }
 .lead {
-  max-width: calc(var(--g) * 72);
+  max-width: calc(var(--g) * 54);
   margin-top: calc(var(--g) * 2);
   font-size: var(--t3);
   color: var(--mute);
@@ -41,37 +55,261 @@
 
 /* ---- pictures ---- */
 .pic {
-  --ground: #f4f4f5;
-  --point: #d9d9dd;
-  --in: 30;
   position: relative;
   display: grid;
   place-items: center;
   min-width: 0;
   overflow: hidden;
   border-radius: calc(var(--g) * 2);
-  background: radial-gradient(circle at center, var(--point) calc(var(--px) * 0.9), transparent calc(var(--px) * 1.1)) center / calc(var(--g) * 2) calc(var(--g) * 2) var(--ground);
-}
-.pic.black {
-  --ground: #0b0b0c;
-  --point: #333338;
-}
-.hero {
-  --in: 48;
-  height: calc(var(--g) * 60);
-  margin-top: calc(var(--g) * 6);
-}
-.hero.wide {
-  --in: 80;
+  background: #f4f4f5;
 }
 .in {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--g) * 2);
-  width: min(100% - var(--g) * 6, var(--g) * var(--in));
-  font-size: var(--t2);
-  line-height: calc(var(--g) * 3);
+  width: min(100% - var(--g) * 6, var(--g) * 48);
 }
+
+/* ---- how it goes: what you say, what X0 does, what you get, one leading into the next ---- */
+.page {
+  /* a tile is a square, as wide as a third of the page */
+  --tile: min(var(--g) * 42, (100vw - var(--g) * 14) / 3);
+  /* a 42nd of it: what stands in a tile grows and shrinks with it */
+  --u: calc(var(--tile) / 42);
+}
+.flow,
+.made,
+.know {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--g) * 3);
+}
+.flow > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--g);
+  min-width: 0;
+}
+.flow .pic {
+  min-height: var(--tile);
+  padding: calc(var(--g) * 3) 0;
+}
+.flow h2 {
+  font-size: var(--t1);
+  line-height: calc(var(--g) * 2);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--mute);
+}
+/* the thread between two of them */
+.flow > div + div {
+  position: relative;
+}
+.flow > div + div::before {
+  content: "";
+  position: absolute;
+  top: calc(50% + var(--g) * 1.5);
+  right: 100%;
+  width: calc(var(--g) * 3);
+  height: 1px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+.said {
+  background: var(--ink);
+  color: #fff;
+}
+.said p {
+  width: calc(100% - var(--g) * 6);
+  max-width: calc(var(--g) * 48);
+  font-size: var(--t3);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.does ol {
+  display: grid;
+  gap: calc(var(--g) * 2);
+  width: calc(100% - var(--g) * 6);
+  max-width: calc(var(--g) * 48);
+}
+.does li {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--g) * 3) minmax(0, 1fr);
+}
+.does li::before {
+  content: "";
+  align-self: start;
+  width: var(--g);
+  height: var(--g);
+  margin-top: var(--g);
+  border-radius: 2px;
+  background: var(--ink);
+}
+.does li + li::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--g) * 0.5 - 0.5px);
+  bottom: calc(100% - var(--g));
+  width: 1px;
+  height: calc(var(--g) * 4);
+  background: #c9c9ce;
+  z-index: 0;
+}
+.does li::before {
+  z-index: 1;
+}
+.gets .in {
+  width: min(100% - var(--g) * 4, var(--g) * 48);
+  gap: var(--g);
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(var(--g));
+  }
+}
+@keyframes reach {
+  from {
+    transform: scaleX(0);
+  }
+}
+.said p,
+.does li,
+.gets .in {
+  animation: come 0.5s 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.flow > div + div::before {
+  animation: reach 0.35s 0.9s ease-out both;
+}
+.does li {
+  animation-delay: calc(1.2s + 0.45s * var(--i, 0));
+}
+.does li:nth-child(2) {
+  --i: 1;
+}
+.does li:nth-child(3) {
+  --i: 2;
+}
+.does li:nth-child(4) {
+  --i: 3;
+}
+.flow > div + div + div::before {
+  animation-delay: 3.1s;
+}
+.gets .in {
+  animation-delay: 3.4s;
+}
+.wait *,
+.wait *::before {
+  animation-play-state: paused !important;
+}
+
+/* ---- what it can make, each under the words that asked for it ---- */
+.made {
+  row-gap: calc(var(--g) * 5);
+  margin-top: calc(var(--g) * 10);
+}
+.made > figure {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 0;
+}
+.made .pic {
+  min-height: var(--tile);
+  padding: calc(var(--g) * 2) 0;
+}
+.made > figure > figcaption {
+  margin-top: calc(var(--g) * 2);
+}
+.made > figure > figcaption b {
+  display: block;
+  font-weight: 600;
+}
+.made > figure > figcaption span:not(.asis) {
+  display: block;
+  color: var(--mute);
+}
+.sample {
+  margin-top: calc(var(--g) * 3);
+  font-size: var(--t1);
+  line-height: calc(var(--g) * 2);
+  color: var(--mute);
+}
+.know {
+  margin-top: calc(var(--g) * 10);
+}
+.know dt {
+  font-weight: 600;
+}
+.know dd {
+  max-width: calc(var(--g) * 40);
+  color: var(--mute);
+  text-wrap: pretty;
+}
+.know a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- pages as their pictures ---- */
+.near {
+  margin-top: calc(var(--g) * 10);
+}
+.near h2 {
+  margin-bottom: calc(var(--g) * 2);
+}
+.things {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(var(--g) * 4) calc(var(--g) * 3);
+}
+.things a {
+  display: block;
+  text-align: center;
+}
+.things b {
+  display: block;
+  font-weight: 400;
+}
+.things .toy {
+  transition: transform 0.4s var(--spring);
+}
+.things a:hover .toy {
+  transform: scale(1.06);
+}
+.things a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--g) calc(var(--g) * 3);
+  margin-top: calc(var(--g) * 3);
+}
+.jump a {
+  color: var(--mute);
+}
+.jump a:hover {
+  color: var(--ink);
+}
+.cat {
+  display: grid;
+  grid-template-columns: calc(var(--g) * 20) minmax(0, 1fr);
+  gap: calc(var(--g) * 3);
+  margin-top: calc(var(--g) * 5);
+  padding-top: calc(var(--g) * 3);
+  border-top: 1px solid #dcdce0;
+  scroll-margin-top: var(--bar);
+}
+.cat .things {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* ---- the pieces: what is said, a card, a window, a terminal ---- */
 .you,
 .x0 {
   justify-self: end;
@@ -85,9 +323,6 @@
   justify-self: start;
   background: #fff;
   color: var(--ink);
-}
-.black .you {
-  background: #2a2a2e;
 }
 .card {
   position: relative;
@@ -121,9 +356,17 @@
   gap: calc(var(--g) * 2);
   padding: calc(var(--g) * 0.5) 0;
 }
+/* the short side stays on one line; a long one goes on under itself */
 .rows .r {
-  flex: none;
+  flex: 0 1 auto;
+  text-align: right;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
+}
+.rows li > :first-child:not(:only-child) {
+  flex: none;
+  max-width: 60%;
 }
 /* open, then filled: the town's small blocks */
 .todo li {
@@ -202,41 +445,6 @@
   background: var(--ink);
   color: #fff;
 }
-.black .tags span {
-  background: #1d1d20;
-  color: #fff;
-}
-.black .tags .on {
-  background: #fff;
-  color: var(--ink);
-}
-.keyrow {
-  flex-wrap: nowrap;
-  gap: calc(var(--g) * 0.5);
-}
-.keyrow span {
-  flex: 1;
-  padding: calc(var(--g) * 1) 0;
-  border-radius: var(--g);
-  text-align: center;
-  text-transform: none;
-}
-.hush {
-  opacity: 0.35;
-}
-kbd {
-  display: inline-grid;
-  place-items: center;
-  justify-self: center;
-  height: calc(var(--g) * 6);
-  padding: 0 calc(var(--g) * 3);
-  border-radius: var(--g);
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 calc(var(--g) * 0.5) 0 #d0d0d5;
-  font: inherit;
-  font-weight: 600;
-}
 .code,
 .term {
   padding: calc(var(--g) * 2) 0;
@@ -276,9 +484,6 @@ pre .cut {
 }
 .term .d {
   color: #a8a8ae;
-}
-.black .term {
-  background: #18181b;
 }
 .term pre,
 .code pre {
@@ -337,13 +542,6 @@ tr > :last-child:not(:first-child) {
 .ph.wide {
   aspect-ratio: 16 / 9;
 }
-.ph.film,
-.clip {
-  aspect-ratio: 1280 / 536;
-}
-.ph.tall {
-  aspect-ratio: 4 / 5;
-}
 .ph.slim {
   aspect-ratio: 9 / 16;
 }
@@ -353,57 +551,150 @@ tr > :last-child:not(:first-child) {
 .ph.light {
   background: #fff;
 }
-.ph.plain {
-  background: none;
-}
-/* only the thing itself: its table has gone */
-.ph.plain img {
-  mix-blend-mode: multiply;
-}
 .grey img {
   filter: grayscale(1);
 }
-figcaption {
+/* words on a picture stand on a shade of their own, so they can be read on a bright one */
+.ph figcaption {
   position: absolute;
-  inset: auto calc(var(--g) * 2) calc(var(--g) * 2);
+  inset: auto 0 0;
+  padding: calc(var(--g) * 9) calc(var(--g) * 2) calc(var(--g) * 3);
+  background: linear-gradient(transparent, rgba(11, 11, 12, 0.78));
   color: #fff;
   font-weight: 600;
   text-align: center;
   text-wrap: balance;
 }
-/* a poster: the picture, and its words on black under it */
-.poster {
-  background: var(--ink);
-}
-.poster img {
-  height: auto;
-  aspect-ratio: 16 / 9;
-}
-.strip .poster img {
-  aspect-ratio: 1;
-}
-.poster figcaption {
-  position: static;
-  padding: calc(var(--g) * 2);
-  font-size: var(--t2);
-}
-.hero .poster figcaption {
-  font-size: var(--t3);
-}
-.logo figcaption {
-  inset: auto calc(var(--g) * 1.5) calc(var(--g) * 1.5) auto;
-  padding: calc(var(--g) * 0.5) var(--g);
-  border-radius: var(--g);
-  background: #fff;
-  color: var(--ink);
-}
 .card .card {
   padding: calc(var(--g) * 2);
   background: #f4f4f5;
 }
-.card .chosen .card {
-  background: var(--ink);
-  color: #fff;
+/* one picture that is the whole tile */
+.in:has(> .full:only-child) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.full,
+.full img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: inherit;
+}
+.in:has(> .full:only-child) {
+  border-radius: calc(var(--g) * 2);
+  overflow: hidden;
+}
+.model img {
+  display: block;
+  object-fit: contain;
+}
+
+/* ---- finished designs, standing in their tile ---- */
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.art.full img {
+  height: 100%;
+  object-fit: cover;
+}
+.art {
+  --lift: 0 calc(var(--g) * 1.5) calc(var(--g) * 4) rgba(11, 11, 12, 0.14), 0 1px 3px rgba(11, 11, 12, 0.1);
+  justify-self: center;
+}
+.art:is(.print, .wide, .tall, .big, .site),
+.fan .art {
+  overflow: hidden;
+  border-radius: calc(var(--g) * 0.5);
+  box-shadow: var(--lift);
+}
+.in:has(> .art:only-child) {
+  justify-items: center;
+}
+.art.print {
+  width: calc(var(--u) * 27);
+}
+.art.tall {
+  width: calc(var(--u) * 24);
+}
+.art.big {
+  width: calc(var(--u) * 29);
+}
+.strip .art {
+  width: 100%;
+}
+.art.sq {
+  overflow: hidden;
+  border-radius: var(--g);
+}
+/* these go on under the edge of the tile */
+.pic:has(.in > :is(.phone, .keys):only-child),
+.pic:has(.in > .strip > .screen) {
+  overflow: hidden;
+}
+.in:has(> .phone:only-child),
+.in:has(> .strip > .screen) {
+  align-self: start;
+  padding-top: calc(var(--g) * 4);
+}
+.gets .in:has(> .phone:only-child),
+.gets .in:has(> .strip > .screen) {
+  position: absolute;
+  top: 0;
+}
+.gets .in:has(> .keys) {
+  position: absolute;
+  bottom: 0;
+}
+.art.site {
+  width: 100%;
+}
+.art:is(.phone, .screen) {
+  overflow: hidden;
+  border: calc(var(--g) * 0.75) solid var(--ink);
+  border-radius: calc(var(--g) * 4);
+}
+.art.phone {
+  width: calc(var(--u) * 24);
+}
+.art.screen {
+  border-radius: calc(var(--g) * 3);
+}
+.in:has(> .art.keys) {
+  align-self: end;
+  width: 100%;
+}
+.art.keys {
+  width: 100%;
+  padding: 0;
+}
+/* three, held like cards */
+.fan {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--u) * 32);
+}
+.fan .art {
+  grid-area: 1 / 1;
+  width: calc(var(--u) * 20);
+}
+/* a white edge, as on a printed card, so a dark one shows on a dark one */
+.fan .art {
+  border: calc(var(--px) * 4) solid #fff;
+}
+.fan .art:nth-child(1) {
+  transform: translate(calc(var(--u) * -8), var(--u)) rotate(-8deg);
+}
+.fan .art:nth-child(2) {
+  z-index: 1;
+}
+.fan .art:nth-child(3) {
+  transform: translate(calc(var(--u) * 8), var(--u)) rotate(8deg);
 }
 .strip {
   display: grid;
@@ -430,23 +721,38 @@ figcaption {
   line-height: calc(var(--g) * 2);
 }
 .tune {
-  grid-template-columns: auto minmax(0, 1fr) calc(var(--g) * 16);
+  grid-template-columns: auto minmax(0, 1fr) calc(var(--g) * 10);
   align-items: center;
   gap: calc(var(--g) * 2);
   padding: calc(var(--g) * 1.5) calc(var(--g) * 2);
 }
 .tune button {
+  position: relative;
   display: grid;
   place-items: center;
-  width: calc(var(--g) * 5);
-  height: calc(var(--g) * 5);
-  border-radius: var(--g) var(--g) calc(var(--g) * 2) calc(var(--g) * 2);
+  width: calc(var(--g) * 6);
+  height: calc(var(--g) * 6);
+  overflow: hidden;
+  border-radius: var(--g);
   background: var(--ink);
   color: #fff;
 }
+.tune button img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 .tune button svg {
+  position: relative;
   width: calc(var(--g) * 2);
   fill: currentColor;
+}
+.tune button img + svg {
+  box-sizing: content-box;
+  padding: calc(var(--g) * 0.75);
+  border-radius: 50%;
+  background: var(--ink);
 }
 .tune button .no,
 .tune [aria-pressed="true"] .go {
@@ -478,12 +784,6 @@ figcaption {
 .hum .wave svg:first-child {
   fill: currentColor;
 }
-.black .hum .wave {
-  color: #fff;
-}
-.black .card .hum .wave {
-  color: var(--ink);
-}
 .chart {
   grid-auto-flow: column;
   justify-content: space-between;
@@ -496,245 +796,49 @@ figcaption {
 .chart .on {
   fill: var(--ink);
 }
-.chart svg,
-.draw {
+.chart svg {
   display: block;
   margin: 0 auto;
 }
-.draw {
-  width: 100%;
-  max-height: calc(var(--g) * 30);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* the top of a window, and a ring round the button you asked about */
+.window {
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--g) * 1.5);
+  padding-bottom: calc(var(--g) * 4);
 }
-.black .draw {
-  color: #fff;
-}
-.draw .f {
-  fill: currentColor;
-  stroke: none;
-}
-.draw .g {
-  stroke: #a3a3a8;
-}
-.draw text {
-  fill: currentColor;
-  stroke: none;
-  text-anchor: middle;
-}
-/* X0 looks over the edge of a card, beside the words above it or in a space of its own */
-.lift {
-  position: relative;
-}
-.peek {
-  position: absolute;
-  left: calc(var(--g) * 2);
-  bottom: 100%;
-  width: calc(var(--g) * 16);
-  height: calc(var(--g) * 11);
-  overflow: hidden;
-  pointer-events: none;
-}
-.peek img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-:has(> .peek) {
-  margin-top: calc(var(--g) * 9);
-}
-.you + :has(> .peek) {
-  margin-top: calc(var(--g) * 2);
-}
-.you:has(+ * > .peek) {
-  max-width: calc(100% - var(--g) * 20);
-}
-.hero .peek img,
-.day .on .peek img {
-  animation: up 0.7s 0.8s cubic-bezier(0.2, 1.3, 0.4, 1) both;
-}
-@keyframes up {
-  from {
-    transform: translateY(75%);
-  }
-}
-.hero .in > * {
-  animation: come 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-}
-.hero .in > :nth-child(2) {
-  animation-delay: 0.35s;
-}
-.hero .in > :nth-child(n + 3) {
-  animation-delay: 0.7s;
-}
-@keyframes come {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--g) * 1.5));
-  }
-}
-
-/* a row of an app's buttons, and the ring round the one you asked about */
-.tools {
+.window p {
   display: flex;
   justify-content: space-between;
-  padding: var(--g) 0;
+  font-size: var(--t1);
+  color: var(--mute);
 }
-.ring {
+.window .on {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.window .tools {
+  padding: var(--g) calc(var(--g) * 1.5);
+  border-radius: var(--g);
+  background: #f4f4f5;
+}
+.window b {
+  color: var(--ink);
   outline: calc(var(--px) * 2) solid var(--ink);
   outline-offset: calc(var(--g) * 0.75);
   border-radius: calc(var(--g) * 0.5);
 }
-.crowd {
-  display: flex;
-  justify-content: center;
-  height: calc(var(--g) * 9);
-  margin-bottom: calc(var(--g) * -2);
-  overflow: hidden;
+.window i {
+  height: var(--g);
+  border-radius: 2px;
+  background: #ececef;
 }
-.crowd img {
-  width: calc(var(--g) * 14);
-  height: auto;
-  align-self: flex-start;
-}
-.sample {
-  margin-top: var(--g);
-  font-size: var(--t1);
-  line-height: calc(var(--g) * 2);
-  color: var(--mute);
+.window i:last-child {
+  width: 60%;
 }
 
-/* ---- what people use it for ---- */
-.uses {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--g) * 3);
-  margin-top: calc(var(--g) * 3);
-}
-.uses .pic {
-  height: calc(var(--g) * 34);
-  margin-bottom: calc(var(--g) * 3);
-}
-.uses p {
-  text-wrap: pretty;
-}
-.uses h2 + p {
-  max-width: calc(var(--g) * 40);
-  margin-top: calc(var(--g) * 0.5);
-  color: var(--mute);
-}
-
-/* ---- the words under the pictures: what it is on the left, the rest in two columns ---- */
-.part {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--g) * 3);
-  padding-top: calc(var(--g) * 10);
-  scroll-margin-top: calc(var(--g) * 2);
-}
-.part > :nth-child(2) {
-  grid-column: 2 / -1;
-}
-.say,
-.know,
-.near {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--g) * 2) calc(var(--g) * 3);
-}
-.say li::before {
-  content: "“";
-}
-.say li::after {
-  content: "”";
-}
-.say,
-.how {
-  font-size: var(--t3);
-}
-.how {
-  display: grid;
-  gap: calc(var(--g) * 2);
-  counter-reset: n;
-}
-.how li {
-  display: grid;
-  grid-template-columns: calc(var(--g) * 3) minmax(0, 1fr);
-  counter-increment: n;
-}
-.how li::before {
-  content: counter(n);
-  color: var(--mute);
-}
-.know {
-  gap: calc(var(--g) * 4) calc(var(--g) * 3);
-}
-.know dt {
-  font-weight: 600;
-}
-.know dd {
-  margin-top: calc(var(--g) * 0.5);
-  color: var(--mute);
-}
-.near {
-  gap: calc(var(--g) * 3);
-}
-.near a {
-  display: block;
-}
-.near b {
-  display: block;
-  font-size: var(--t3);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-.near span:not(.asis) {
-  color: var(--mute);
-}
-.near a:hover b {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-
-/* ---- every category, with what it holds: X0 looks over the line it stands behind ---- */
-.cats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--g) * 10) calc(var(--g) * 3);
-  margin-top: calc(var(--g) * 12);
-}
-.cat:has(> .peek) {
-  position: relative;
-  margin: 0;
-  padding-top: calc(var(--g) * 3);
-  border-top: 1px solid var(--ink);
-  scroll-margin-top: calc(var(--bar) + var(--g) * 6);
-}
-.cat .peek {
-  left: auto;
-  right: 0;
-  width: calc(var(--g) * 12);
-  height: calc(var(--g) * 8);
-}
-.cat h2 {
-  margin-bottom: var(--g);
-}
-.cat a {
-  display: block;
-  padding: calc(var(--g) * 0.5) 0;
-  font-size: var(--t2);
-  line-height: calc(var(--g) * 3);
-  color: var(--mute);
-}
-.cat a:hover {
-  color: var(--ink);
-}
-
-/* ---- the day: a few lines on the left, the one that is chosen on the right ---- */
+/* ---- the day: its lines on the left, the one that is chosen on the right, all in one window ---- */
 body:has(.day) {
   display: flex;
   flex-direction: column;
@@ -750,12 +854,14 @@ body:has(.day) {
   min-height: 0;
   padding-bottom: calc(var(--g) * 6);
 }
-.day .pic {
+.day .head {
+  grid-template-columns: minmax(0, 1fr);
+}
+.scenes {
   /* the block on the home page opens into it */
   view-transition-name: stage;
-  --in: 48;
+  display: grid;
   grid-area: 1 / 2 / 3 / 4;
-  height: calc(var(--g) * 66);
 }
 .hours {
   margin: 0 calc(var(--g) * -1.5);
@@ -765,7 +871,7 @@ body:has(.day) {
   grid-template-columns: calc(var(--g) * 6) minmax(0, 1fr);
   align-items: baseline;
   width: 100%;
-  padding: calc(var(--g) * 1.5);
+  padding: calc(var(--g) * 1.25) calc(var(--g) * 1.5);
   border-radius: var(--g);
   text-align: left;
   color: var(--mute);
@@ -781,26 +887,64 @@ body:has(.day) {
 .hours [aria-pressed="true"] span {
   font-weight: 600;
 }
-.day .in {
+.hour {
   grid-area: 1 / 1;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(var(--g));
   transition:
-    opacity 0.3s,
-    transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1),
-    visibility 0s 0.3s;
+    opacity 0.35s,
+    visibility 0s 0.35s;
 }
-.day .in.on {
+.hour.on {
   visibility: visible;
   opacity: 1;
-  transform: none;
-  transition-delay: 0.15s, 0.15s, 0s;
+  transition-delay: 0s;
 }
-.more {
-  justify-self: center;
-  padding: var(--g);
-  font-size: var(--t1);
+.hour .pic {
+  aspect-ratio: 1160 / 1000;
+}
+.hour .tune {
+  position: absolute;
+  bottom: calc(var(--g) * 3);
+  width: calc(var(--g) * 40);
+}
+.wipe img + img {
+  position: absolute;
+  inset: 0;
+  background: #f4f4f5;
+  clip-path: inset(0 0 0 30%);
+}
+.wipe i {
+  position: absolute;
+  inset: 0 auto 0 30%;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.hour.on .wipe img + img {
+  animation: over 1.6s 0.9s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+.hour.on .wipe i {
+  animation: across 1.6s 0.9s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+@keyframes over {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes across {
+  from {
+    left: 100%;
+  }
+}
+.tale {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--g) * 3);
+  padding-top: calc(var(--g) * 2);
+}
+.tale a {
+  flex: none;
   color: var(--mute);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -808,68 +952,102 @@ body:has(.day) {
 
 /* ---- narrower windows: the same things, one under the other ---- */
 @media (max-width: 1000px) {
-  .uses {
-    grid-template-columns: minmax(0, 1fr);
-    gap: calc(var(--g) * 4);
+  .things {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .uses article {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: calc(var(--g) * 4);
-  }
-  .uses .pic {
-    grid-row: 1 / -1;
-    margin: 0;
-  }
-  .uses h2 {
-    grid-row: 2;
+  .cat .things {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .day {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .day .pic {
+  .scenes {
     grid-column: 2 / 3;
+  }
+  .head .toy {
+    width: 100%;
+  }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  .pic .card {
+    padding: calc(var(--g) * 2);
+  }
+  .pic .tune {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: var(--g);
+  }
+  .pic .tune .wave {
+    display: none;
+  }
+  .files {
+    gap: var(--g);
+  }
+  .files i {
+    width: calc(var(--g) * 6);
   }
 }
 @media (max-width: 720px) {
+  /* a tile with only a small card in it is as high as the card */
+  .made .pic:not(:has(.art, .ph, .model, .fan)) {
+    min-height: 0;
+    padding: calc(var(--g) * 4) 0;
+  }
   .page {
+    --tile: calc(100vw - var(--g) * 4);
+    --u: calc(var(--tile) / 42);
     padding-top: calc(var(--bar) + var(--g) * 3);
     padding-bottom: calc(var(--g) * 8);
   }
-  .hero {
-    height: auto;
-    min-height: calc(var(--g) * 48);
-    margin-top: calc(var(--g) * 4);
-    padding: calc(var(--g) * 5) 0;
-  }
-  .in {
-    width: min(100% - var(--g) * 4, var(--g) * var(--in));
-  }
-  .uses article {
-    display: block;
-  }
-  .uses .pic {
-    margin-bottom: calc(var(--g) * 2);
-  }
-  .part {
+  .head {
     grid-template-columns: minmax(0, 1fr);
-    gap: calc(var(--g) * 2);
-    padding-top: calc(var(--g) * 7);
+    gap: 0;
   }
-  .part > :nth-child(2) {
-    grid-column: auto;
+  .head .toy {
+    width: min(100%, var(--g) * 42);
+    margin: 0;
   }
-  .say,
+  .flow,
+  .made,
+  .know {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow .pic {
+    min-height: 0;
+  }
+  .flow .pic:is(.said, .does) {
+    padding: calc(var(--g) * 4) 0;
+  }
+  .flow > div + div::before {
+    top: auto;
+    bottom: calc(100% - var(--g) * 2);
+    right: auto;
+    left: 50%;
+    width: 1px;
+    height: calc(var(--g) * 4);
+    transform-origin: 50% 0;
+    animation-name: drop;
+  }
+  .flow .gets:has(.in > :is(.full, .phone):only-child),
+  .flow .gets:has(.screen) {
+    height: var(--tile);
+  }
+  .made,
   .know,
   .near {
+    margin-top: calc(var(--g) * 7);
+  }
+  .things,
+  .cat .things {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--g) * 3) calc(var(--g) * 1);
+  }
+  .things b {
+    font-size: var(--t1);
+    line-height: calc(var(--g) * 2);
+  }
+  .cat {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .say {
     gap: var(--g);
-  }
-  .know {
-    gap: calc(var(--g) * 3);
   }
   .day {
     display: flex;
@@ -878,18 +1056,35 @@ body:has(.day) {
     gap: calc(var(--g) * 2);
     padding-bottom: calc(var(--g) * 3);
   }
-  .day .pic {
+  /* it stays where it can be seen while the lines under it are pressed */
+  .scenes {
+    position: sticky;
+    z-index: 1;
+    top: calc(var(--g) * 7);
     order: 1;
-    flex: 1 0 auto;
-    height: auto;
-    min-height: calc(var(--g) * 42);
-    padding: calc(var(--g) * 2) 0;
+    flex: none;
+    padding-bottom: var(--g);
+    background: #fff;
+  }
+  .hour .tune {
+    bottom: calc(var(--g) * 1.5);
+    width: calc(100% - var(--g) * 6);
   }
   .day .hours {
     order: 2;
   }
   .hours button {
     padding: var(--g) calc(var(--g) * 1.5);
+  }
+  .tale {
+    padding-top: var(--g);
+    font-size: var(--t1);
+    line-height: calc(var(--g) * 2);
+  }
+}
+@keyframes drop {
+  from {
+    transform: scaleY(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {

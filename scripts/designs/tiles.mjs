@@ -1125,7 +1125,13 @@ const sticky = () =>
     `${at(560, 170, `${rect(0, 0, 340, 340, "#d3d3d8")}${["dark mode", "someday?"].map((s, i) => t(36, 130 + i * 80, 66, s, { f: "cav", c: "#85858a" })).join("")}`, 1, 5)}${at(120, 240, `<path d="M14 24h520v520H14z" fill="#000" opacity=".14"/><path d="M0 0h520v400L400 520H0z" fill="${INK}"/><path d="M520 400H400v120z" fill="#55555a"/>${["remove this", "before launch!!"].map((s, i) => t(50, 190 + i * 100, 88, s, { f: "cav", c: "#fff" })).join("")}${line("M40 166c130-20 250 10 420-6M40 262c150 16 280-18 440-4", 8, "#fff")}`, 1, -6)}${t(930, 860, 92, "Gone.", { f: "serif", a: "end" })}${t(930, 914, 34, "Launch was in March", { a: "end", w: 500, c: MID })}`,
   );
 
+const relay = () =>
+  S(
+    PALE,
+    `${rect(0, 760, 1000, 240, GREY)}${at(70, 690, `<path d="M0 40h560l-22 34H22z" fill="#55555a"/><path d="M8 18h544q10 0 10 11v13H-2V29q0-11 10-11z" fill="${INK}"/>${rect(250, 34, 60, 8, "#85858a", 4)}`)}${t(70, 200, 120, "Lid down.", { f: "serif" })}${t(70, 320, 120, "Work on.", { f: "serif" })}${at(640, 130, `${rect(0, 0, 300, 640, INK, 50)}${rect(14, 14, 272, 612, "#fff", 38)}${rect(108, 30, 84, 20, INK, 10)}<g fill="${INK}" color="${INK}">${t(40, 120, 34, "fix the cart")}${["Plan agreed", "Two files", "38 tests"].map((n, k) => `${dot(54, 188 + k * 76, 16, INK)}${line(`M46 ${189 + k * 76}l6 6 11-13`, 4, "#fff")}${k < 2 ? line(`M54 ${208 + k * 76}v34`, 4, GREY) : ""}${t(88, 199 + k * 76, 30, n, { w: 500 })}`).join("")}</g>${rect(36, 400, 228, 190, "#f1f1f3", 20)}${t(60, 452, 30, "Ready", { c: INK })}${t(60, 492, 25, "Bring it back", { w: 500, c: MID })}${visor(60, 514, 180, "Yes")}`)}`,
+  );
 export const TILES = {
+  relay,
   sign,
   shelf,
   outfit,
@@ -1207,3 +1213,5 @@ export const TILES = {
   side,
 };
 export const TONES = [0, 1, 2].map((i) => tone(i)());
+
+export { rep, INK, PALE, GREY, MID, t, line, rect, dot, at, P, arc, bars, voice };
