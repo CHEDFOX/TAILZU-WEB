@@ -41,9 +41,10 @@ page one turn of the wheel, one swipe or one arrow key goes to the next whole sc
   Code), always in reach at the top. Each has one large scene, and beside it the names of everything X0 does there: point at a name and the
   scene becomes that thing happening, press it and its page opens. Left alone, a category that is being looked at goes on by itself.
 - **A product** (`/products/<name>`), one page for each thing X0 does. All have the same shape: what it is; a wide stage
-  where it happens in order (your words beside X0 in a set of its own, the steps ticked off with a detail each, the result building itself);
+  where it happens in order (your words beside the thing it is about, photographed in black and white; the steps ticked off with a detail each; the result building itself);
   three examples with the words that asked for them; six things good to know; and what else is in its category. Short lines and real results,
-  nothing that is only decoration. One small movement in a drawing at a time, and X0 is awake: it blinks, and looks where the pointer goes.
+  nothing that is only decoration. Every thing has one small movement of its own: a letter comes out of its envelope, a button goes down, a record turns.
+  X0's face is on the home page and nowhere else on the site.
   Only what the app does today is there, with its limits; the people, shops and projects in the pictures are made up.
 - **A day with X0** (`/day`). One working day of somebody who sells lamps, in nine lines from 7:10 to 11:20, each following from the one
   before, and a picture beside them: press a line and it shows that. Left alone, the day goes by. Each line leads to its product.

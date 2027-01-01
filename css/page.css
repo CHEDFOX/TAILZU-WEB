@@ -40,10 +40,10 @@
   text-wrap: balance;
   color: var(--mute);
 }
-.head .visor {
+.head .btn {
   flex: none;
 }
-/* X0 in its set. Its head is drawn over the picture (js/look.js); then the picture itself is put out of sight */
+/* the thing that stands for it. While it moves it is drawn over the picture (js/toy.js), and the picture itself is out of sight */
 .toy {
   position: relative;
 }
@@ -314,7 +314,7 @@
   text-underline-offset: 4px;
 }
 
-/* ---- everything X0 does: the categories stay in reach at the top, the one in view in X0's visor ---- */
+/* ---- everything X0 does: the categories stay in reach at the top, the one in view in black ---- */
 .jump {
   position: sticky;
   top: calc(var(--bar) - 1px);
@@ -343,7 +343,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  border-radius: var(--g) var(--g) calc(var(--g) * 2) calc(var(--g) * 2);
+  border-radius: calc(var(--g) * 2);
   background: var(--ink);
   transition:
     transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1),
@@ -357,8 +357,8 @@
   scroll-margin-top: calc(var(--bar) - var(--g) * 3);
 }
 .jump + .cat {
-  padding-top: var(--g);
-  scroll-margin-top: calc(var(--bar) + var(--g) * 6);
+  padding-top: calc(var(--g) * 2);
+  scroll-margin-top: calc(var(--bar) + var(--g) * 5);
 }
 .page .pick h2 {
   font-size: var(--t4);
@@ -752,7 +752,7 @@
 .keys b {
   white-space: nowrap;
   padding: calc(var(--g) * 0.5) calc(var(--g) * 2);
-  border-radius: var(--g) var(--g) calc(var(--g) * 2) calc(var(--g) * 2);
+  border-radius: calc(var(--g) * 2);
   background: var(--ink);
   color: #fff;
   font-weight: 600;
@@ -1392,7 +1392,7 @@ body:has(.day) {
   .head {
     display: block;
   }
-  .head .visor {
+  .head .btn {
     margin-top: calc(var(--g) * 2);
   }
   .stage {

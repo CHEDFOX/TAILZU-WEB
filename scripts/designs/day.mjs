@@ -20,11 +20,11 @@ const morning = () =>
     `${rep(15, (i) => {
       const a = Math.PI + (i + 0.5) * (Math.PI / 15),
         x = 580 + Math.cos(a) * 250,
-        y = 500 + Math.sin(a) * 250,
-        k = i % 2 ? 1.5 : 1.34;
-      return line(`M${x.toFixed(0)} ${y.toFixed(0)}L${(580 + Math.cos(a) * 250 * k).toFixed(0)} ${(500 + Math.sin(a) * 250 * k).toFixed(0)}`, 9, "#fff");
-    })}${dot(580, 500, 206, "#fff")}${roofs("#b9b9c0")}`,
-    `${img("faces/ochre-a.webp", 440, 268, 280)}<svg viewBox="0 0 1160 1000" style="position:absolute;inset:0" fill="#fff">${rect(0, 500, 1160, 500, NIGHT)}${row(610, "9:00", "Photograph the lamp", { on: 1, note: "Good light" })}${row(714, "10:00", "Poster for the sale")}${row(806, "2:30", "Call with Dev")}${row(898, "Tonight", "Post it everywhere")}</svg>`,
+        y = 440 + Math.sin(a) * 250,
+        k = i % 2 ? 1.42 : 1.28;
+      return line(`M${x.toFixed(0)} ${y.toFixed(0)}L${(580 + Math.cos(a) * 250 * k).toFixed(0)} ${(440 + Math.sin(a) * 250 * k).toFixed(0)}`, 9, "#fff");
+    })}${dot(580, 440, 190, "#fff")}${roofs("#b9b9c0")}${rect(636, 430, 132, 90, "#b9b9c0")}`,
+    `<svg viewBox="0 0 1160 1000" style="position:absolute;inset:0" fill="#fff">${rect(0, 500, 1160, 500, NIGHT)}${row(610, "9:00", "Photograph the lamp", { on: 1, note: "Good light" })}${row(714, "10:00", "Poster for the sale")}${row(806, "2:30", "Call with Dev")}${row(898, "Tonight", "Post it everywhere")}</svg>`,
   );
 
 const sizes = () =>
@@ -105,7 +105,6 @@ const speakers = () => {
 ${cab(60, 560, 320, 380, cone(220, 750, 140))}${cab(780, 560, 320, 380, cone(940, 750, 140))}${cab(390, 690, 380, 250, hoot(580, 758) + rep(3, (i) => cone(480 + i * 100, 872, 42)))}
 ${cab(80, 270, 280, 280, cone(220, 410, 112))}${cab(800, 270, 280, 280, cone(940, 410, 112))}${cab(390, 212, 380, 468, cone(580, 446, 170))}
 ${[1, 2, 3].map((i) => line(`M${46 - i * 20} ${700 - i * 26}q${-18} ${26 + i * 26} 0 ${52 + i * 52}M${1114 + i * 20} ${700 - i * 26}q18 ${26 + i * 26} 0 ${52 + i * 52}`, 7, INK, `opacity="${1 - i * 0.25}"`)).join("")}`,
-    img("faces/red-a.webp", 452, 318, 256),
   );
 };
 
@@ -128,7 +127,7 @@ const night = () =>
         .map(([x, y]) => rect(x, y, 22, 30, "#e6e6ea", 3))
         .join("")}`,
     )}`,
-    `${img("/asleep.webp", 400, 250, 340)}<svg viewBox="0 0 1160 1000" style="position:absolute;inset:0" fill="#fff">${t(716, 282, 60, "z", { f: "serif", c: SOFT })}${t(756, 232, 84, "z", { f: "serif" })}${rect(0, 500, 1160, 500, "#17171a")}${row(588, "9:00", "Photograph the lamp", { done: 1 })}${row(668, "10:00", "Poster, now for Sunday", { done: 1 })}${row(748, "2:30", "Call with Dev", { done: 1 })}${row(828, "Tonight", "Posted everywhere", { done: 1 })}${row(932, "Friday", "Electricity bill", { on: 1, note: "I’ll remind you at ten" })}</svg>`,
+    `<svg viewBox="0 0 1160 1000" style="position:absolute;inset:0" fill="#fff">${rect(0, 500, 1160, 500, "#17171a")}${row(588, "9:00", "Photograph the lamp", { done: 1 })}${row(668, "10:00", "Poster, now for Sunday", { done: 1 })}${row(748, "2:30", "Call with Dev", { done: 1 })}${row(828, "Tonight", "Posted everywhere", { done: 1 })}${row(932, "Friday", "Electricity bill", { on: 1, note: "I’ll remind you at ten" })}</svg>`,
   );
 
 export const DAYS = { morning, sizes, letters, call, sunday, checkout, speakers, night };

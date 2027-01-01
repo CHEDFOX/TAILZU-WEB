@@ -171,24 +171,24 @@ p {
 .top [aria-current] {
   background-size: 100% 1px;
 }
-/* a button has the shape of X0's visor */
-.visor {
+/* a button */
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: calc(var(--g) * 6);
   padding: 0 calc(var(--g) * 3);
-  border-radius: calc(var(--g) * 1.5) calc(var(--g) * 1.5) calc(var(--g) * 3) calc(var(--g) * 3);
+  border-radius: calc(var(--g) * 3);
   background: var(--ink);
   color: #fff;
   font-weight: 600;
   white-space: nowrap;
   transition: transform 0.3s var(--spring);
 }
-.visor:hover {
+.btn:hover {
   transform: scale(1.04, 1.06);
 }
-.visor:active {
+.btn:active {
   transform: scale(0.97, 0.94);
 }
 

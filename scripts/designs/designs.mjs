@@ -151,7 +151,7 @@ const keyb = (dark, rows, hindi, sug = ["I will reach", "by seven", "by eight"])
     m = dark ? "#1a1a1d" : "#b9b9bf";
   const key = (t, w = 1, b = k) =>
     `<span class="${hindi ? "hindi" : ""}" style="flex:${w};height:118px;background:${b};border-radius:16px;display:grid;place-items:center;font-size:46px;color:${c};font-weight:500;box-shadow:0 3px 0 #0002">${t}</span>`;
-  return `<div class="full" style="background:${bg};padding:26px 14px;display:flex;flex-direction:column;gap:20px;text-transform:none"><p style="display:flex;justify-content:space-between;align-items:center;color:${c};font-size:36px;padding:0 20px 2px"><span style="opacity:.55">${sug[0]}</span><b>${sug[1]}</b><span style="opacity:.55">${sug[2]}</span></p>${rows.map((r, j) => `<p style="display:flex;gap:11px;padding:0 ${j === 1 ? 50 : 0}px">${j === 2 ? key("⇧", 1.4, m) : ""}${r.map((t) => key(t)).join("")}${j === 2 ? key("⌫", 1.4, m) : ""}</p>`).join("")}<p style="display:flex;gap:11px">${key("123", 1.6, m)}<span style="flex:1.5;height:118px;background:${dark ? "#fff" : "#0b0b0c"};border-radius:16px;display:grid;place-items:center"><img src="${M}faces/sand-a.webp" style="width:104px"></span>${key(hindi ? "हिन्दी" : "space", 5)}${key("↵", 1.6, m)}</p></div>`;
+  return `<div class="full" style="background:${bg};padding:26px 14px;display:flex;flex-direction:column;gap:20px;text-transform:none"><p style="display:flex;justify-content:space-between;align-items:center;color:${c};font-size:36px;padding:0 20px 2px"><span style="opacity:.55">${sug[0]}</span><b>${sug[1]}</b><span style="opacity:.55">${sug[2]}</span></p>${rows.map((r, j) => `<p style="display:flex;gap:11px;padding:0 ${j === 1 ? 50 : 0}px">${j === 2 ? key("⇧", 1.4, m) : ""}${r.map((t) => key(t)).join("")}${j === 2 ? key("⌫", 1.4, m) : ""}</p>`).join("")}<p style="display:flex;gap:11px">${key("123", 1.6, m)}<span style="flex:1.5;height:118px;background:${dark ? "#fff" : "#0b0b0c"};border-radius:16px;display:grid;place-items:center"><svg viewBox="0 0 100 64" width="100" fill="${dark ? "#0b0b0c" : "#fff"}">${[22, 42, 64, 34, 52, 26, 14].map((h, i) => `<rect x="${i * 14 + 2}" y="${32 - h / 2}" width="8" height="${h}" rx="4"/>`).join("")}</svg></span>${key(hindi ? "हिन्दी" : "space", 5)}${key("↵", 1.6, m)}</p></div>`;
 };
 const Q = ["qwertyuiop", "asdfghjkl", "zxcvbnm"].map((r) => [...r]);
 
@@ -552,9 +552,9 @@ export const DESIGNS = [
   ],
   [
     "cutout",
-    1280,
-    1080,
-    `<div class="full"><img src="${M}town/wide-noon-1400.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;filter:grayscale(1)"><div style="position:absolute;left:390px;top:210px;width:760px;height:760px;-webkit-mask:url(${M}faces/ash-l.webp) center/contain no-repeat;background:repeating-conic-gradient(#fff 0 25%,#c9c9ce 0 50%) 0 0/64px 64px"></div></div>`,
+    1040,
+    700,
+    `<div class="full"><img src="${M}goods/jug.webp" style="position:absolute;inset:0;filter:grayscale(1)"><div style="position:absolute;inset:0;-webkit-mask:url(${M}goods/jug-cut.webp);background:repeating-conic-gradient(#fff 0 25%,#c9c9ce 0 50%) 0 0/44px 44px"></div></div>`,
   ],
   ...[
     ["film-1", "say-1"],
@@ -567,6 +567,12 @@ export const DESIGNS = [
     1360,
     1020,
     `<div class="full k"><img src="${M}town/say-2.webp" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"><p style="position:absolute;left:0;right:0;bottom:90px;text-align:center"><span style="background:#000c;padding:12px 26px;font-size:64px;font-weight:600">I thought you’d forgotten.</span></p></div>`,
+  ],
+  [
+    "tv-hi",
+    1360,
+    1020,
+    `<div class="full k"><img src="${M}town/say-2.webp" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"><p style="position:absolute;left:0;right:0;bottom:90px;text-align:center"><span style="background:#000c;padding:12px 26px;font-size:64px;font-weight:600">मुझे लगा तुम भूल गए</span></p></div>`,
   ],
   [
     "laptop",
@@ -585,6 +591,12 @@ export const DESIGNS = [
     1275,
     930,
     `<div class="full mono" style="background:#050506;color:#fff;padding:70px;font-size:62px;line-height:1.42;text-transform:none"><p>$ xode</p><p style="opacity:.6">~/shop, ready</p><p>fix the cart</p><p style="opacity:.6">14 files read</p><p style="opacity:.6">2 lines changed</p><p style="opacity:.6">38 tests pass</p><p>_</p></div>`,
+  ],
+  [
+    "crt-off",
+    1275,
+    930,
+    `<div class="full mono" style="background:#050506;color:#fff;padding:70px;font-size:62px;line-height:1.42;text-transform:none"><p>$ xode</p><p style="opacity:.6">~/shop, ready</p><p>fix the cart</p><p style="opacity:.6">14 files read</p><p style="opacity:.6">2 lines changed</p><p style="opacity:.6">38 tests pass</p></div>`,
   ],
   [
     "doc-land",

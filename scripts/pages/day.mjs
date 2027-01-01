@@ -16,7 +16,7 @@ export const DAY = {
       "What’s today?",
       "Four things. The lamp goes first, while the light is good.",
       "planning",
-      scene("morning", "X0 comes up over the roofs like the sun. Below it, the four things for today."),
+      scene("morning", "The sun comes up over the roofs. Below it, the four things for today."),
     ],
     [
       "9:20",
@@ -59,15 +59,9 @@ export const DAY = {
       "A street rap for the reel.",
       "Tabla, dhol, and your lamps all over the feed.",
       "songs",
-      scene("speakers", "A wall of loudspeakers under a string of lamps, with X0 in the middle one."),
+      scene("speakers", "A wall of loudspeakers under a string of lamps."),
       tune("cover-street", "street", "Gali Mein", "Street rap"),
     ],
-    [
-      "11:20",
-      "Did I forget anything?",
-      "One thing, and it isn’t for tonight. Good night.",
-      "talk",
-      scene("night", "The same roofs under a moon. X0 is asleep, and all four things are ticked."),
-    ],
+    ["11:20", "Did I forget anything?", "One thing, and it isn’t for tonight. Good night.", "talk", scene("night", "The same roofs under a moon. All four things are ticked.")],
   ],
 };

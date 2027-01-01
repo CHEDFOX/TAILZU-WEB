@@ -1,16 +1,16 @@
 // The shapes of the product pages. Each one teaches one thing X0 does on a single stage: what you say, what X0 does about it, step by
 // step, and what you get. Under it: what else it can make, what is good to know, and what is near it. /products has the same stage
 // for every category, with the things in it beside it. js/stage.js lets it happen in order; without a script it is all there at once.
-// The words come from the files beside this one; X0 in its set is scripts/toys, one for each page.
+// The words come from the files beside this one; the pictures of things are scripts/toys, one for each page.
 import fs from "node:fs";
 import { esc, plain, w } from "./kit.mjs";
 
-const HEADS = JSON.parse(fs.readFileSync(new URL("../toys/heads.json", import.meta.url), "utf8"));
+const MOVES = JSON.parse(fs.readFileSync(new URL("../toys/moves.json", import.meta.url), "utf8"));
 export const at = (p) => `/products/${p.id}`;
-const GET = (place) => `<a class="visor" href="/download" data-place="${place}">Get X0 Bot</a>`;
-/* X0 in its set; data-head: where in the picture it is, and how many frames of it looking about there are (js/look.js) */
+const GET = (place) => `<a class="btn" href="/download" data-place="${place}">Get X0 Bot</a>`;
+/* the thing that stands for it; data-move: where in the picture it moves, in how many frames, and how (js/toy.js) */
 const toy = (id, first) =>
-  `<figure class="toy"${HEADS[id] ? ` data-head="${HEADS[id].join(" ")}"` : ""}><img src="/media/toys/${id}.webp" alt="" width="960" height="800" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`;
+  `<figure class="toy"${MOVES[id] ? ` data-move="${MOVES[id].join(" ")}"` : ""}><img src="/media/toys/${id}.webp" alt="" width="960" height="800" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`;
 /* somebody's words, between their marks; a command stands as it is */
 const said = (s) => (s[0] === "`" ? w(s) : `“${w(s.replace(/“/g, "‘").replace(/”/g, "’"))}”`);
 const pic = (inner) => `<div class="pic"><div class="in">${inner}</div></div>`;

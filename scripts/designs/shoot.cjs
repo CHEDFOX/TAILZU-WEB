@@ -15,11 +15,9 @@ const route = (fonts) => (r) => {
       ? path.join(ROOT, "media/fonts/geist.woff2")
       : p.startsWith("/fonts/")
         ? path.join(fonts, p.slice(7))
-        : p === "/asleep.webp"
-          ? path.join(__dirname, p)
-          : p.startsWith("/media/")
-            ? path.join(ROOT, p)
-            : null;
+        : p.startsWith("/media/")
+          ? path.join(ROOT, p)
+          : null;
   if (!f) return r.fulfill({ body: "<!DOCTYPE html><style>" + css + "</style><body></body>", contentType: "text/html" });
   fs.existsSync(f) ? r.fulfill({ path: f }) : (console.log("missing", p), r.abort());
 };

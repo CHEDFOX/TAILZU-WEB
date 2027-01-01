@@ -1,6 +1,6 @@
 /* How a thing goes, told in order when somebody can see it: the words arrive, the steps are ticked off, and what you get builds itself
    piece by piece. css/page.css has the movements; this only says when. Without a script, or with less motion asked for, all of it is there at once. */
-import { glance } from "./look.js";
+import { stir } from "./toy.js";
 
 export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* everything that arrives as a piece of its own, in the order it is read */
@@ -97,10 +97,11 @@ export function play(stage, quick) {
       stops.push(
         seen(gets, 0.15, () => {
           build(gets);
-          glance(stage);
         }),
       ),
     ),
+    /* the thing beside your words moves once they are said, and again by itself */
+    after(spoken, () => stir(stage)),
     after(ready + 2, () => stage.classList.add("done")),
   ];
   running.set(stage, stops);
@@ -121,10 +122,10 @@ if (!calm) {
     words(stage.querySelector(".said"));
     seen(stage, 0.3, () => play(stage));
   }
-  /* the examples under it, each when it comes into view */
+  /* the examples under it, each as soon as some of it shows: an empty box would look broken */
   for (const box of document.querySelectorAll(".made .in")) {
     order(box);
     box.classList.add("run", "wait");
-    seen(box, 0.35, () => build(box));
+    seen(box, 0.06, () => build(box));
   }
 }

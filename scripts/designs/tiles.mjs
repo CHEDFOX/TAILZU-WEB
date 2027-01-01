@@ -221,11 +221,17 @@ ${[
   .map(([x, y, a, b]) => line(`M${x} ${y + 90 * b}V${y}H${x + 90 * a}`, 10, "#fff"))
   .join("")}`,
   );
+/* a voice: bars round a middle line */
+const speaking = (x, y, w, gap, hs, c = "#fff") =>
+  hs
+    .map(
+      (h, i) => `<rect class="voice" x="${x - ((hs.length - 1) / 2) * (w + gap) + i * (w + gap) - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${w / 2}" fill="${c}"/>`,
+    )
+    .join("");
 const ringing = () =>
   S(
     INK,
-    `${[430, 330].map((r, i) => `<circle cx="500" cy="430" r="${r}" fill="${["#151517", "#222226"][i]}"/>`).join("")}${t(500, 120, 40, "X0 is calling", { a: "middle", w: 500 })}${t(500, 760, 64, "Your flight is at six.", { f: "serif", a: "middle" })}${visor(170, 830, 310, "Answer", 0)}${rect(520, 830, 310, 92, "#2a2a2e", 24)}${t(675, 890, 36, "I’m up", { a: "middle", c: "#fff" })}`,
-    `<img src="/media/faces/ochre-a.webp" style="position:absolute;left:260px;top:170px;width:480px">`,
+    `${[430, 330].map((r, i) => `<circle cx="500" cy="430" r="${r}" fill="${["#151517", "#222226"][i]}"/>`).join("")}${t(500, 120, 40, "X0 is calling", { a: "middle", w: 500 })}${t(500, 760, 64, "Your flight is at six.", { f: "serif", a: "middle" })}${visor(170, 830, 310, "Answer", 0)}${rect(520, 830, 310, 92, "#2a2a2e", 24)}${t(675, 890, 36, "I’m up", { a: "middle", c: "#fff" })}${speaking(500, 430, 30, 24, [70, 130, 230, 320, 210, 290, 160, 100, 56])}`,
   );
 const pills = () =>
   S(
@@ -736,7 +742,6 @@ const dials = () =>
   );
 
 /* ---- a second set ---- */
-const face = (f, x, y, k, more = "") => `<img src="/media/faces/${f}.webp" style="position:absolute;left:${x}px;top:${y}px;width:${k}px;${more}">`;
 const drawer = () =>
   S(
     PALE,
@@ -969,8 +974,7 @@ const callgrid = () => {
   const name = (x, y, s, c) => t(x + 24, y + 50, 30, s, { c });
   return S(
     INK,
-    `${head(75, 90, "#55555a", 0)}${head(510, 90, "#c9c9ce", 1)}${head(75, 440, "#d9d9dd", 2)}${rect(510, 440, 415, 330, "#1b1b1e", 26, 'stroke="#fff" stroke-width="6"')}${name(75, 90, "Asha", "#fff")}${name(510, 90, "Ravi", INK)}${name(75, 440, "Dev", INK)}${name(510, 440, "X0, for Nisha", "#fff")}${[0, 1, 2].map((i) => dot(400 + i * 100, 870, 34, "#2a2a2e")).join("")}${rect(380, 866, 40, 8, "#fff", 4)}${rect(480, 858, 40, 24, "#fff", 6)}${rect(580, 862, 40, 16, "#fff", 4)}`,
-    face("moss-a", 590, 492, 256),
+    `${head(75, 90, "#55555a", 0)}${head(510, 90, "#c9c9ce", 1)}${head(75, 440, "#d9d9dd", 2)}${rect(510, 440, 415, 330, "#1b1b1e", 26, 'stroke="#fff" stroke-width="6"')}${name(75, 90, "Asha", "#fff")}${name(510, 90, "Ravi", INK)}${name(75, 440, "Dev", INK)}${name(510, 440, "X0, for Nisha", "#fff")}${[0, 1, 2].map((i) => dot(400 + i * 100, 870, 34, "#2a2a2e")).join("")}${rect(380, 866, 40, 8, "#fff", 4)}${rect(480, 858, 40, 24, "#fff", 6)}${rect(580, 862, 40, 16, "#fff", 4)}${speaking(717, 622, 13, 11, [34, 62, 112, 74, 128, 88, 50, 28])}`,
   );
 };
 const lease = () =>

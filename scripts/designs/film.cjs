@@ -131,6 +131,16 @@ function helpers(LONG) {
       end = Math.max(end, at + dur);
     },
     /* n: how often in one round; phase: how far it is already */
+    /* the bars of a voice, each at its own pace; they end as they are drawn */
+    speaks: (bars, n) =>
+      bars.forEach((b, i) =>
+        h.sway(
+          b,
+          [1, 0.5 + (i % 3) * 0.16, 1.16 - (i % 4) * 0.12, 0.62, 1].map((k) => ({ transform: `scaleY(${k})` })),
+          n,
+          (i % 4) * 0.08,
+        ),
+      ),
     sway: (el, frames, n = 1, phase = 0, ease = "ease-in-out", origin = "50% 50%", box = "fill-box") => {
       always = true;
       el.style.transformBox = box;

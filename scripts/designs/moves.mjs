@@ -87,11 +87,7 @@ export const MOVES = {
   ringing: (h) => {
     h.sway(h.q("circle")[0], [{ transform: "scale(1)" }, { transform: "scale(1.07)" }, { transform: "scale(1)" }], 3);
     h.sway(h.q("circle")[1], [{ transform: "scale(1)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }], 3, 0.15);
-    h.sway(
-      h.q("img")[0],
-      [0, 0, -4, 4, -4, 4, 0, 0, 0, 0].map((a) => ({ transform: `rotate(${a}deg)` })),
-      3,
-    );
+    h.speaks(h.q(".voice"), 5);
   },
   pills: (h) => h.come(h.q("circle[fill='#0b0b0c'], path[stroke='#fff']"), "pop", 0.5, 0.35, 0.07),
   bill: (h) => {
@@ -434,6 +430,7 @@ export const MOVES = {
   callgrid: (h) => {
     const ring = h.q("rect[stroke='#fff']")[0];
     h.sway(ring, [{ strokeOpacity: 1 }, { strokeOpacity: 0.25 }, { strokeOpacity: 1 }], 4);
+    h.speaks(h.q(".voice"), 5);
     h.q("clipPath ~ g, g[clip-path]").forEach((g, i) => {
       const [c, e] = [g.querySelector("circle"), g.querySelectorAll("path")];
       [c, ...e].forEach((x) => h.sway(x, [{ transform: "none" }, { transform: `translate(0,${5 + i * 2}px)` }, { transform: "none" }], 1 + i));

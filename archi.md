@@ -43,7 +43,7 @@ js/                     one ES module for each part (no build step; the CSP allo
   page.js               every product's page, the list of them and the day: it only loads the parts below that they use
   stage.js              how a thing goes, told in order: the words arrive, the steps are ticked off, the result builds itself; drawings move while they are seen
   shelf.js              the list of products: a name chosen, its scene beside it, a category that goes on by itself, the bar of categories
-  look.js               X0 in its pictures awake: it blinks, looks about and where the pointer goes (the strips of media/toys)
+  toy.js                the things in the pictures move a little, each in its own way (the strips of media/toys)
   day.js                the day: a line is pressed, its picture shows
   play.js               a clip that moves while it can be seen, a song that plays when it is pressed
   foot.js               the credits in the foot
@@ -68,8 +68,7 @@ media/day/              the day's sounds and pictures, all made for this site: t
 media/goods/            the photographs in the studio (lamps, powder, the jug with and without its table), made by scripts/goods
 media/made/             what X0 makes in the examples (posters, sites, covers, a receipt, a map, the day's nine pictures), drawn by scripts/designs;
                         a drawing with a movement has an .mp4 beside its picture
-media/toys/             X0 in a set of its own for every product, its head turning and blinking in a strip (`-h`), and a few things in 3D, made by scripts/toys
-media/faces/            X0 in each of its colours, looking ahead (`-a`), left (`-l`) and right (`-r`), made by scripts/faces.cjs
+media/toys/             the thing that stands for each product, its one small movement in a strip (`-m`), and a few models in 3D, made by scripts/toys
 media/fonts/            the typeface (Geist)
 scripts/pages/          the words and pictures of the pages
   shelf.mjs             the categories in order, and the words of `/products`
@@ -85,9 +84,9 @@ scripts/town/           the town itself, a set built and lit in Blender (Python)
 scripts/film/           the rickshaw film, the same way: scene.py the street, the rain, the three shots; grade.py its look; stills.py the drawings and photos
 scripts/designs/        every sample design: designs.mjs the list, the posters, sites and covers; tiles.mjs the drawings that fill a tile; day.mjs the day's pictures;
                         shoot.cjs photographs them (its first lines say how); moves.mjs the one small movement of each drawing, film.cjs films it
-scripts/toys/           X0's sets in Blender (Python): studio.py the shapes, the light, the camera; scenes.py one function for each picture;
+scripts/toys/           the things of the products in Blender (Python): studio.py the shapes, the light, the camera; scenes.py one function for each picture;
                         pack.py turns these and the designs into the files the pages ask for (media/made, media/toys);
-                        heads.py packs the frames of X0 looking about (TOY_LOOK in studio.py) into strips, and writes where they belong to heads.json
+                        moves.py packs the frames of each movement (TOY_MOVE in studio.py) into strips, and writes where they belong to moves.json
 scripts/goods/          the photographs of media/goods, the same way: shots.py the sets, finish.py the glow of the flames and the files
 scripts/talk/           the talk, said out loud: say.py makes the takes of each line, mix.py cuts the ones that were kept into media/day/talk.mp3 and talk.json
 scripts/gen-web-icons.py  the app icon in every size, from the brand's master picture
@@ -120,7 +119,7 @@ README.md               how the pages behave, what to run after a change, how pu
 | What a product's page says and shows | its entry in `scripts/pages/<category>.mjs`; the pieces in `kit.mjs`, their look in `css/page.css` |
 | A poster, a map, a receipt in an example | `scripts/designs/`: draw it, `shoot.cjs`, then `scripts/toys/pack.py`; `art("its name", "full")` in the product's entry |
 | A movement in a drawing | its line in `scripts/designs/moves.mjs`, then `film.cjs` into `media/made/`; the page takes the clip by itself |
-| X0's set at the top of a product's page | its function in `scripts/toys/scenes.py`, then `pack.py`; once more with `TOY_LOOK=1` and `heads.py`, so X0 is awake in it |
+| The thing at the top of a product's page, and how it moves | its function in `scripts/toys/scenes.py` (`V['move']` is the movement), run with `TOY_MOVE=1`, then `pack.py` and `moves.py` |
 | What a step says under its name, what is good to know | `does` and `more` in the product's entry |
 | When things on a stage arrive, and how | `js/stage.js` (when), the movements at the end of `css/page.css` (how) |
 | A new product | an entry in its category's file, then `node scripts/pages.mjs && node csp.mjs`; the list, the links, the address and the words for search engines come from that |
