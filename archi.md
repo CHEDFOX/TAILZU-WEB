@@ -63,20 +63,26 @@ media/town/             the town, made by scripts/town: the whole street at five
 media/day/              the day's sounds and pictures, all made for this site: three songs (mp3) and how loud each band of them is (json),
                         the film (film.mp4), its drawings and stills, the photos on the desktop; the talk at night (talk.mp3) and when each word of it is said (talk.json)
 media/goods/            the photographs in the studio (lamps, powder, the jug with and without its table), made by scripts/goods
+media/made/             what X0 makes in the examples (posters, sites, covers, a receipt, a map, the day's nine pictures), drawn by scripts/designs
+media/toys/             X0 in a set of its own for every product, large and small (`-s`), and a few things in 3D, made by scripts/toys
 media/faces/            X0 in each of its colours, looking ahead (`-a`), left (`-l`) and right (`-r`), made by scripts/faces.cjs
 media/fonts/            the typeface (Geist)
 scripts/pages/          the words and pictures of the pages
   shelf.mjs             the categories in order, and the words of `/products`
   with-you, your-day, out, writing, work, pictures, sound, computer, code .mjs
                         one category each: its name, X0's colour there, and its products
-  day.mjs, home.mjs     the day's seven lines; the home page's title and card
-  kit.mjs               the small pieces pictures are made of: something you say, a card, rows, a sheet, a photograph, a song, X0 looking over an edge
+  day.mjs, home.mjs     the day's nine lines; the home page's title and card
+  kit.mjs               the small pieces pictures are made of: something you say, a card, rows, a sheet, a photograph, a song, a finished design (`art`), three held like cards (`fan`), before and after (`wipe`)
   mould.mjs             the shape of a product's page, of the list and of the day, and what search engines read
 scripts/pages.mjs       writes every page but index.html, the early-fetch list in index.html and pages.xml (`--check` in CI)
 scripts/town/           the town itself, a set built and lit in Blender (Python): kit.py materials, light, haze; houses.py the buildings; life.py people, trees,
                         cars, the table; town.py the street, the hours, the cameras; look.py the look of the photographs; export.py writes media/town/
                         final.sh draws the pictures, clips.sh the close-ups that move (clips.py the motion, comp.py lays it on the still ground)
 scripts/film/           the rickshaw film, the same way: scene.py the street, the rain, the three shots; grade.py its look; stills.py the drawings and photos
+scripts/designs/        every sample design: designs.mjs the list, the posters, sites and covers; tiles.mjs the drawings that fill a tile; day.mjs the day's pictures;
+                        shoot.cjs photographs them (its first lines say how)
+scripts/toys/           X0's sets in Blender (Python): studio.py the shapes, the light, the camera; scenes.py one function for each picture;
+                        pack.py turns these and the designs into the files the pages ask for (media/made, media/toys)
 scripts/goods/          the photographs of media/goods, the same way: shots.py the sets, finish.py the glow of the flames and the files
 scripts/talk/           the talk, said out loud: say.py makes the takes of each line, mix.py cuts the ones that were kept into media/day/talk.mp3 and talk.json
 scripts/gen-web-icons.py  the app icon in every size, from the brand's master picture
@@ -107,10 +113,12 @@ README.md               how the pages behave, what to run after a change, how pu
 |---|---|
 | How large anything is, on any window | `--px`, `--g` and `--t1` to `--t4` at the top of `css/site.css`; use no other size |
 | What a product's page says and shows | its entry in `scripts/pages/<category>.mjs`; the pieces in `kit.mjs`, their look in `css/page.css` |
+| A poster, a map, a receipt in an example | `scripts/designs/`: draw it, `shoot.cjs`, then `scripts/toys/pack.py`; `art("its name", "full")` in the product's entry |
+| X0's set at the top of a product's page | its function in `scripts/toys/scenes.py`, then `pack.py` |
 | A new product | an entry in its category's file, then `node scripts/pages.mjs && node csp.mjs`; the list, the links, the address and the words for search engines come from that |
 | A new category | a file beside the others, and a line in `scripts/pages/shelf.mjs` |
 | The shape every product's page has | `page` in `scripts/pages/mould.mjs` |
-| The day: its hours, its lines, its pictures | `scripts/pages/day.mjs`, `.day` in `css/page.css`, `js/day.js` |
+| The day: its hours, its lines, its pictures | `scripts/pages/day.mjs`, `scripts/designs/day.mjs`, `.day` in `css/page.css`, `js/day.js` |
 | The block on the home page | `js/pages/home.js`, `.block` in `css/home.css` |
 | The story: what you say, what X0 answers | `js/pages/town.js` (`STORY`), `css/home.css` |
 | The contact form (`/#contact`), and where a message goes | `js/pages/contact.js` (`FORM`, a form of Xooteq Mail's; the inbox it lands in is set in its dashboard), `css/home.css`; the CSP's `connect-src` in `vercel.json` names its host |
