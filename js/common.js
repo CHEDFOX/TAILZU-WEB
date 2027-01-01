@@ -1,9 +1,9 @@
-/* What every page here shares: X0's own weight, the town as a picture, and the small moving portraits. */
-import { TINT, tintOf } from "./x0/shape.js";
+/* What the home page's screens share: X0's own weight and its small moving portrait. */
+import { tintOf } from "./x0/shape.js";
 import { flatHead } from "./x0/flat.js";
 import { SIZE, cl } from "./x0/screen.js";
-import { away } from "./where.js";
-export { TINT, tintOf, cl };
+export { cl };
+export const MEDIA = "/media/";
 export const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)],
   ss = (a, b, v) => {
@@ -11,7 +11,7 @@ export const $ = (s, r = document) => r.querySelector(s),
     return v * v * (3 - 2 * v);
   };
 export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
-  /* a window that stands upright has the words under the picture (css/site.css); everything else is the same everywhere */
+  /* a window that stands upright has the words under the picture (css/home.css); everything else is the same everywhere */
   tall = matchMedia("(max-aspect-ratio: 1/1)");
 export const glass = document.createElement("canvas");
 [glass.width, glass.height] = SIZE;
@@ -35,15 +35,10 @@ export function load3D() {
     .catch(() => {})
     .finally(done);
 }
-export const get = (place, words = "Get X0 Bot") => `<a class="visor" href="${away("/download")}" data-place="${place}">${words}</a>`;
 export const bars = `<span class="voice" aria-hidden="true">${"<b></b>".repeat(10)}</span>`;
 
 /* X0's own weight: it leans, its antennas follow, it looks towards the pointer */
-export const P = { yaw: 0, pitch: 0, sway: 0, vs: 0, nod: 0, vn: 0, squash: 0, vq: 0 },
-  hop = (k = 1) => {
-    P.vq += 2.2 * k;
-    P.vn += 1.5 * k;
-  };
+export const P = { yaw: 0, pitch: 0, sway: 0, vs: 0, nod: 0, vn: 0, squash: 0, vq: 0 };
 let mx = innerWidth / 2,
   my = innerHeight / 2,
   moved = -9e9;
@@ -86,22 +81,10 @@ export const size = (cv, cap = 4.4e6, q = env.quality) => {
   }
 };
 
-/* The visor carries the one colour on the site: red for X0 itself, and each job its own. */
-export const RGB = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)),
-  blend = (o, to, e) => {
-    for (let i = 0; i < 3; i++) o[i] += (parseInt(to.slice(1 + i * 2, 3 + i * 2), 16) - o[i]) * e;
-    return `rgb(${o.map(Math.round)})`;
-  };
-export const mini = (cv, pose, e = 1) => {
-  /* zoom: drawn larger than it is laid out (js/pages/flow.js), so with more pixels */
-  size(cv, 4.4e6, Math.max(0.85, env.quality) * (cv.zoom || 1));
-  const x = cv.extra,
-    o = {
-      ...pose,
-      ...(x && { yaw: (pose.yaw || 0) * 0.5 + x.yaw, pitch: (pose.pitch || 0) + x.pitch, sway: (pose.sway || 0) + x.sway, roll: (pose.roll || 0) + (x.roll || 0), glow: x.glow }),
-      screen: cv.face || glass,
-      tint: blend((cv.hue ||= RGB(tintOf(cv.dataset.hue))), tintOf(cv.dataset.hue), e),
-    };
+/* X0, drawn live; its visor is the one colour on the site */
+export const mini = (cv, pose) => {
+  size(cv, 4.4e6, Math.max(0.85, env.quality));
+  const o = { ...pose, screen: glass, tint: tintOf(cv.dataset.hue) };
   if (env.noGL || !live.head(cv, o)) flatHead(cv, o, o.screen);
 };
 export const seen = (el) => {
@@ -109,42 +92,3 @@ export const seen = (el) => {
   const r = el.getBoundingClientRect();
   return r.bottom > 0 && r.top < innerHeight && r.width > 0;
 };
-
-/* One line at a time, on a strip that turns over the way the blocks in town do: white is you, black is X0. */
-export function captions(box) {
-  return {
-    say(who, html, label) {
-      const old = box.lastElementChild,
-        p = document.createElement("p");
-      p.className = "cap " + who;
-      p.innerHTML = `<b>${label || { you: "You", x0: "X0" }[who]}</b>${html}`;
-      if (old) {
-        old.classList.add("off");
-        setTimeout(() => old.remove(), calm ? 0 : 340);
-      }
-      box.append(p);
-    },
-    clear() {
-      box.textContent = "";
-    },
-  };
-}
-/* seconds that only pass while the page they belong to is being looked at */
-export function clock() {
-  let q = [],
-    t = 0;
-  return {
-    wait: (s) => new Promise((ok) => q.push([t + s, ok])),
-    tick(dt) {
-      t += dt;
-      const due = q.filter(([a]) => a <= t);
-      if (due.length) {
-        q = q.filter(([a]) => a > t);
-        due.sort((a, b) => a[0] - b[0]).forEach(([, ok]) => ok());
-      }
-    },
-    drop() {
-      q = [];
-    },
-  };
-}

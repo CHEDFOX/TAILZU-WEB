@@ -1,0 +1,583 @@
+/* The home page: the block, the town under it, and the contact form last. The grid and the four sizes of type are css/site.css's.
+   A window that stands upright has the words under the picture and not beside it: nothing else changes. */
+canvas {
+  display: block;
+}
+#at-home {
+  --flow: cubic-bezier(0.45, 0, 0.14, 1);
+  --gutter: max(var(--edge), calc((100vw - 176 * var(--g)) / 2));
+  --round: calc(var(--g) * 2);
+}
+
+/* ---- the block: white and black, and the way down to the town ---- */
+.opening {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: calc(100 * var(--vh));
+  padding: var(--bar) var(--gutter) 0;
+}
+.block {
+  view-transition-name: stage;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: #f4f4f5 radial-gradient(#d9d9dd calc(var(--px) * 1), transparent calc(var(--px) * 1.5)) 0 0 / calc(var(--g) * 2) calc(var(--g) * 2);
+}
+.half {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+.name {
+  grid-row: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(var(--g) * 3);
+  padding: calc(var(--g) * 4) calc(var(--g) * 4) 0;
+}
+.name b {
+  display: block;
+  font-size: var(--t4);
+  font-weight: 600;
+  line-height: calc(var(--g) * 5);
+  letter-spacing: -0.035em;
+}
+.name small {
+  display: block;
+  margin-top: var(--g);
+  font-size: var(--t3);
+  color: var(--mute);
+  text-wrap: balance;
+}
+.chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--g) * 5.5);
+  height: calc(var(--g) * 5);
+  border-radius: calc(var(--g) * 1.25) calc(var(--g) * 1.25) calc(var(--g) * 2.5) calc(var(--g) * 2.5);
+  background: var(--ink);
+  color: #fff;
+  transition: transform 0.35s var(--spring);
+}
+.device {
+  grid-row: 2;
+  position: relative;
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+}
+.wee {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #cfcfd3;
+}
+.wee i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 7px;
+  background: #e3e3e6;
+}
+.wee i:first-child {
+  background: var(--ink);
+}
+.who {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 240px;
+  height: 240px;
+  transform-origin: 50% 56%;
+}
+.who canvas {
+  width: 240px;
+  height: 240px;
+  transition: opacity 0.3s;
+}
+/* while the live 3D is on its way, X0 waits a moment rather than changing its face */
+.soon .who canvas {
+  opacity: 0;
+}
+.ink {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+  background: #0a0a0a;
+}
+.ink video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: max(100cqw, min(104cqh, 150cqw));
+  height: auto;
+  aspect-ratio: 1;
+}
+.down {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--g);
+  padding: calc(var(--g) * 2);
+  font-weight: 600;
+}
+:is(.chip, .down, .letter button) svg {
+  width: calc(var(--g) * 2);
+  height: auto;
+}
+.down svg {
+  animation: nod 1.8s ease-in-out infinite;
+}
+@keyframes nod {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* ---- around town: the street, the few words on the ground in front of it, and the small blocks ---- */
+#around {
+  position: relative;
+}
+/* --sky and --page: how light the top of the picture and the ground in front of it are at this hour; --cut: where one gives way to the other, behind the picture */
+#stage {
+  position: sticky;
+  top: 0;
+  height: calc(100 * var(--vh));
+  overflow: hidden;
+  background: linear-gradient(rgb(var(--sky, 255, 255, 255)) var(--cut, 50%), rgb(var(--page, 255, 255, 255)) 0);
+  color: var(--on);
+  --on: #0b0b0c;
+  --off: #fff;
+}
+#stage.night {
+  --on: #fff;
+  --off: #0b0b0c;
+}
+/* the wide picture: its upper edge melts into the sky, its lower one already is the ground */
+.street {
+  position: absolute;
+  left: 0;
+  top: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 26%, #000 90%, transparent);
+  will-change: transform;
+}
+.street img,
+.shot :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+}
+#burst {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.party #burst {
+  visibility: visible;
+}
+/* the sky comes down a little behind the menu, so lit windows do not swallow it */
+#stage::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: calc(1.25 * var(--bar));
+  background: linear-gradient(rgba(var(--sky, 255, 255, 255), 0.94) 46%, rgba(var(--sky, 255, 255, 255), 0));
+  pointer-events: none;
+}
+#beats {
+  margin-top: calc(-100 * var(--vh));
+  pointer-events: none;
+}
+.beat {
+  height: calc(100 * var(--vh));
+}
+/* the framed picture over the wide one, and the lines to the piece of the street it shows */
+.shot,
+.sight {
+  opacity: 0;
+  transition: opacity 0.6s 0.3s;
+}
+.up :is(.shot, .sight) {
+  opacity: 1;
+}
+.shot {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  top: calc(var(--bar) + var(--g) * 3);
+  width: min(46vw, 78 * var(--vh));
+  aspect-ratio: 1.86;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--off);
+  box-shadow: 0 0 0 1.5px var(--on);
+  will-change: transform;
+}
+.shot :is(img, video) {
+  transition: opacity 0.22s;
+}
+.shot .on {
+  opacity: 1;
+}
+.shot .go {
+  animation: closer 16s cubic-bezier(0.2, 0.4, 0.4, 1) both;
+}
+@keyframes closer {
+  from {
+    transform: scale(1.015);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+.shot .flash {
+  transition: none;
+}
+.shot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.party .shot canvas {
+  visibility: visible;
+}
+/* the hour, on a small tab in the corner of the picture */
+.hour {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: calc(var(--g) * 0.5) calc(var(--g) * 1.5);
+  border-bottom-right-radius: var(--g);
+  background: var(--off);
+  color: var(--on);
+  font-size: var(--t1);
+  font-weight: 600;
+  line-height: calc(var(--g) * 2);
+  font-variant-numeric: tabular-nums;
+}
+.sight {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--on);
+  pointer-events: none;
+}
+.sight path {
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.sight path + path {
+  stroke-width: 1;
+  opacity: 0.45;
+}
+.said {
+  position: absolute;
+  z-index: 6;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--g) * 7.5);
+  pointer-events: none;
+}
+.said p {
+  display: flex;
+  font-size: var(--t3);
+  font-weight: 600;
+  text-shadow:
+    0 0 0.4em rgb(var(--page, 255, 255, 255)),
+    0 0 0.8em rgb(var(--page, 255, 255, 255));
+  animation: speak 0.45s cubic-bezier(0.2, 1.1, 0.4, 1) both;
+}
+.said b {
+  flex: none;
+  width: calc(var(--g) * 5);
+  font-weight: 400;
+  opacity: 0.74;
+}
+.said span {
+  transition: opacity 0.3s;
+}
+.said .was span {
+  font-weight: 400;
+  opacity: 0.8;
+}
+.said .off {
+  position: absolute;
+  bottom: 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+@keyframes speak {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+/* X0's voice, when it rings you */
+.voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 0.8em;
+  margin-right: 0.5em;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+.said .voice b {
+  width: 2.5px;
+  height: 10px;
+  opacity: 1;
+  border-radius: 2px;
+  background: currentColor;
+  animation: hum 1s ease-in-out infinite alternate;
+}
+.said .voice b:nth-child(odd) {
+  animation-delay: -0.5s;
+}
+.said .voice b:nth-child(3n) {
+  height: 18px;
+  animation-delay: -0.8s;
+}
+.said .voice b:nth-child(10n),
+.said .voice b:first-child {
+  height: 5px;
+}
+@keyframes hum {
+  to {
+    transform: scaleY(0.45);
+  }
+}
+/* a small block for each thing to sort: open, then filled */
+#sorted {
+  position: absolute;
+  z-index: 7;
+  left: calc(var(--gutter) - var(--g) * 0.75);
+  bottom: calc(var(--g) * 2);
+  display: flex;
+}
+#sorted button {
+  padding: calc(var(--g) * 1.25) calc(var(--g) * 0.75);
+}
+#sorted i {
+  display: block;
+  width: calc(var(--g) * 1.5);
+  height: calc(var(--g) * 1.5);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px var(--on);
+  opacity: 0.4;
+  transition:
+    background 0.25s 0.2s,
+    opacity 0.25s,
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#sorted .found i {
+  background: var(--on);
+  transform: rotate(90deg);
+}
+#sorted [aria-current="true"] i,
+#sorted button:hover i {
+  opacity: 1;
+}
+
+/* ---- the last screen: the form, a face in black, and the foot under them in the same window (--foot, from js/app.js) ---- */
+.tribe {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  min-height: calc(100 * var(--vh) - var(--foot, 0px));
+  padding: var(--bar) var(--gutter) var(--g);
+  background: #fff;
+}
+.letter {
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  grid-template-columns: minmax(0, calc(var(--g) * 64));
+  padding: calc(var(--g) * 3) calc(var(--g) * 4);
+}
+.letter > p {
+  margin-top: var(--g);
+  color: var(--mute);
+}
+.letter form {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 calc(var(--g) * 3);
+  margin-top: calc(var(--g) * 3);
+}
+.letter label {
+  position: relative;
+  padding-top: calc(var(--g) * 3);
+  border-bottom: 1px solid #c9c9cc;
+  font-size: var(--t3);
+  transition: border-color 0.3s;
+}
+.letter .wide {
+  grid-column: 1 / -1;
+}
+.letter label:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 1px var(--ink);
+}
+.letter label span {
+  position: absolute;
+  left: 0;
+  top: calc(var(--g) * 3.5);
+  color: var(--mute);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition:
+    translate 0.3s var(--flow),
+    scale 0.3s var(--flow);
+}
+.letter label:focus-within span,
+.letter :not(:placeholder-shown) + span {
+  translate: 0 calc(var(--g) * -2.5);
+  scale: 0.75;
+}
+.letter label :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: calc(var(--g) * 0.5) 0 var(--g);
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  resize: none;
+}
+.letter textarea {
+  height: calc(var(--g) * 9);
+}
+.letter .hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.post {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--g) * 2);
+  margin-top: calc(var(--g) * 2);
+}
+.post p {
+  color: var(--mute);
+}
+.post .wrong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.letter button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--g) * 1.5);
+  padding: 0;
+  font-weight: 600;
+}
+.letter button i {
+  display: grid;
+  place-items: center;
+  width: calc(var(--g) * 5.5);
+  height: calc(var(--g) * 5.5);
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  transition: scale 0.35s var(--spring);
+}
+.letter button:hover i {
+  scale: 1.08;
+}
+.letter button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.letter .sent label {
+  opacity: 0.45;
+}
+.face {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: #0a0a0a;
+  /* on the frame, not the clip: a filtered clip can show square corners through the round ones */
+  filter: grayscale(1);
+}
+.face video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 40%;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .block:hover .chip {
+    transform: translateX(var(--g)) scale(1.06);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .shot {
+    top: calc(var(--bar) + var(--g));
+    width: calc(100vw - 2 * var(--gutter));
+  }
+  .block {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.9fr) minmax(0, 1fr);
+  }
+  .name {
+    padding: calc(var(--g) * 3) calc(var(--g) * 3) 0;
+  }
+  .tribe {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(calc(var(--g) * 16), 1fr);
+  }
+  .letter {
+    padding: calc(var(--g) * 2) 0 calc(var(--g) * 3);
+  }
+  .letter form {
+    gap: 0 calc(var(--g) * 2);
+    margin-top: var(--g);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}

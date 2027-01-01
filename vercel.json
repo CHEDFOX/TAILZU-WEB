@@ -3,18 +3,18 @@
   "redirects": [
     { "source": "/:path((?!v1/|downloads/|\\.well-known/|api/).*)", "has": [{ "type": "host", "value": "tailzu.space" }], "destination": "https://x0bot.com/:path*", "statusCode": 301 },
     { "source": "/:path((?!v1/|downloads/|\\.well-known/|api/).*)", "has": [{ "type": "host", "value": "www.tailzu.space" }], "destination": "https://x0bot.com/:path*", "statusCode": 301 },
-    { "source": "/uses/email", "destination": "/mail", "statusCode": 301 },
-    { "source": "/uses/code", "destination": "/code", "statusCode": 301 },
-    { "source": "/uses/film", "destination": "/studio", "statusCode": 301 },
-    { "source": "/uses/meetings", "destination": "/meetings", "statusCode": 301 },
-    { "source": "/uses/planning", "destination": "/planner", "statusCode": 301 },
-    { "source": "/uses/routines", "destination": "/planner", "statusCode": 301 },
-    { "source": "/uses/travel", "destination": "/planner", "statusCode": 301 },
-    { "source": "/uses/languages", "destination": "/writing", "statusCode": 301 },
-    { "source": "/uses/writing", "destination": "/writing", "statusCode": 301 },
-    { "source": "/uses/files", "destination": "/computer", "statusCode": 301 },
-    { "source": "/uses/wall", "destination": "/", "statusCode": 301 },
-    { "source": "/uses/astrology", "destination": "/", "statusCode": 301 }
+    { "source": "/uses/email", "destination": "/products/mail", "statusCode": 301 },
+    { "source": "/uses/code", "destination": "/products/fix-code", "statusCode": 301 },
+    { "source": "/uses/film", "destination": "/products/films", "statusCode": 301 },
+    { "source": "/uses/meetings", "destination": "/products/meetings", "statusCode": 301 },
+    { "source": "/uses/planning", "destination": "/products/planning", "statusCode": 301 },
+    { "source": "/uses/routines", "destination": "/products/routines", "statusCode": 301 },
+    { "source": "/uses/travel", "destination": "/products/trips", "statusCode": 301 },
+    { "source": "/uses/languages", "destination": "/products/languages", "statusCode": 301 },
+    { "source": "/uses/writing", "destination": "/products/rewrite", "statusCode": 301 },
+    { "source": "/uses/files", "destination": "/products/files", "statusCode": 301 },
+    { "source": "/uses/wall", "destination": "/products/the-wall", "statusCode": 301 },
+    { "source": "/uses/astrology", "destination": "/products/astrology", "statusCode": 301 }
   ],
   "rewrites": [
     { "source": "/v1/site", "destination": "https://api.x0bot.com/v1/site" },
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "source": "/(code|computer|day|mail|meetings|planner|products|studio|writing)",
+      "source": "/(day|products|products/[a-z0-9-]+)",
       "headers": [
         { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self' 'sha256-QuOoMDJ/Arj3np3M4al3jfj/z80G4RvcqL7vItaPlWg=' https://connect.facebook.net https://www.googletagmanager.com; style-src 'self' 'unsafe-hashes' 'sha256-kELgoK46JmGjLd8UHfzN0qJToDgIB+yMtRHG8PtGL7s='; font-src 'self'; img-src 'self' https://x0bot.com data: https://www.facebook.com https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://forms.xooteq.online https://www.facebook.com https://connect.facebook.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.googletagmanager.com; manifest-src 'self'; media-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'" }
       ]

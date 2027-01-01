@@ -170,10 +170,6 @@ export function stepper(slow = () => false) {
     next,
     stops,
     stop,
-    /* nothing is moving the page, and no finger is on it */
-    get still() {
-      return to === null && !finger;
-    },
     to: (el, ms) =>
       go(Math.min(root.scrollHeight - innerHeight, Math.round(el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0))), ms),
   };

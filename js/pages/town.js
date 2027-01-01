@@ -2,8 +2,7 @@
    The whole street is in one wide picture, from the bakery to the lake, and the light on it changes with the hour; a framed picture over it goes in close on the place where something could still go wrong.
    A few small words stand on the ground in front, and a small block is filled for each thing that is sorted.
    The pictures and the short clips are made by scripts/town (a set built and lit in Blender); only the fireworks are drawn live. */
-import { $, ss, cl, calm, size, bars, tall } from "../common.js";
-import { MEDIA } from "../where.js";
+import { $, MEDIA, ss, cl, calm, size, bars, tall } from "../common.js";
 import { fireworks, mirror } from "../town/fireworks.js";
 
 /* light: which wide picture; hour: written on the framed one; shots: what is framed while you ask, and once X0 has the answer; you: what you say (call: X0 rings you instead);

@@ -1,7 +1,5 @@
 /* The first screen: one block. On its white half a phone turns into a computer with X0 riding on the edge, on its black half a pen turns. The whole block opens the day. */
-import { $, $$, calm, P } from "../common.js";
-import { DAY, TOWN } from "./places.js";
-import { MEDIA, to } from "../where.js";
+import { $, $$, MEDIA, calm, P } from "../common.js";
 import { rider } from "../x0/rider.js";
 const ARROW = (d) =>
   `<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -64,9 +62,9 @@ function device(el) {
 
 export function opening(root) {
   root.innerHTML = `<section class="opening"><h1 class="sr">X0 Bot. You say it, X0 does it.</h1>
-    <a class="block" href="${to(DAY.id)}" data-place="${DAY.id}"><span class="half"><span class="device" aria-hidden="true"></span><span class="name"><span><b>${DAY.name}</b><small>${DAY.line}</small></span><i class="chip">${ARROW("M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5")}</i></span></span>
+    <a class="block" href="/day" data-place="day"><span class="half"><span class="device" aria-hidden="true"></span><span class="name"><span><b>A day with X0</b><small>You say it. X0 does it. On your phone, then at your desk.</small></span><i class="chip">${ARROW("M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5")}</i></span></span>
       <span class="ink"><video muted playsinline loop preload="none" poster="${MEDIA}home/pen.webp" src="${MEDIA}home/pen.mp4" aria-label="A hand rolls a pen between its fingers in monochrome dots."></video></span></a>
-    <a class="down" href="${to(TOWN.id)}">Today you forgot a birthday.${ARROW("M10 3.5v13M4.5 11l5.5 5.5 5.5-5.5")}</a></section>`;
+    <a class="down" href="/#town">Today you forgot a birthday.${ARROW("M10 3.5v13M4.5 11l5.5 5.5 5.5-5.5")}</a></section>`;
   const section = $(".opening", root),
     video = $("video", root),
     draw = device($(".device", root));
@@ -77,9 +75,6 @@ export function opening(root) {
     section,
     start() {
       if (!calm) video.play?.().catch(() => {});
-    },
-    stop() {
-      video.pause();
     },
     tick: draw,
   };

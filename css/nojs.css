@@ -1,6 +1,6 @@
-/* Without JavaScript nothing can be drawn: the page says what X0 Bot is, links the rest, and gives every device its download. */
+/* Without JavaScript the home page cannot be drawn: it says what X0 Bot is, links every page, and gives every device its download.
+   The sizes are css/site.css's four. */
 .top,
-.menu,
 main,
 footer {
   display: none !important;
@@ -8,55 +8,42 @@ footer {
 .nojs {
   max-width: 640px;
   margin: 0 auto;
-  padding: 8vh 24px 0;
-  font:
-    400 18px/1.5 Geist,
-    system-ui,
-    sans-serif;
-  color: #0b0b0c;
+  padding: 64px 24px 0;
 }
 .nojs + .nojs {
-  padding-bottom: 12vh;
-}
-.nojs h1 {
-  font-size: clamp(40px, 7vw, 72px);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  margin-bottom: 24px;
+  padding: 32px 24px 96px;
 }
 .nojs h2 {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin: 28px 0 0;
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.015em;
 }
 .nojs p {
-  margin: 12px 0;
+  color: #66666a;
 }
-.nojs h2 + p {
-  margin-top: 4px;
+.nojs h1 + p {
+  margin-top: 16px;
+  font-size: 16px;
 }
 .nojs ul {
-  margin-top: 28px;
+  margin-top: 32px;
   columns: 2;
 }
 .nojs li a {
   display: inline-block;
-  padding: 5px 0;
-  font-weight: 600;
+  padding: 4px 0;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .nojs .get {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
+  gap: 8px;
 }
 .nojs .get a {
-  padding: 10px 18px;
-  border-radius: 10px 10px 22px 22px;
+  padding: 8px 16px;
+  border-radius: 8px 8px 16px 16px;
   background: #0b0b0c;
   color: #fff;
 }

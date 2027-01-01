@@ -1,7 +1,6 @@
 /* The home page's last screen: write to us. The message goes to Xooteq Mail's forms service, which puts it in X0 Bot's inbox
    (where it lands is set there, not here; the Content-Security-Policy in vercel.json names the address too). */
-import { $, calm } from "../common.js";
-import { MEDIA } from "../where.js";
+import { $, MEDIA, calm } from "../common.js";
 
 const FORM = "https://forms.xooteq.online/s/x0_D230kZjZZ4tC";
 const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;

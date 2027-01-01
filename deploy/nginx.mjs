@@ -129,7 +129,7 @@ const rewrites = vercel.rewrites.map((r) => {
 
 // ---- redirects: a page of ours that has moved, and the old hosts, all to x0bot.com ----
 const MOVED = vercel.redirects.filter((r) => !r.has);
-for (const r of MOVED) if (!/^(\/[a-z-]+)+$/.test(r.source) || !/^\/[a-z-]*$/.test(r.destination) || r.statusCode !== 301) fail(`redirect ${r.source} → ${r.destination}: only a plain path to a plain path, with 301, is understood`);
+for (const r of MOVED) if (!/^(\/[a-z-]+)+$/.test(r.source) || !/^(\/|(\/[a-z0-9-]+)+)$/.test(r.destination) || r.statusCode !== 301) fail(`redirect ${r.source} → ${r.destination}: only a plain path to a plain path, with 301, is understood`);
 const byHost = new Map();
 for (const r of vercel.redirects.filter((r) => r.has)) {
   const host = (r.has || []).find((h) => h.type === "host");
