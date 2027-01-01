@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,20 +61,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#work">Work</a></p>
 <h1>Ask for the file. Get the file.</h1>
-<p class="lead">A letter in Word, a sheet that adds up, slides for Monday. Or hand it a long one, and ask what it says.</p>
-<a class="visor" href="/download" data-place="documents">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/documents.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Leave on Friday, my sister’s wedding. In Word.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Writes it, politely</li><li>Lays it out as a letter</li><li>Gives you a real Word file</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><figure class="art print"><img src="/media/made/letter.webp" alt="" width="930" height="1230" loading="lazy" decoding="async"></figure></div></div></div>
+<p class="lead">A letter in Word, a sheet that adds up, slides for Monday. Or hand it a long one, and ask what it says.</p></div>
+<a class="visor" href="/download" data-place="documents">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Leave on Friday, my sister’s wedding. In Word.”</p><figure class="toy"><img src="/media/toys/documents.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Writes it, politely</b><span>Friday, the wedding, back on Monday</span></li><li><b>Lays it out as a letter</b><span>Date, greeting, your name at the end</span></li><li><b>Gives you a real Word file</b><span>Open it, change it, print it</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><figure class="art print"><img src="/media/made/letter.webp" alt="" width="930" height="1230" loading="lazy" decoding="async"></figure></div></div>
 </section>
 <section class="made"><figure><div class="pic"><div class="in"><figure class="art wide"><img src="/media/made/sheet-sum.webp" alt="" width="1460" height="1020" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Put last month’s sales in Excel.”</b><span>The sums still work when you open it.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><figure class="art wide"><img src="/media/made/slide-1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Five slides on our Diwali offer.”</b><span>For PowerPoint. Change a word, or all of them.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/lease.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“What does this contract say about leaving?”</b><span>Hand it forty pages. Ask for one line.</span></figcaption></figure></section>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/lease.webp" src="/media/made/lease.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“What does this contract say about leaving?”</b><span>Hand it forty pages. Ask for one line.</span></figcaption></figure></section>
 <p class="sample">Samples, made for this page</p>
-<dl class="know"><div><dt>How long can it be?</dt><dd>About eight pages, or three hundred rows at a time.</dd></div><div><dt>Does it change my original?</dt><dd>No. You get a new file.</dd></div><div><dt>How long are files kept?</dt><dd>Thirty days, unless you keep them.</dd></div></dl>
-<nav class="near"><h2>More in Work</h2><ul class="things"><li><a href="/products/mail"><img class="toy" src="/media/toys/mail-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Business mail</b></a></li><li><a href="/products/meetings"><img class="toy" src="/media/toys/meetings-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Meeting notes</b></a></li><li><a href="/products/research"><img class="toy" src="/media/toys/research-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Research</b></a></li><li><a href="/products/connected-apps"><img class="toy" src="/media/toys/connected-apps-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Connected apps</b></a></li></ul></nav>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Hand it the long one</dt><dd>A PDF, a sheet, a photo of a letter.</dd></div><div><dt>Change it by saying so</dt><dd>It makes a new one. The old one stays.</dd></div><div><dt>Up to eight files</dt><dd>With one question.</dd></div><div><dt>How long can it be?</dt><dd>About eight pages, or three hundred rows at a time.</dd></div><div><dt>Does it change my original?</dt><dd>No. You get a new file.</dd></div><div><dt>How long are files kept?</dt><dd>Thirty days, unless you keep them.</dd></div></dl></section>
+<nav class="near"><h2>More in Work</h2><ul><li><a href="/products/mail"><b>Business mail</b><span>Every customer, answered in your voice.</span></a></li><li><a href="/products/meetings"><b>Meeting notes</b><span>You talk. It writes it down.</span></a></li><li><a href="/products/research"><b>Research</b><span>An answer, and where it came from.</span></a></li><li><a href="/products/connected-apps"><b>Connected apps</b><span>Your calendar, docs and tasks, by asking.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

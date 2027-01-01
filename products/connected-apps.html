@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#work">Work</a></p>
 <h1>Your apps, one sentence away.</h1>
-<p class="lead">X0 looks things up when you ask, and shows you every change, word for word, before it makes it.</p>
-<a class="visor" href="/download" data-place="connected-apps">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/connected-apps.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Find 30 free minutes on Friday, and put Dev in it.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Opens your Google Calendar</li><li>Finds 3:30, free</li><li>Shows you the invite first</li><li>Adds it on your yes</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><figure class="art full"><img src="/media/made/slot.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div></div>
+<p class="lead">X0 looks things up when you ask, and shows you every change, word for word, before it makes it.</p></div>
+<a class="visor" href="/download" data-place="connected-apps">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Find 30 free minutes on Friday, and put Dev in it.”</p><figure class="toy"><img src="/media/toys/connected-apps.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Opens your Google Calendar</b><span>Only to look, so far</span></li><li><b>Finds 3:30, free</b><span>Between two meetings</span></li><li><b>Shows you the invite first</b><span>Word for word</span></li><li><b>Adds it on your yes</b><span>Friday, 3:30, with Dev</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/slot.webp" src="/media/made/slot.mp4" width="1000" height="1000"></video></figure></div></div>
 </section>
-<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/expenses.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Add 20, chai, to my Expenses sheet.”</b><span>One line, in the right row.</span></figcaption></figure>
+<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/expenses.webp" src="/media/made/expenses.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Add 20, chai, to my Expenses sheet.”</b><span>One line, in the right row.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card"><p class="t">Due</p><ul class="rows"><li><span>Physics, chapter 4</span><span class="r">Wed</span></li><li><span>Essay, one page</span><span class="r">Fri</span></li></ul></div></div></div><figcaption><b>“What’s due in Classroom this week?”</b><span>It reads, so you don’t have to look.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card box"><small>WhatsApp, to Riya</small><p>Running ten minutes late. Start without me!<i class="caret"></i></p></div></div></div><figcaption><b>“Tell Riya I’m running late.”</b><span>On WhatsApp: it opens filled in, you press send.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Does it read my email?</dt><dd>No. It writes one and opens it in Gmail for you to send.</dd></div><div><dt>Can it see all my Google files?</dt><dd>No. Only the Docs, Sheets and Forms it made itself.</dd></div><div><dt>Will it delete by itself?</dt><dd>Never. Deleting and paying ask every single time.</dd></div></dl>
-<nav class="near"><h2>More in Work</h2><ul class="things"><li><a href="/products/mail"><img class="toy" src="/media/toys/mail-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Business mail</b></a></li><li><a href="/products/meetings"><img class="toy" src="/media/toys/meetings-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Meeting notes</b></a></li><li><a href="/products/documents"><img class="toy" src="/media/toys/documents-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Documents</b></a></li><li><a href="/products/research"><img class="toy" src="/media/toys/research-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Research</b></a></li></ul></nav>
+<section class="know"><h2>Good to know</h2><dl><div><dt>You set how far it goes</dt><dd>For each app, one by one.</dd></div><div><dt>Disconnect</dt><dd>Any time.</dd></div><div><dt>Nothing to connect</dt><dd>Some just open, filled in. You press the last button.</dd></div><div><dt>Does it read my email?</dt><dd>No. It writes one and opens it in Gmail for you to send.</dd></div><div><dt>Can it see all my Google files?</dt><dd>No. Only the Docs, Sheets and Forms it made itself.</dd></div><div><dt>Will it delete by itself?</dt><dd>Never. Deleting and paying ask every single time.</dd></div></dl></section>
+<nav class="near"><h2>More in Work</h2><ul><li><a href="/products/mail"><b>Business mail</b><span>Every customer, answered in your voice.</span></a></li><li><a href="/products/meetings"><b>Meeting notes</b><span>You talk. It writes it down.</span></a></li><li><a href="/products/documents"><b>Documents</b><span>Ask for the file. Get the file.</span></a></li><li><a href="/products/research"><b>Research</b><span>An answer, and where it came from.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

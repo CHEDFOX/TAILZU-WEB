@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#writing">Writing</a></p>
 <h1>Select it. Say what should change.</h1>
-<p class="lead">The words change where they stand. And when you owe an answer, say the gist: X0 writes the rest.</p>
-<a class="visor" href="/download" data-place="rewrite">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/rewrite.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Friendlier, and half as long.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Reads what you selected</li><li>Keeps the facts</li><li>Changes the tone</li><li>Puts it back in the same place</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><div class="card swap"><p class="was">As per my last email, the invoice is still pending and I need it at the earliest.</p><p>Hi Dev, could you send the invoice when you get a minute? Thank you!</p></div></div></div></div>
+<p class="lead">The words change where they stand. And when you owe an answer, say the gist: X0 writes the rest.</p></div>
+<a class="visor" href="/download" data-place="rewrite">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Friendlier, and shorter.”</p><figure class="toy" data-head="274 358 332 330 11"><img src="/media/toys/rewrite.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Reads what you selected</b><span>Seventeen words, slightly cross</span></li><li><b>Keeps the facts</b><span>It’s the invoice, and it’s late</span></li><li><b>Changes the tone</b><span>From cross to kind</span></li><li><b>Puts it back in the same place</b><span>Your screen doesn’t move</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><div class="card swap"><p class="was">As per my last email, the invoice is still pending and I need it at the earliest.</p><p>Hi Dev, could you send the invoice when you get a minute? Thank you!</p></div></div></div>
 </section>
 <section class="made"><figure><div class="pic"><div class="in"><div class="card box"><small>Reply to Anita</small><p>Yes, happy to! Could we make it after six?<i class="caret"></i></p></div></div></div><figcaption><b>“Tell her yes, but after six.”</b><span>Only the gist. It writes the reply.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/word.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Explain this.”</b><span>Nothing changes. You get the meaning.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/gist.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Three lines. No more.”</b><span>From forty to three, and it means the same.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Does it work on a phone?</dt><dd>Replies do, from the X0 keyboard. Rewriting a selection is for the computer.</dd></div><div><dt>Does it send my reply?</dt><dd>No. It writes, you press send.</dd></div><div><dt>Private fields?</dt><dd>Never read, never changed.</dd></div></dl>
-<nav class="near"><h2>More in Writing</h2><ul class="things"><li><a href="/products/dictation"><img class="toy" src="/media/toys/dictation-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Dictation</b></a></li><li><a href="/products/keyboard"><img class="toy" src="/media/toys/keyboard-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Phone keyboard</b></a></li><li><a href="/products/tones"><img class="toy" src="/media/toys/tones-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Tones</b></a></li><li><a href="/products/languages"><img class="toy" src="/media/toys/languages-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Languages</b></a></li><li><a href="/products/words-and-shortcuts"><img class="toy" src="/media/toys/words-and-shortcuts-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Your words</b></a></li><li><a href="/products/history"><img class="toy" src="/media/toys/history-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>What you said</b></a></li><li><a href="/products/learn-a-language"><img class="toy" src="/media/toys/learn-a-language-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Learn a language</b></a></li></ul></nav>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/word.webp" src="/media/made/word.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Explain this.”</b><span>Nothing changes. You get the meaning.</span></figcaption></figure>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/gist.webp" src="/media/made/gist.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Three lines. No more.”</b><span>From forty to three, and it means the same.</span></figcaption></figure></section>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Again, until it’s right</dt><dd>Say “shorter” twice. It doesn’t mind.</dd></div><div><dt>A whole paragraph</dt><dd>Select it, name a language, and it’s translated.</dd></div><div><dt>From the gist</dt><dd>Put the cursor in the reply box, and say what you mean.</dd></div><div><dt>Does it work on a phone?</dt><dd>Replies do, from the X0 keyboard. Rewriting a selection is for the computer.</dd></div><div><dt>Does it send my reply?</dt><dd>No. It writes, you press send.</dd></div><div><dt>Private fields?</dt><dd>Never read, never changed.</dd></div></dl></section>
+<nav class="near"><h2>More in Writing</h2><ul><li><a href="/products/dictation"><b>Dictation</b><span>Talk. It’s typed, clean.</span></a></li><li><a href="/products/keyboard"><b>Phone keyboard</b><span>A keyboard that listens.</span></a></li><li><a href="/products/tones"><b>Tones</b><span>Sixteen ways to sound. One is yours.</span></a></li><li><a href="/products/languages"><b>Languages</b><span>Speak yours. Write theirs.</span></a></li><li><a href="/products/words-and-shortcuts"><b>Your words</b><span>Names right. Long things short.</span></a></li><li><a href="/products/history"><b>What you said</b><span>Every word you spoke, findable.</span></a></li><li><a href="/products/learn-a-language"><b>Learn a language</b><span>By saying it, not tapping it.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

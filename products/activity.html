@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#your-day">Your day</a></p>
 <h1>What needs you. What’s done.</h1>
-<p class="lead">One page for everything X0 is doing. What waits for your yes is on top, and you answer it right there.</p>
-<a class="visor" href="/download" data-place="activity">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/activity.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“What needs me?”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Puts what waits on top</li><li>Shows what’s under way</li><li>Files away what’s done</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><div class="card"><p class="t">Needs you</p><ul class="rows"><li><span>Electricity, last day today</span><span class="r">Pay</span></li><li><span>Reply to the landlord</span><span class="r">Read</span></li></ul></div><div class="card"><p class="t">In progress</p><ul class="rows"><li><span>Your film, shot 4 of 6</span><span class="r">3 min</span></li></ul></div></div></div></div>
+<p class="lead">One page for everything X0 is doing. What waits for your yes is on top, and you answer it right there.</p></div>
+<a class="visor" href="/download" data-place="activity">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“What needs me?”</p><figure class="toy" data-head="307 23 347 349 11"><img src="/media/toys/activity.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Puts what waits on top</b><span>The electricity bill, last day today</span></li><li><b>Shows what’s under way</b><span>Your film, shot 4 of 6</span></li><li><b>Files away what’s done</b><span>Kept for thirty days</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><div class="card"><p class="t">Needs you</p><ul class="rows"><li><span>Electricity, last day today</span><span class="r">Pay</span></li><li><span>Reply to the landlord</span><span class="r">Read</span></li></ul></div><div class="card"><p class="t">In progress</p><ul class="rows"><li><span>Your film, shot 4 of 6</span><span class="r">3 min</span></li></ul></div></div></div>
 </section>
 <section class="made"><figure><div class="pic"><div class="in"><div class="card"><p class="t">Add Dev to Friday’s meeting?</p><ul class="rows"><li><span>Design review</span><span class="r">Fri, 2:30</span></li></ul><p class="keys"><b>Yes</b><span>No</span></p></div></div></div><figcaption><b>“Add Dev to Friday’s meeting.”</b><span>You see what you’re saying yes to.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card"><p class="t">Marked as paid</p><p class="keys"><b>Undo, 8 seconds</b></p></div></div></div><figcaption><b>“Undo that.”</b><span>Most answers can be taken back for ten seconds.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/month.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“What did you do this month?”</b><span>Everything it finished, day by day.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Where is it?</dt><dd>The second tab on your phone, and in the window on your computer.</dd></div><div><dt>Will it ping me for everything?</dt><dd>Only for what needs you, unless you say otherwise.</dd></div><div><dt>How far back does it go?</dt><dd>Thirty days.</dd></div></dl>
-<nav class="near"><h2>More in Your day</h2><ul class="things"><li><a href="/products/planning"><img class="toy" src="/media/toys/planning-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Planning</b></a></li><li><a href="/products/reminders"><img class="toy" src="/media/toys/reminders-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Reminders</b></a></li><li><a href="/products/bills"><img class="toy" src="/media/toys/bills-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Bills & debts</b></a></li><li><a href="/products/routines"><img class="toy" src="/media/toys/routines-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Routines</b></a></li><li><a href="/products/errands"><img class="toy" src="/media/toys/errands-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Errands</b></a></li><li><a href="/products/family"><img class="toy" src="/media/toys/family-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Family & friends</b></a></li><li><a href="/products/home-screen"><img class="toy" src="/media/toys/home-screen-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Home screen</b></a></li></ul></nav>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/month.webp" src="/media/made/month.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“What did you do this month?”</b><span>Everything it finished, day by day.</span></figcaption></figure></section>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Answer in the row</dt><dd>You see every word of what you’re saying yes to.</dd></div><div><dt>Didn’t finish?</dt><dd>It says so.</dd></div><div><dt>Pay opens your own app</dt><dd>No payment is made here.</dd></div><div><dt>Where is it?</dt><dd>The second tab on your phone, and in the window on your computer.</dd></div><div><dt>Will it ping me for everything?</dt><dd>Only for what needs you, unless you say otherwise.</dd></div><div><dt>How far back does it go?</dt><dd>Thirty days.</dd></div></dl></section>
+<nav class="near"><h2>More in Your day</h2><ul><li><a href="/products/planning"><b>Planning</b><span>Say it, and it’s on your day.</span></a></li><li><a href="/products/reminders"><b>Reminders</b><span>It asks again until it’s done.</span></a></li><li><a href="/products/bills"><b>Bills & debts</b><span>Who owes what, to the last coin.</span></a></li><li><a href="/products/routines"><b>Routines</b><span>Say it once. It happens every week.</span></a></li><li><a href="/products/errands"><b>Errands</b><span>Three things in one breath.</span></a></li><li><a href="/products/family"><b>Family & friends</b><span>Ask once. Somebody says yes.</span></a></li><li><a href="/products/home-screen"><b>Home screen</b><span>Answer without opening anything.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#your-day">Your day</a></p>
 <h1>Say it once. It happens every week.</h1>
-<p class="lead">The Friday summary, the morning news, the check you keep forgetting. On time, even with the app closed.</p>
-<a class="visor" href="/download" data-place="routines">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/routines.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Every Friday at five, sum up my week.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Saves it: Fridays, 5 PM</li><li>Runs by itself, phone off or on</li><li>Brings you the answer</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><figure class="art full"><img src="/media/made/week.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div></div>
+<p class="lead">The Friday summary, the morning news, the check you keep forgetting. On time, even with the app closed.</p></div>
+<a class="visor" href="/download" data-place="routines">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Every Friday at five, sum up my week.”</p><figure class="toy" data-head="453 177 308 309 11"><img src="/media/toys/routines.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Saves it: Fridays, 5 PM</b><span>In your own time zone</span></li><li><b>Runs by itself, phone off or on</b><span>You can be on a plane</span></li><li><b>Brings you the answer</b><span>14 things done, most on Wednesday</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/week.webp" src="/media/made/week.mp4" width="1000" height="1000"></video></figure></div></div>
 </section>
-<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/front.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Weekdays at eight, the top tech news.”</b><span>Read for you, so you can skip most of it.</span></figcaption></figure>
+<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/front.webp" src="/media/made/front.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Weekdays at eight, the top tech news.”</b><span>Read for you, so you can skip most of it.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card"><p class="t">Your site</p><ul class="rows"><li><span>8:00</span><span class="r">Up</span></li><li><span>10:00</span><span class="r">Up</span></li><li><span>12:00</span><span class="r">Slow, 4 s</span></li></ul></div></div></div><figcaption><b>“Every two hours, is the site up?”</b><span>As often as every fifteen minutes.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/subs.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“On the first, list my subscriptions.”</b><span>Once a month, no surprises.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Does my phone have to be on?</dt><dd>No. It runs without you, and the answer waits.</dd></div><div><dt>Does it still ask?</dt><dd>Yes. Anything that sends, deletes or pays waits for you.</dd></div><div><dt>What if one fails?</dt><dd>You’re told. After three in a row, it pauses itself.</dd></div></dl>
-<nav class="near"><h2>More in Your day</h2><ul class="things"><li><a href="/products/planning"><img class="toy" src="/media/toys/planning-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Planning</b></a></li><li><a href="/products/reminders"><img class="toy" src="/media/toys/reminders-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Reminders</b></a></li><li><a href="/products/bills"><img class="toy" src="/media/toys/bills-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Bills & debts</b></a></li><li><a href="/products/errands"><img class="toy" src="/media/toys/errands-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Errands</b></a></li><li><a href="/products/activity"><img class="toy" src="/media/toys/activity-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Activity</b></a></li><li><a href="/products/family"><img class="toy" src="/media/toys/family-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Family & friends</b></a></li><li><a href="/products/home-screen"><img class="toy" src="/media/toys/home-screen-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Home screen</b></a></li></ul></nav>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/subs.webp" src="/media/made/subs.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“On the first, list my subscriptions.”</b><span>Once a month, no surprises.</span></figcaption></figure></section>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Your morning, read for you</dt><dd>The news you care about, or the weather somewhere else.</dd></div><div><dt>Up to twenty</dt><dd>Each with its own day and hour.</dd></div><div><dt>Not a reminder</dt><dd>A reminder tells you to do it. A routine does it.</dd></div><div><dt>Does my phone have to be on?</dt><dd>No. It runs without you, and the answer waits.</dd></div><div><dt>Does it still ask?</dt><dd>Yes. Anything that sends, deletes or pays waits for you.</dd></div><div><dt>What if one fails?</dt><dd>You’re told. After three in a row, it pauses itself.</dd></div></dl></section>
+<nav class="near"><h2>More in Your day</h2><ul><li><a href="/products/planning"><b>Planning</b><span>Say it, and it’s on your day.</span></a></li><li><a href="/products/reminders"><b>Reminders</b><span>It asks again until it’s done.</span></a></li><li><a href="/products/bills"><b>Bills & debts</b><span>Who owes what, to the last coin.</span></a></li><li><a href="/products/errands"><b>Errands</b><span>Three things in one breath.</span></a></li><li><a href="/products/activity"><b>Activity</b><span>What needs you. What’s done.</span></a></li><li><a href="/products/family"><b>Family & friends</b><span>Ask once. Somebody says yes.</span></a></li><li><a href="/products/home-screen"><b>Home screen</b><span>Answer without opening anything.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

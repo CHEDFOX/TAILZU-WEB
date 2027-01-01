@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#your-day">Your day</a></p>
 <h1>Your day, already in order.</h1>
-<p class="lead">Say what’s coming, or photograph it. X0 puts it in its place and points out what clashes.</p>
-<a class="visor" href="/download" data-place="planning">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/planning.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Dentist Tuesday at eleven, dinner at Maa’s at eight, and where does the gym fit?”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Hears three things, not one</li><li>Sees the design review at 11:30</li><li>Asks, then moves it to 2:30</li><li>Finds a free hour for the gym</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><figure class="art full"><img src="/media/made/dayline.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div></div>
+<p class="lead">Say what’s coming, or photograph it. X0 puts it in its place and points out what clashes.</p></div>
+<a class="visor" href="/download" data-place="planning">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Dentist Tuesday at eleven, dinner at Maa’s at eight, and where does the gym fit?”</p><figure class="toy" data-head="377 25 254 255 11"><img src="/media/toys/planning.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Hears three things, not one</b><span>Dentist, dinner, gym</span></li><li><b>Sees the design review at 11:30</b><span>It clashes with the dentist</span></li><li><b>Asks, then moves it to 2:30</b><span>From three times that are free</span></li><li><b>Finds a free hour for the gym</b><span>5:30 to 6:30, before dinner</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/dayline.webp" src="/media/made/dayline.mp4" width="1000" height="1000"></video></figure></div></div>
 </section>
-<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/notice.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Add this.”</b><span>A photo of the school notice is enough.</span></figcaption></figure>
+<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/notice.webp" src="/media/made/notice.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Add this.”</b><span>A photo of the school notice is enough.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card"><p class="t">Pottery, Fridays at six</p><ul class="rows"><li><span>16 January</span><span class="r">Off</span></li><li><span>23 January</span><span class="r">On</span></li><li><span>30 January</span><span class="r">On</span></li></ul></div></div></div><figcaption><b>“Take just this Friday’s class off.”</b><span>One week changes. The rest stays.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><p class="tags"><span class="on">Google</span><span>Outlook</span><span><span class="asis">iCloud</span></span></p><div class="card"><p class="t">Today, both</p><ul class="rows"><li><span>Standup</span><span class="r">Work</span></li><li><span>Dentist</span><span class="r">You</span></li></ul></div></div></div><figcaption><b>“Link my work calendar.”</b><span>See it beside your own. It only reads.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Will it change my plan by itself?</dt><dd>Only what you share with a clear date, and with Undo. You can switch that off.</dd></div><div><dt>How far ahead?</dt><dd>Today and tomorrow in full, and up to eight weeks.</dd></div><div><dt>Phone or computer?</dt><dd>Both, with the same day on each.</dd></div></dl>
-<nav class="near"><h2>More in Your day</h2><ul class="things"><li><a href="/products/reminders"><img class="toy" src="/media/toys/reminders-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Reminders</b></a></li><li><a href="/products/bills"><img class="toy" src="/media/toys/bills-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Bills & debts</b></a></li><li><a href="/products/routines"><img class="toy" src="/media/toys/routines-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Routines</b></a></li><li><a href="/products/errands"><img class="toy" src="/media/toys/errands-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Errands</b></a></li><li><a href="/products/activity"><img class="toy" src="/media/toys/activity-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Activity</b></a></li><li><a href="/products/family"><img class="toy" src="/media/toys/family-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Family & friends</b></a></li><li><a href="/products/home-screen"><img class="toy" src="/media/toys/home-screen-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Home screen</b></a></li></ul></nav>
+<section class="know"><h2>Good to know</h2><dl><div><dt>You see it first</dt><dd>The card comes before anything is saved.</dd></div><div><dt>A PDF, a screenshot</dt><dd>The dates come out, ready to add.</dd></div><div><dt>Clashes, caught early</dt><dd>With three other times to pick from.</dd></div><div><dt>Will it change my plan by itself?</dt><dd>Only what you share with a clear date, and with Undo. You can switch that off.</dd></div><div><dt>How far ahead?</dt><dd>Today and tomorrow in full, and up to eight weeks.</dd></div><div><dt>Phone or computer?</dt><dd>Both, with the same day on each.</dd></div></dl></section>
+<nav class="near"><h2>More in Your day</h2><ul><li><a href="/products/reminders"><b>Reminders</b><span>It asks again until it’s done.</span></a></li><li><a href="/products/bills"><b>Bills & debts</b><span>Who owes what, to the last coin.</span></a></li><li><a href="/products/routines"><b>Routines</b><span>Say it once. It happens every week.</span></a></li><li><a href="/products/errands"><b>Errands</b><span>Three things in one breath.</span></a></li><li><a href="/products/activity"><b>Activity</b><span>What needs you. What’s done.</span></a></li><li><a href="/products/family"><b>Family & friends</b><span>Ask once. Somebody says yes.</span></a></li><li><a href="/products/home-screen"><b>Home screen</b><span>Answer without opening anything.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

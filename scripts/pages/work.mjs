@@ -12,13 +12,24 @@ export default {
       title: "Business Mail That Answers Customers For You — X0 Bot",
       h: "Every customer gets an answer.",
       p: "Bring your domain. X0 sets up the mailbox, reads your website to learn the business, and writes the replies.",
-      say: "Do you deliver to Pune? Asha, 11:48 PM",
-      does: ["Sees a question, not a complaint", "Finds your delivery page", "Writes it the way you do", "Waits two minutes, in case you answer first"],
+      who: "Asha asks, 11:48 PM",
+      say: "Do you deliver to Pune?",
+      does: [
+        ["Sees a question, not a complaint", "A complaint would wait for you"],
+        ["Finds your delivery page", "Pune, two days, free over ₹1,000"],
+        ["Writes it the way you do", "Short, warm, first names"],
+        ["Waits two minutes, in case you answer first", "Then it looks again, and sends"],
+      ],
       get: [card("Re: Delivery", "<p>Hi Asha, yes, we do. Two days, and free over ₹1,000. Shall I keep one aside for you?</p>", keys("Send", "Change it"))],
       ex: [
         ["What needs me today?", "Money, complaints and legal matters always wait for you.", art("waiting", "full")],
         ["Shorter, and offer a call.", "Change it in a word. It learns from that.", box("Hi Ravi, yes. Easier by phone? I’m free at four.", "Draft")],
         ["When it says “invoice,” move it to Billing.", "Sorted before you look.", art("sorted", "full")],
+      ],
+      more: [
+        ["Your old mail stays", "Pointing a domain here moves only what’s new."],
+        ["It learns", "From every word you change."],
+        ["One line on each", "Questions, orders, sales, bills."],
       ],
       know: [
         ["Do I need my own domain?", "Yes. You add four records, each with a copy button and a live check."],
@@ -34,7 +45,11 @@ export default {
       h: "You talk. It writes it down.",
       p: "On a call, in a room, or with X0 there for you. Afterwards: what was decided, and who does what.",
       say: "Take notes.",
-      does: ["Listens, and tells voices apart", "Separates deciding from chatting", "Puts a name on every job"],
+      does: [
+        ["Listens, and tells voices apart", "You, Asha, Ravi"],
+        ["Separates deciding from chatting", "One decision, in 24 minutes"],
+        ["Puts a name on every job", "Three jobs. One is yours"],
+      ],
       get: [
         card(
           "Launch, 24 minutes",
@@ -56,6 +71,11 @@ export default {
           card("Launch, 12 January", note("In your Google Docs")),
         ],
       ],
+      more: [
+        ["On your computer", "Say “take notes.” Nobody has to join the call."],
+        ["Read it in eighteen languages", "What was really said is there, too."],
+        ["Like any guest", "Somebody has to let it into the call."],
+      ],
       know: [
         ["Should I tell people?", "Yes. In a call, X0 says who it is and whom it’s for."],
         ["Is the sound kept?", "X0 keeps the words. For a call it joins, the meeting service keeps its recording for seven days."],
@@ -71,12 +91,21 @@ export default {
       h: "Ask for the file. Get the file.",
       p: "A letter in Word, a sheet that adds up, slides for Monday. Or hand it a long one, and ask what it says.",
       say: "Leave on Friday, my sister’s wedding. In Word.",
-      does: ["Writes it, politely", "Lays it out as a letter", "Gives you a real Word file"],
+      does: [
+        ["Writes it, politely", "Friday, the wedding, back on Monday"],
+        ["Lays it out as a letter", "Date, greeting, your name at the end"],
+        ["Gives you a real Word file", "Open it, change it, print it"],
+      ],
       get: [art("letter", "print")],
       ex: [
         ["Put last month’s sales in Excel.", "The sums still work when you open it.", art("sheet-sum", "wide")],
         ["Five slides on our Diwali offer.", "For PowerPoint. Change a word, or all of them.", art("slide-1", "wide")],
         ["What does this contract say about leaving?", "Hand it forty pages. Ask for one line.", art("lease", "full")],
+      ],
+      more: [
+        ["Hand it the long one", "A PDF, a sheet, a photo of a letter."],
+        ["Change it by saying so", "It makes a new one. The old one stays."],
+        ["Up to eight files", "With one question."],
       ],
       know: [
         ["How long can it be?", "About eight pages, or three hundred rows at a time."],
@@ -92,7 +121,12 @@ export default {
       h: "An answer, and where it came from.",
       p: "X0 searches, opens the pages and reads them, then tells you what they say and which one said it.",
       say: "Which of these two phones lasts longer?",
-      does: ["Searches for real tests", "Opens and reads the pages", "Compares what they measured", "Says where they disagree"],
+      does: [
+        ["Searches for real tests", "Not what the makers say"],
+        ["Opens and reads the pages", "All of it, not just the first lines"],
+        ["Compares what they measured", "11.6 hours against 13.7"],
+        ["Says where they disagree", "Here, both tests agree"],
+      ],
       get: [art("battery", "full")],
       ex: [
         ["What’s the last date to apply?", "Paste a link. Ask only for your part.", art("clipping", "full")],
@@ -110,6 +144,11 @@ export default {
         ],
         ["Will it rain on Saturday?", "Quick ones come quickly.", art("sky", "full")],
       ],
+      more: [
+        ["A quick one", "Weather, currencies, metro times, the news."],
+        ["No web, no guess", "If it couldn’t get through, it says that."],
+        ["Thirty deep ones a day", "And two hundred searches."],
+      ],
       know: [
         ["What if it finds nothing?", "It says so."],
         ["Is it always right?", "No. That’s why the sources are there."],
@@ -124,7 +163,12 @@ export default {
       h: "Your apps, one sentence away.",
       p: "X0 looks things up when you ask, and shows you every change, word for word, before it makes it.",
       say: "Find 30 free minutes on Friday, and put Dev in it.",
-      does: ["Opens your Google Calendar", "Finds 3:30, free", "Shows you the invite first", "Adds it on your yes"],
+      does: [
+        ["Opens your Google Calendar", "Only to look, so far"],
+        ["Finds 3:30, free", "Between two meetings"],
+        ["Shows you the invite first", "Word for word"],
+        ["Adds it on your yes", "Friday, 3:30, with Dev"],
+      ],
       get: [art("slot", "full")],
       ex: [
         ["Add 20, chai, to my Expenses sheet.", "One line, in the right row.", art("expenses", "full")],
@@ -140,6 +184,11 @@ export default {
           ),
         ],
         ["Tell Riya I’m running late.", "On WhatsApp: it opens filled in, you press send.", box("Running ten minutes late. Start without me!", "WhatsApp, to Riya")],
+      ],
+      more: [
+        ["You set how far it goes", "For each app, one by one."],
+        ["Disconnect", "Any time."],
+        ["Nothing to connect", "Some just open, filled in. You press the last button."],
       ],
       know: [
         ["Does it read my email?", "No. It writes one and opens it in Gmail for you to send."],

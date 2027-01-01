@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,20 +61,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#pictures-and-film">Pictures & film</a></p>
 <h1>The photo, a second later.</h1>
-<p class="lead">Take a still picture, yours or one X0 made, and say what should move.</p>
-<a class="visor" href="/download" data-place="moving-pictures">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/moving-pictures.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Let it rain. Bring the rickshaw closer.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Looks at what could move</li><li>Moves the rain and the lights</li><li>Adds the sound of it</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><figure class="ph full clip"><video muted playsinline loop preload="none" poster="/media/day/shot-1.webp" src="/media/day/film.mp4"></video><button type="button" data-hear aria-pressed="false"><span>Hear it</span></button></figure></div></div></div>
+<p class="lead">Take a still picture, yours or one X0 made, and say what should move.</p></div>
+<a class="visor" href="/download" data-place="moving-pictures">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Let it rain. Bring the rickshaw closer.”</p><figure class="toy"><img src="/media/toys/moving-pictures.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Looks at what could move</b><span>Rain, lights, one rickshaw</span></li><li><b>Moves the rain and the lights</b><span>The street holds still</span></li><li><b>Adds the sound of it</b><span>Press it, and listen</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><figure class="ph full clip"><video muted playsinline loop preload="none" poster="/media/day/shot-1.webp" src="/media/day/film.mp4"></video><button type="button" data-hear aria-pressed="false"><span>Hear it</span></button></figure></div></div>
 </section>
 <section class="made"><figure><div class="pic"><div class="in"><figure class="ph full"><img src="/media/day/shot-1.webp" alt="" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“From this one picture.”</b><span>This is all it started with.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><figure class="full model"><img src="/media/toys/m-bottle.webp" alt="" width="960" height="800" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Turn the bottle slowly.”</b><span>One good photo is enough for a product clip.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="strip"><figure class="ph sq grey"><img src="/media/goods/jug.webp" alt="" loading="lazy" decoding="async"></figure><figure class="ph sq grey"><img src="/media/goods/powder.webp" alt="" loading="lazy" decoding="async"></figure><figure class="ph sq grey"><img src="/media/goods/lamps.webp" alt="" loading="lazy" decoding="async"></figure></div></div></div><figcaption><b>“The same move, on all ten.”</b><span>Liked it once? Use it again.</span></figcaption></figure></section>
 <p class="sample">A sample, made for this page</p>
-<dl class="know"><div><dt>How long is the clip?</dt><dd>A few seconds. It takes a few minutes.</dd></div><div><dt>Exactly what I say?</dt><dd>Close to it. Say what’s off, and it tries again.</dd></div><div><dt>Does my photo change?</dt><dd>No. You get a new video.</dd></div></dl>
-<nav class="near"><h2>More in Pictures & film</h2><ul class="things"><li><a href="/products/pictures"><img class="toy" src="/media/toys/pictures-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Pictures</b></a></li><li><a href="/products/posters"><img class="toy" src="/media/toys/posters-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Posters & logos</b></a></li><li><a href="/products/photo-editing"><img class="toy" src="/media/toys/photo-editing-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Photo editing</b></a></li><li><a href="/products/films"><img class="toy" src="/media/toys/films-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Films</b></a></li><li><a href="/products/characters"><img class="toy" src="/media/toys/characters-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Characters</b></a></li><li><a href="/products/video-editing"><img class="toy" src="/media/toys/video-editing-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Video editing</b></a></li><li><a href="/products/subtitles"><img class="toy" src="/media/toys/subtitles-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Subtitles</b></a></li><li><a href="/products/3d"><img class="toy" src="/media/toys/3d-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>3D</b></a></li><li><a href="/products/make-it-again"><img class="toy" src="/media/toys/make-it-again-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Make it again</b></a></li></ul></nav>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Keep changing it</dt><dd>It’s a video now. Slow it, cut it, add music.</dd></div><div><dt>Photos of people</dt><dd>Only ones you may use.</dd></div><div><dt>Not quite it?</dt><dd>Same photo. Say something else.</dd></div><div><dt>How long is the clip?</dt><dd>A few seconds. It takes a few minutes.</dd></div><div><dt>Exactly what I say?</dt><dd>Close to it. Say what’s off, and it tries again.</dd></div><div><dt>Does my photo change?</dt><dd>No. You get a new video.</dd></div></dl></section>
+<nav class="near"><h2>More in Pictures & film</h2><ul><li><a href="/products/pictures"><b>Pictures</b><span>Say what you see.</span></a></li><li><a href="/products/posters"><b>Posters & logos</b><span>Your words, looking their best.</span></a></li><li><a href="/products/photo-editing"><b>Photo editing</b><span>Say what should change. Only that does.</span></a></li><li><a href="/products/films"><b>Films</b><span>From one line to a film.</span></a></li><li><a href="/products/characters"><b>Characters</b><span>The same one, film after film.</span></a></li><li><a href="/products/video-editing"><b>Video editing</b><span>Cut it by talking.</span></a></li><li><a href="/products/subtitles"><b>Subtitles</b><span>Every word, on time.</span></a></li><li><a href="/products/3d"><b>3D</b><span>See it. Then build it.</span></a></li><li><a href="/products/make-it-again"><b>Make it again</b><span>The same one, for Aarav this time.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

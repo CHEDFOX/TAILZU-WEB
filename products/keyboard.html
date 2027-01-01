@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#writing">Writing</a></p>
 <h1>A keyboard that listens.</h1>
-<p class="lead">Type when you want to, talk when you don’t. X0 sits in the corner, in every app.</p>
-<a class="visor" href="/download" data-place="keyboard">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/keyboard.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Yes, I will reach by seven.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Tap X0 in the corner</li><li>Talk. The keys go to sleep</li><li>Tap again. It’s typed</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><figure class="art keys"><img src="/media/made/keys-light.webp" alt="" width="1080" height="706" loading="lazy" decoding="async"></figure></div></div></div>
+<p class="lead">Type when you want to, talk when you don’t. X0 sits in the corner, in every app.</p></div>
+<a class="visor" href="/download" data-place="keyboard">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Yes, I will reach by seven.”</p><figure class="toy" data-head="511 152 244 240 11"><img src="/media/toys/keyboard.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Tap X0 in the corner</b><span>It wakes, and the wave moves</span></li><li><b>Talk. The keys go to sleep</b><span>A stray thumb types nothing</span></li><li><b>Tap again. It’s typed</b><span>In the box you were in</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><figure class="art keys"><img src="/media/made/keys-light.webp" alt="" width="1080" height="706" loading="lazy" decoding="async"></figure></div></div>
 </section>
 <section class="made"><figure><div class="pic"><div class="in"><figure class="art keys"><img src="/media/made/keys-dark.webp" alt="" width="1080" height="706" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Dark, please.”</b><span>Light or dark, short or tall keys.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><figure class="art keys"><img src="/media/made/keys-hindi.webp" alt="" width="1080" height="706" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“And Hindi, in its own letters.”</b><span>Switch languages on the space bar.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card swap"><p class="was">Hi, I just wanted to let you know that I may be running a little late.</p><p>Running ten minutes late.</p></div></div></div><figcaption><b>“Make it shorter.”</b><span>It fixes what’s already there.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Which phones?</dt><dd><span class="asis">iPhone</span> and Android.</dd></div><div><dt>Why “full access” on <span class="asis">iPhone</span>?</dt><dd>So what you say can be sent to be written down. Password boxes have no voice key.</dd></div><div><dt>Can I just type?</dt><dd>Yes. It’s a full keyboard, with corrections in English.</dd></div></dl>
-<nav class="near"><h2>More in Writing</h2><ul class="things"><li><a href="/products/dictation"><img class="toy" src="/media/toys/dictation-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Dictation</b></a></li><li><a href="/products/rewrite"><img class="toy" src="/media/toys/rewrite-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Rewrite & reply</b></a></li><li><a href="/products/tones"><img class="toy" src="/media/toys/tones-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Tones</b></a></li><li><a href="/products/languages"><img class="toy" src="/media/toys/languages-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Languages</b></a></li><li><a href="/products/words-and-shortcuts"><img class="toy" src="/media/toys/words-and-shortcuts-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Your words</b></a></li><li><a href="/products/history"><img class="toy" src="/media/toys/history-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>What you said</b></a></li><li><a href="/products/learn-a-language"><img class="toy" src="/media/toys/learn-a-language-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Learn a language</b></a></li></ul></nav>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Move the cursor</dt><dd>Hold space, and slide.</dd></div><div><dt>A full stop</dt><dd>Space, twice.</dd></div><div><dt>A buzz, where you like it</dt><dd>On only the keys you choose.</dd></div><div><dt>Which phones?</dt><dd><span class="asis">iPhone</span> and Android.</dd></div><div><dt>Why “full access” on <span class="asis">iPhone</span>?</dt><dd>So what you say can be sent to be written down. Password boxes have no voice key.</dd></div><div><dt>Can I just type?</dt><dd>Yes. It’s a full keyboard, with corrections in English.</dd></div></dl></section>
+<nav class="near"><h2>More in Writing</h2><ul><li><a href="/products/dictation"><b>Dictation</b><span>Talk. It’s typed, clean.</span></a></li><li><a href="/products/rewrite"><b>Rewrite & reply</b><span>Select it. Say what should change.</span></a></li><li><a href="/products/tones"><b>Tones</b><span>Sixteen ways to sound. One is yours.</span></a></li><li><a href="/products/languages"><b>Languages</b><span>Speak yours. Write theirs.</span></a></li><li><a href="/products/words-and-shortcuts"><b>Your words</b><span>Names right. Long things short.</span></a></li><li><a href="/products/history"><b>What you said</b><span>Every word you spoke, findable.</span></a></li><li><a href="/products/learn-a-language"><b>Learn a language</b><span>By saying it, not tapping it.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

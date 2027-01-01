@@ -1,41 +1,57 @@
-// The shapes of the product pages. Each one teaches one thing X0 does, in the order somebody would ask: what it is, how it goes
-// (what you say, what X0 does, what you get), what it can make, the plain answers, and what else is near it.
-// The words come from the files beside this one; the pictures at the top are scripts/toys, one for each page.
+// The shapes of the product pages. Each one teaches one thing X0 does on a single stage: what you say, what X0 does about it, step by
+// step, and what you get. Under it: what else it can make, what is good to know, and what is near it. /products has the same stage
+// for every category, with the things in it beside it. js/stage.js lets it happen in order; without a script it is all there at once.
+// The words come from the files beside this one; X0 in its set is scripts/toys, one for each page.
+import fs from "node:fs";
 import { esc, plain, w } from "./kit.mjs";
 
+const HEADS = JSON.parse(fs.readFileSync(new URL("../toys/heads.json", import.meta.url), "utf8"));
 export const at = (p) => `/products/${p.id}`;
 const GET = (place) => `<a class="visor" href="/download" data-place="${place}">Get X0 Bot</a>`;
-const toy = (id, small) =>
-  `<img class="toy" src="/media/toys/${id}${small ? "-s" : ""}.webp" alt="" width="960" height="800" ${small ? 'loading="lazy" ' : 'fetchpriority="high" '}decoding="async">`;
+/* X0 in its set; data-head: where in the picture it is, and how many frames of it looking about there are (js/look.js) */
+const toy = (id, first) =>
+  `<figure class="toy"${HEADS[id] ? ` data-head="${HEADS[id].join(" ")}"` : ""}><img src="/media/toys/${id}.webp" alt="" width="960" height="800" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`;
 /* somebody's words, between their marks; a command stands as it is */
 const said = (s) => (s[0] === "`" ? w(s) : `“${w(s.replace(/“/g, "‘").replace(/”/g, "’"))}”`);
-const pic = (inner, cls) => `<div class="pic${cls ? ` ${cls}` : ""}"><div class="in">${inner}</div></div>`;
-/** Pages as their pictures, with the name under each. */
-const shelfOf = (pages) => `<ul class="things">${pages.map((p) => `<li><a href="${at(p)}">${toy(p.id, 1)}<b>${w(p.name)}</b></a></li>`).join("")}</ul>`;
+const pic = (inner) => `<div class="pic"><div class="in">${inner}</div></div>`;
+const asks = (p, first) => `<div class="asks"><h3>${w(p.who || "You say")}</h3><p class="said">${said(p.say)}</p>${toy(p.id, first)}</div>`;
 
 /** A page for one thing X0 does. */
 export const page = (p, group) => `<main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#${group.id}">${w(group.name)}</a></p>
 <h1>${w(p.h)}</h1>
-<p class="lead">${w(p.p)}</p>
-${GET(p.id)}</div>
-${toy(p.id)}</header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>${said(p.say)}</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol>${p.does.map((s) => `<li>${w(s)}</li>`).join("")}</ol></div></div>
-<div><h2>You get</h2>${pic(p.get.join(""), "gets")}</div>
+<p class="lead">${w(p.p)}</p></div>
+${GET(p.id)}</header>
+<section class="stage">
+${asks(p, 1)}
+<div class="acts"><h3>X0 does</h3><ol class="does">${p.does.map(([a, b]) => `<li><b>${w(a)}</b><span>${w(b)}</span></li>`).join("")}</ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in">${p.get.join("")}</div></div>
 </section>
 <section class="made">${p.ex.map(([say, line, ...inner]) => `<figure>${pic(inner.join(""))}<figcaption><b>${said(say)}</b>${line ? `<span>${w(line)}</span>` : ""}</figcaption></figure>`).join("\n")}</section>${p.sample ? `\n<p class="sample">${w(p.sample)}</p>` : ""}
-<dl class="know">${p.know.map(([q, a]) => `<div><dt>${w(q)}</dt><dd>${w(a)}</dd></div>`).join("")}</dl>
-<nav class="near"><h2>More in ${w(group.name)}</h2>${shelfOf(group.pages.filter((o) => o !== p))}</nav>
+<section class="know"><h2>Good to know</h2><dl>${[...p.more, ...p.know].map(([q, a]) => `<div><dt>${w(q)}</dt><dd>${w(a)}</dd></div>`).join("")}</dl></section>
+<nav class="near"><h2>More in ${w(group.name)}</h2><ul>${group.pages
+  .filter((o) => o !== p)
+  .map((o) => `<li><a href="${at(o)}"><b>${w(o.name)}</b><span>${w(o.line)}</span></a></li>`)
+  .join("")}</ul></nav>
 </main>`;
 
-/** Everything X0 does: each category, and inside it every page it has. */
-export const shelf = (s, groups) => `<main class="page">
+/* one thing on the stage of its category */
+const scene = (p, i, first) => `<div class="scene${i ? "" : " on"}"><div class="pic">${asks(p, first)}
+<div class="gets"><h3 class="doing">${p.does.map(([a]) => `<span>${w(a)}</span>`).join("")}</h3><div class="in">${p.get.join("")}</div></div></div>
+<p class="tale"><span>${w(p.line)}</span> <a href="${at(p)}">See ${w(p.name)}</a></p></div>`;
+
+/** Everything X0 does: each category, the things in it by name, and a stage that shows the one that is chosen (js/shelf.js). */
+export const shelf = (s, groups) => `<main class="page shelf">
 <header class="head"><div><h1>${w(s.h)}</h1>
 <p class="lead">${w(s.p)}</p></div></header>
 <nav class="jump">${groups.map((g) => `<a href="#${g.id}">${w(g.name)}</a>`).join("")}</nav>
-${groups.map((g) => `<section class="cat" id="${g.id}"><h2>${w(g.name)}</h2>${shelfOf(g.pages)}</section>`).join("\n")}
+${groups
+  .map(
+    (g, k) => `<section class="cat" id="${g.id}"><div class="pick"><h2>${w(g.name)}</h2>
+<ul>${g.pages.map((p, i) => `<li><a href="${at(p)}"${i ? "" : ' class="on"'}>${w(p.name)}</a></li>`).join("")}</ul></div>
+<div class="scenes">${g.pages.map((p, i) => scene(p, i, !k && !i)).join("\n")}</div></section>`,
+  )
+  .join("\n")}
 </main>`;
 
 /** A day with X0, morning to night: a few lines, and a picture of the one that is chosen (js/day.js). */
@@ -43,7 +59,7 @@ export const day = (d, find) => `<main class="page day">
 <header class="head"><div><h1>${w(d.h)}</h1>
 <p class="lead">${w(d.p)}</p></div></header>
 <ol class="hours">${d.hours.map(([t, s], i) => `<li><button type="button" aria-pressed="${!i}"><time>${t}</time><span>${w(s)}</span></button></li>`).join("")}</ol>
-<div class="scenes">${d.hours
+<div class="views">${d.hours
   .map(
     ([, , line, id, ...inner], i) =>
       `<div class="hour${i ? "" : " on"}"><div class="pic">${inner.join("")}</div><p class="tale"><span>${w(line)}</span> <a href="${at(find(id))}">${w(find(id).name)}</a></p></div>`,

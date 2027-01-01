@@ -60,7 +60,17 @@ const picture = (name, alt = "") => {
   if (!size[name]) throw new Error(`no design called ${name}`);
   return `<img src="/media/made/${name}.webp" alt="${esc(alt)}" width="${size[name][0]}" height="${size[name][1]}" loading="lazy" decoding="async">`;
 };
-export const art = (name, cls, alt) => `<figure class="art ${cls}">${picture(name, alt)}</figure>`;
+/** The same drawing with its one small movement (scripts/designs/moves.mjs), where it has one: it moves while it can be seen (js/stage.js). */
+const moving = (name, alt) =>
+  fs.existsSync(new URL(`media/made/${name}.mp4`, ROOT))
+    ? picture(name, alt)
+        .replace(
+          /^<img src="([^"]+)" alt="([^"]*)"(.*?) loading.*$/,
+          '<video data-loop muted playsinline loop preload="none" poster="$1" src="/media/made/' + name + '.mp4" aria-label="$2"$3></video>',
+        )
+        .replace(' aria-label=""', "")
+    : picture(name, alt);
+export const art = (name, cls, alt) => `<figure class="art ${cls}">${moving(name, alt)}</figure>`;
 /** One picture, and the same one afterwards: the second comes over the first. */
 export const wipe = (a, b, alt) => `<figure class="art full wipe">${picture(a, alt)}${picture(b)}<i></i></figure>`;
 export const fan = (...three) => el("div", "fan", three.map((n) => art(n, "")).join(""));

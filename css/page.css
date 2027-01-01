@@ -10,22 +10,12 @@
   line-height: calc(var(--g) * 3);
   letter-spacing: -0.015em;
 }
-/* what it is on the left, its picture on the right */
+/* what it is, and the button */
 .head {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: calc(var(--g) * 3);
-}
-.toy {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.head .toy {
-  width: calc(var(--g) * 54);
-  justify-self: center;
-  margin: calc(var(--g) * -2) 0 calc(var(--g) * 1);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: calc(var(--g) * 4);
 }
 .where {
   display: flex;
@@ -44,13 +34,173 @@
   color: var(--ink);
 }
 .lead {
-  max-width: calc(var(--g) * 54);
-  margin-top: calc(var(--g) * 2);
+  max-width: calc(var(--g) * 84);
+  margin-top: var(--g);
   font-size: var(--t3);
+  text-wrap: balance;
   color: var(--mute);
 }
 .head .visor {
+  flex: none;
+}
+/* X0 in its set. Its head is drawn over the picture (js/look.js); then the picture itself is put out of sight */
+.toy {
+  position: relative;
+}
+.toy :is(img, canvas) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.toy canvas {
+  position: absolute;
+  inset: 0;
+}
+.toy.live img {
+  visibility: hidden;
+}
+
+/* ---- the stage: what you say, what X0 does about it, what you get, one leading into the next ---- */
+.page {
+  /* a tile is a square, as wide as a third of the page */
+  --tile: min(var(--g) * 42, (100vw - var(--g) * 14) / 3);
+  /* a 42nd of it: what stands in a tile grows and shrinks with it */
+  --u: calc(var(--tile) / 42);
+}
+.stage,
+.scene .pic {
+  display: grid;
+  overflow: hidden;
+  border-radius: calc(var(--g) * 3);
+  background: #f4f4f5;
+}
+.stage {
+  view-transition-name: scene;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 34fr) minmax(0, 46fr);
+  column-gap: calc(var(--g) * 3);
+  min-height: calc(var(--g) * 64);
   margin-top: calc(var(--g) * 3);
+  padding: calc(var(--g) * 4);
+}
+.page h3 {
+  display: flex;
+  align-items: center;
+  height: calc(var(--g) * 2);
+  font-size: var(--t1);
+  font-weight: 400;
+  line-height: calc(var(--g) * 2);
+  color: var(--mute);
+}
+/* the thread from one to the next */
+.stage :is(.asks, .acts) h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin: 0 calc(var(--g) * -1) 0 calc(var(--g) * 2);
+  background: #a3a3a8;
+  transform-origin: 0 50%;
+}
+.asks,
+.acts,
+.gets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+.asks {
+  grid-template-rows: auto auto 1fr;
+}
+.said {
+  text-wrap: pretty;
+  justify-self: start;
+  max-width: calc(var(--g) * 42);
+  margin-top: calc(var(--g) * 2);
+  padding: calc(var(--g) * 1.5) calc(var(--g) * 2.5);
+  border-radius: calc(var(--g) * 2.5);
+  background: var(--ink);
+  color: #fff;
+  font-size: var(--t3);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.asks .toy {
+  align-self: end;
+  justify-self: center;
+  width: min(100%, var(--g) * 46);
+  margin-bottom: calc(var(--g) * -2);
+}
+/* the steps: a small block each, filled when it is done, on one thread */
+.acts {
+  grid-template-rows: auto 1fr auto;
+}
+.does {
+  display: grid;
+  align-content: center;
+  gap: calc(var(--g) * 3);
+  padding: calc(var(--g) * 2) 0;
+}
+.does li {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--g) * 3) minmax(0, 1fr);
+}
+.does li::before {
+  content: "";
+  grid-row: span 2;
+  z-index: 1;
+  width: var(--g);
+  height: var(--g);
+  margin-top: var(--g);
+  border-radius: 2px;
+  background: var(--ink);
+}
+.does li + li::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--g) * -5);
+  left: calc(var(--g) * 0.5 - 0.5px);
+  width: 1px;
+  height: calc(var(--g) * 5);
+  background: #c9c9ce;
+  transform-origin: 50% 0;
+}
+.does b {
+  font-weight: 600;
+  text-wrap: balance;
+}
+.does li > span {
+  grid-column: 2;
+  color: var(--mute);
+  text-wrap: balance;
+}
+.again {
+  justify-self: start;
+  margin-left: calc(var(--g) * 3);
+  padding: 0;
+  font-size: var(--t1);
+  line-height: calc(var(--g) * 2);
+  color: var(--mute);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.again:hover {
+  color: var(--ink);
+}
+.gets {
+  --tile: calc(var(--g) * 46);
+  --u: calc(var(--tile) / 42);
+}
+.in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--g) * 1.5);
+}
+.gets .in {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  padding-top: calc(var(--g) * 2);
 }
 
 /* ---- pictures ---- */
@@ -63,152 +213,17 @@
   border-radius: calc(var(--g) * 2);
   background: #f4f4f5;
 }
-.in {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.made .in {
   gap: calc(var(--g) * 2);
   width: min(100% - var(--g) * 6, var(--g) * 48);
 }
 
-/* ---- how it goes: what you say, what X0 does, what you get, one leading into the next ---- */
-.page {
-  /* a tile is a square, as wide as a third of the page */
-  --tile: min(var(--g) * 42, (100vw - var(--g) * 14) / 3);
-  /* a 42nd of it: what stands in a tile grows and shrinks with it */
-  --u: calc(var(--tile) / 42);
-}
-.flow,
-.made,
-.know {
+/* ---- what else it can make, each over the words that asked for it ---- */
+.made {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--g) * 3);
-}
-.flow > div {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: var(--g);
-  min-width: 0;
-}
-.flow .pic {
-  min-height: var(--tile);
-  padding: calc(var(--g) * 3) 0;
-}
-.flow h2 {
-  font-size: var(--t1);
-  line-height: calc(var(--g) * 2);
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--mute);
-}
-/* the thread between two of them */
-.flow > div + div {
-  position: relative;
-}
-.flow > div + div::before {
-  content: "";
-  position: absolute;
-  top: calc(50% + var(--g) * 1.5);
-  right: 100%;
-  width: calc(var(--g) * 3);
-  height: 1px;
-  background: var(--ink);
-  transform-origin: 0 50%;
-}
-.said {
-  background: var(--ink);
-  color: #fff;
-}
-.said p {
-  width: calc(100% - var(--g) * 6);
-  max-width: calc(var(--g) * 48);
-  font-size: var(--t3);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-.does ol {
-  display: grid;
-  gap: calc(var(--g) * 2);
-  width: calc(100% - var(--g) * 6);
-  max-width: calc(var(--g) * 48);
-}
-.does li {
-  position: relative;
-  display: grid;
-  grid-template-columns: calc(var(--g) * 3) minmax(0, 1fr);
-}
-.does li::before {
-  content: "";
-  align-self: start;
-  width: var(--g);
-  height: var(--g);
-  margin-top: var(--g);
-  border-radius: 2px;
-  background: var(--ink);
-}
-.does li + li::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--g) * 0.5 - 0.5px);
-  bottom: calc(100% - var(--g));
-  width: 1px;
-  height: calc(var(--g) * 4);
-  background: #c9c9ce;
-  z-index: 0;
-}
-.does li::before {
-  z-index: 1;
-}
-.gets .in {
-  width: min(100% - var(--g) * 4, var(--g) * 48);
-  gap: var(--g);
-}
-@keyframes come {
-  from {
-    opacity: 0;
-    transform: translateY(var(--g));
-  }
-}
-@keyframes reach {
-  from {
-    transform: scaleX(0);
-  }
-}
-.said p,
-.does li,
-.gets .in {
-  animation: come 0.5s 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-}
-.flow > div + div::before {
-  animation: reach 0.35s 0.9s ease-out both;
-}
-.does li {
-  animation-delay: calc(1.2s + 0.45s * var(--i, 0));
-}
-.does li:nth-child(2) {
-  --i: 1;
-}
-.does li:nth-child(3) {
-  --i: 2;
-}
-.does li:nth-child(4) {
-  --i: 3;
-}
-.flow > div + div + div::before {
-  animation-delay: 3.1s;
-}
-.gets .in {
-  animation-delay: 3.4s;
-}
-.wait *,
-.wait *::before {
-  animation-play-state: paused !important;
-}
-
-/* ---- what it can make, each under the words that asked for it ---- */
-.made {
-  row-gap: calc(var(--g) * 5);
-  margin-top: calc(var(--g) * 10);
+  gap: calc(var(--g) * 5) calc(var(--g) * 3);
+  margin-top: calc(var(--g) * 3);
 }
 .made > figure {
   display: grid;
@@ -237,76 +252,416 @@
   line-height: calc(var(--g) * 2);
   color: var(--mute);
 }
+/* the plain answers, on black */
 .know {
   margin-top: calc(var(--g) * 10);
+  padding: calc(var(--g) * 5);
+  border-radius: calc(var(--g) * 3);
+  background: var(--ink);
+  color: #fff;
+}
+.know dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--g) * 4) calc(var(--g) * 5);
+  margin-top: calc(var(--g) * 3);
+}
+.know dl > div {
+  padding-top: calc(var(--g) * 1.5);
+  border-top: 1px solid #3a3a3f;
 }
 .know dt {
   font-weight: 600;
 }
 .know dd {
-  max-width: calc(var(--g) * 40);
-  color: var(--mute);
+  color: #a8a8ae;
   text-wrap: pretty;
 }
-.know a {
+.know dd a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.know dd a:hover {
+  color: #fff;
+}
 
-/* ---- pages as their pictures ---- */
+/* ---- what is near it ---- */
 .near {
   margin-top: calc(var(--g) * 10);
 }
-.near h2 {
-  margin-bottom: calc(var(--g) * 2);
-}
-.things {
+.near ul {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: calc(var(--g) * 4) calc(var(--g) * 3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 calc(var(--g) * 3);
+  margin-top: calc(var(--g) * 2);
 }
-.things a {
+.near a {
   display: block;
-  text-align: center;
+  height: 100%;
+  padding: calc(var(--g) * 1.5) 0 calc(var(--g) * 2);
+  border-top: 1px solid #dcdce0;
 }
-.things b {
+.near b {
   display: block;
-  font-weight: 400;
+  font-weight: 600;
 }
-.things .toy {
-  transition: transform 0.4s var(--spring);
+.near span:not(.asis) {
+  color: var(--mute);
 }
-.things a:hover .toy {
-  transform: scale(1.06);
-}
-.things a:hover b {
+.near a:hover b {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
+
+/* ---- everything X0 does: the categories stay in reach at the top, the one in view in X0's visor ---- */
 .jump {
+  position: sticky;
+  top: calc(var(--bar) - 1px);
+  z-index: 3;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--g) calc(var(--g) * 3);
-  margin-top: calc(var(--g) * 3);
+  margin: calc(var(--g) * 1) calc(var(--g) * -2) 0;
+  padding: var(--g) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: #fff;
 }
 .jump a {
+  position: relative;
+  padding: calc(var(--g) * 0.5) calc(var(--g) * 2);
   color: var(--mute);
+  white-space: nowrap;
+  transition: color 0.25s;
 }
 .jump a:hover {
   color: var(--ink);
 }
+.jump a[aria-current] {
+  color: #fff;
+}
+.jump i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: var(--g) var(--g) calc(var(--g) * 2) calc(var(--g) * 2);
+  background: var(--ink);
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1),
+    width 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
 .cat {
   display: grid;
-  grid-template-columns: calc(var(--g) * 20) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 42fr) minmax(0, 87fr);
   gap: calc(var(--g) * 3);
-  margin-top: calc(var(--g) * 5);
-  padding-top: calc(var(--g) * 3);
-  border-top: 1px solid #dcdce0;
-  scroll-margin-top: var(--bar);
+  padding-top: calc(var(--g) * 10);
+  scroll-margin-top: calc(var(--bar) - var(--g) * 3);
 }
-.cat .things {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+.jump + .cat {
+  padding-top: var(--g);
+  scroll-margin-top: calc(var(--bar) + var(--g) * 6);
+}
+.page .pick h2 {
+  font-size: var(--t4);
+  line-height: calc(var(--g) * 5);
+  letter-spacing: -0.035em;
+}
+.pick ul {
+  margin-top: calc(var(--g) * 2);
+}
+.pick a {
+  position: relative;
+  display: inline-block;
+  padding: calc(var(--g) * 0.75) 0;
+  font-size: var(--t3);
+  color: var(--mute);
+  transition: color 0.2s;
+}
+.pick :is(.on, a:hover) {
+  color: var(--ink);
+}
+.pick .on {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+/* how long it stays before the next one comes by itself */
+.pick .on::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(var(--g) * 0.5);
+  height: 1px;
+  background: currentColor;
+  transform-origin: 0 50%;
+}
+.scene {
+  display: none;
+}
+.scene.on {
+  display: block;
+}
+.scene .pic {
+  place-items: stretch;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 38fr);
+  column-gap: calc(var(--g) * 3);
+  height: calc(var(--g) * 58);
+  padding: calc(var(--g) * 3) calc(var(--g) * 4) calc(var(--g) * 3) calc(var(--g) * 3);
+}
+.scene .gets {
+  --tile: calc(var(--g) * 38);
+}
+.scene .asks .toy {
+  width: min(100%, var(--g) * 42);
+  margin-bottom: calc(var(--g) * -1);
+}
+.scene .tune {
+  grid-template-columns: auto minmax(0, 1fr) calc(var(--g) * 7);
+  gap: calc(var(--g) * 1.5);
+}
+/* what X0 is doing just now: one step after the other in the same place */
+.page .doing {
+  display: grid;
+}
+.doing > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: var(--g);
+  visibility: hidden;
+}
+.doing > span::before {
+  content: "";
+  width: var(--g);
+  height: var(--g);
+  border-radius: 2px;
+  background: var(--ink);
+}
+.doing > span:last-child {
+  visibility: visible;
+}
+
+/* ---- the movements ---- */
+.does li,
+.doing > span {
+  --k: 0;
+}
+:is(.does li, .doing > span):nth-child(2) {
+  --k: 1;
+}
+:is(.does li, .doing > span):nth-child(3) {
+  --k: 2;
+}
+:is(.does li, .doing > span):nth-child(4) {
+  --k: 3;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(var(--g));
+  }
+}
+@keyframes reach {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes drop {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0.3;
+  }
+}
+/* an empty block becomes a full one */
+@keyframes fill {
+  from {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px #a3a3a8;
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.5);
+  }
+}
+@keyframes pass {
+  0% {
+    visibility: visible;
+    opacity: 0;
+    transform: translateY(var(--g));
+  }
+  25%,
+  85% {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    visibility: visible;
+    opacity: 0;
+    transform: translateY(calc(var(--g) * -1));
+  }
+}
+.run {
+  --ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.run .said {
+  transform-origin: 0 100%;
+  animation: pop 0.4s var(--spring) both;
+}
+.run .said .word {
+  animation: show 0.25s calc(0.3s + var(--i) * 75ms) both;
+}
+.run.stage .asks h3::after {
+  animation: reach 0.5s calc(var(--said) - 0.3s) var(--ease) both;
+}
+.run.stage .acts h3::after {
+  animation: reach 0.5s calc(var(--said) + var(--each) * 3) var(--ease) both;
+}
+.run .does li {
+  animation: dim 0.3s calc(var(--said) + var(--each) * var(--k)) both;
+}
+.run .does li::before {
+  animation: fill 0.45s calc(var(--said) + var(--each) * var(--k) + 0.15s) both;
+}
+.run .does li + li::after {
+  animation: drop 0.3s calc(var(--said) + var(--each) * var(--k) - 0.2s) both;
+}
+.run .does li > span {
+  animation: come 0.4s calc(var(--said) + var(--each) * var(--k) + 0.3s) var(--ease) both;
+}
+.run .doing > span {
+  animation: pass var(--each) calc(var(--said) + var(--each) * var(--k)) linear;
+}
+.run .doing > span:last-child {
+  animation: come 0.4s calc(var(--said) + var(--each) * var(--k)) var(--ease) backwards;
+}
+.scene.wait .doing {
+  visibility: hidden;
+}
+.scene.wait .doing > span {
+  visibility: inherit;
+}
+.run .doing > span::before {
+  animation: fill 0.35s calc(var(--said) + var(--each) * var(--k) + 0.15s) both;
+}
+/* the result, piece by piece; --i: which one it is */
+.run :is(.you, .x0, .card, .card > p, .card > small, .rows > li, .files > li, tr, .tags > span, .note, .hum, .window > i) {
+  animation: come 0.45s calc(var(--i) * var(--gap)) var(--ease) backwards;
+}
+.run :is(.you, .x0) {
+  animation-name: pop;
+  animation-timing-function: var(--spring);
+  transform-origin: 0 100%;
+}
+.run .you {
+  transform-origin: 100% 100%;
+}
+.run pre > span {
+  animation: show 0.1s calc(var(--i) * var(--gap)) backwards;
+}
+.run .todo .on i {
+  animation: fill 0.4s calc(var(--i, 0) * var(--gap) + 0.5s) backwards;
+}
+.run .keys b {
+  animation: pop 0.4s calc(var(--i, 0) * var(--gap) + 0.3s) var(--spring) backwards;
+}
+.run :is(.art, .ph, .model) {
+  animation: come 0.6s calc(var(--i) * var(--gap)) var(--ease) backwards;
+}
+.run :is(.ph, .model) img {
+  animation: near 1.2s calc(var(--i) * var(--gap)) var(--ease) backwards;
+}
+@keyframes near {
+  from {
+    transform: scale(1.12);
+  }
+}
+.run .model img {
+  animation-name: grow;
+}
+@keyframes grow {
+  from {
+    transform: scale(0.86);
+  }
+}
+.run :is(.phone, .screen, .art.keys) {
+  animation-name: up;
+}
+@keyframes up {
+  from {
+    transform: translateY(calc(var(--g) * 12));
+    opacity: 0;
+  }
+}
+.run .fan .art {
+  animation: deal 0.7s calc(var(--i) * var(--gap)) var(--ease) backwards;
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * 8)) rotate(0) scale(0.9);
+  }
+}
+.run .wave {
+  animation: unroll 0.9s calc(var(--i) * var(--gap)) var(--ease) backwards;
+}
+@keyframes unroll {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+.run .swap .was {
+  animation: cross 0.4s 0.8s backwards;
+}
+@keyframes cross {
+  from {
+    color: var(--ink);
+    text-decoration-color: transparent;
+  }
+}
+.run .swap p:last-child {
+  animation: come 0.5s 1.2s var(--ease) backwards;
+}
+.run .window b {
+  animation: ring 0.7s 0.9s var(--spring) backwards;
+}
+@keyframes ring {
+  from {
+    color: var(--mute);
+    outline-color: transparent;
+    outline-offset: calc(var(--g) * 3);
+  }
+}
+.again {
+  transition: opacity 0.3s;
+}
+.stage.run:not(.done) .again {
+  opacity: 0;
+}
+/* the line under a chosen name runs for as long as it stays; only where somebody is looking, and not once they have chosen for themselves */
+.cat.live:not(.held) .pick .on::after {
+  animation: reach 9s linear both;
+}
+.cat.live:not(.held):hover .pick .on::after {
+  animation-play-state: paused;
+}
+.wait,
+.wait *,
+.wait *::before,
+.wait *::after {
+  animation-play-state: paused !important;
 }
 
 /* ---- the pieces: what is said, a card, a window, a terminal ---- */
@@ -593,12 +948,12 @@ tr > :last-child:not(:first-child) {
 }
 
 /* ---- finished designs, standing in their tile ---- */
-.art img {
+.art :is(img, video) {
   display: block;
   width: 100%;
   height: auto;
 }
-.art.full img {
+.art.full :is(img, video) {
   height: 100%;
   object-fit: cover;
 }
@@ -632,10 +987,6 @@ tr > :last-child:not(:first-child) {
   border-radius: var(--g);
 }
 /* these go on under the edge of the tile */
-.pic:has(.in > :is(.phone, .keys):only-child),
-.pic:has(.in > .strip > .screen) {
-  overflow: hidden;
-}
 .in:has(> .phone:only-child),
 .in:has(> .strip > .screen) {
   align-self: start;
@@ -643,12 +994,21 @@ tr > :last-child:not(:first-child) {
 }
 .gets .in:has(> .phone:only-child),
 .gets .in:has(> .strip > .screen) {
-  position: absolute;
-  top: 0;
+  place-items: start center;
+  height: 0;
 }
 .gets .in:has(> .keys) {
-  position: absolute;
-  bottom: 0;
+  align-self: end;
+  margin-bottom: calc(var(--g) * -4);
+}
+/* one picture that is the whole result: a square of its own */
+.gets .in:has(> .full:only-child) {
+  position: relative;
+  inset: auto;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  margin-top: calc(var(--g) * 2);
 }
 .art.site {
   width: 100%;
@@ -668,9 +1028,16 @@ tr > :last-child:not(:first-child) {
   align-self: end;
   width: 100%;
 }
+.made .in:has(> .art.keys) {
+  margin-bottom: calc(var(--g) * -2);
+}
 .art.keys {
+  overflow: hidden;
   width: 100%;
   padding: 0;
+}
+.gets .art.keys {
+  border-radius: calc(var(--g) * 2) calc(var(--g) * 2) 0 0;
 }
 /* three, held like cards */
 .fan {
@@ -857,7 +1224,7 @@ body:has(.day) {
 .day .head {
   grid-template-columns: minmax(0, 1fr);
 }
-.scenes {
+.views {
   /* the block on the home page opens into it */
   view-transition-name: stage;
   /* and stays in view on a low window, while the lines go by */
@@ -956,32 +1323,52 @@ body:has(.day) {
 
 /* ---- narrower windows: the same things, one under the other ---- */
 @media (max-width: 1000px) {
-  .things {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .jump a {
+    padding-inline: calc(var(--g) * 1.5);
   }
-  .cat .things {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .stage {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 34fr);
+    row-gap: calc(var(--g) * 4);
+  }
+  .stage .gets {
+    grid-column: 1 / 3;
+  }
+  .stage .gets .in {
+    width: min(100%, var(--g) * 56);
+    justify-self: center;
   }
   .day {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .scenes {
+  .views {
     grid-column: 2 / 3;
-  }
-  .head .toy {
-    width: 100%;
   }
 }
 @media (min-width: 721px) and (max-width: 1000px) {
-  .pic .card {
+  .cat {
+    grid-template-columns: calc(var(--g) * 18) minmax(0, 1fr);
+  }
+  .scene .pic {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: calc(var(--g) * 2);
+    height: calc(var(--g) * 50);
+    padding: calc(var(--g) * 3);
+  }
+  .scene .gets {
+    --tile: calc((100vw - var(--g) * 39) / 2);
+  }
+  :is(.scene, .made) .card {
     padding: calc(var(--g) * 2);
   }
-  .pic .tune {
+  :is(.scene, .made) .tune {
     grid-template-columns: auto minmax(0, 1fr);
     padding: var(--g);
   }
-  .pic .tune .wave {
+  :is(.scene, .made) .tune .wave {
     display: none;
+  }
+  .know dl {
+    gap: calc(var(--g) * 3);
   }
   .files {
     gap: var(--g);
@@ -1003,55 +1390,102 @@ body:has(.day) {
     padding-bottom: calc(var(--g) * 8);
   }
   .head {
+    display: block;
+  }
+  .head .visor {
+    margin-top: calc(var(--g) * 2);
+  }
+  .stage {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .head .toy {
-    width: min(100%, var(--g) * 42);
-    margin: 0;
-  }
-  .flow,
-  .made,
-  .know {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .flow .pic {
     min-height: 0;
+    padding: calc(var(--g) * 3);
   }
-  .flow .pic:is(.said, .does) {
-    padding: calc(var(--g) * 4) 0;
+  .stage .gets {
+    grid-column: auto;
   }
-  .flow > div + div::before {
-    top: auto;
-    bottom: calc(100% - var(--g) * 2);
-    right: auto;
-    left: 50%;
-    width: 1px;
-    height: calc(var(--g) * 4);
-    transform-origin: 50% 0;
-    animation-name: drop;
+  .gets {
+    --tile: calc(100vw - var(--g) * 10);
   }
-  .flow .gets:has(.in > :is(.full, .phone):only-child),
-  .flow .gets:has(.screen) {
-    height: var(--tile);
+  .stage .asks .toy {
+    margin: calc(var(--g) * 1) 0 calc(var(--g) * -1);
+  }
+  /* from one to the next, downwards */
+  .stage :is(.asks, .acts) h3::after {
+    display: none;
+  }
+  .does {
+    gap: calc(var(--g) * 2);
+  }
+  .stage .in:has(> .phone:only-child),
+  .stage .in:has(> .strip > .screen) {
+    height: calc(var(--tile) * 0.96);
+  }
+  .gets .in:has(> .keys) {
+    margin: 0 calc(var(--g) * -3) calc(var(--g) * -3);
+    width: auto;
+    padding-top: calc(var(--g) * 3);
   }
   .made,
+  .know dl,
+  .near ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .know,
   .near {
     margin-top: calc(var(--g) * 7);
   }
-  .things,
-  .cat .things {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: calc(var(--g) * 3) calc(var(--g) * 1);
+  .know {
+    padding: calc(var(--g) * 3);
   }
-  .things b {
-    font-size: var(--t1);
-    line-height: calc(var(--g) * 2);
+  .know dl {
+    gap: calc(var(--g) * 2);
+    margin-top: calc(var(--g) * 2);
+  }
+  .jump {
+    margin-inline: calc(var(--g) * -2);
+    padding-inline: calc(var(--g) * 1);
+  }
+  .jump a {
+    padding-inline: calc(var(--g) * 1.5);
   }
   .cat {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--g);
+    gap: calc(var(--g) * 1.5);
+    padding-top: calc(var(--g) * 7);
+    scroll-margin-top: var(--bar);
+  }
+  /* the names stand in lines over the stage, so it stays in view while they are pressed */
+  .pick ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 calc(var(--g) * 2);
+    margin-top: var(--g);
+  }
+  .pick a {
+    font-size: var(--t2);
+  }
+  .scene .pic {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    row-gap: var(--g);
+    height: calc(var(--g) * 80);
+    padding: calc(var(--g) * 2);
+  }
+  .scene .asks .toy {
+    width: calc(var(--g) * 25);
+    margin: 0;
+  }
+  .scene .gets {
+    --tile: min(100vw - var(--g) * 8, var(--g) * 36);
+  }
+  .scene .in:has(> .keys) {
+    margin: 0 calc(var(--g) * -2) calc(var(--g) * -2);
+  }
+  .scene .in:has(> :is(.full, .strip):only-child),
+  .scene .in:has(> .strip + .strip) {
+    width: calc(var(--g) * 33);
+    justify-self: center;
   }
   .day {
     display: flex;
@@ -1061,7 +1495,7 @@ body:has(.day) {
     padding-bottom: calc(var(--g) * 3);
   }
   /* it stays where it can be seen while the lines under it are pressed */
-  .scenes {
+  .views {
     z-index: 1;
     top: calc(var(--g) * 7);
     order: 1;
@@ -1085,14 +1519,24 @@ body:has(.day) {
     line-height: calc(var(--g) * 2);
   }
 }
-@keyframes drop {
-  from {
-    transform: scaleY(0);
+@media (max-width: 350px) {
+  .scene .asks .toy {
+    width: calc(var(--g) * 19);
+  }
+  .scene .card {
+    padding: calc(var(--g) * 1.5) calc(var(--g) * 2);
+  }
+  .gets .tune {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .gets .tune .wave {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .page *,
-  .page *::before {
+  .page *::before,
+  .page *::after {
     animation: none !important;
     transition-duration: 0.01s !important;
     transition-delay: 0s !important;

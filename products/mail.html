@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#work">Work</a></p>
 <h1>Every customer gets an answer.</h1>
-<p class="lead">Bring your domain. X0 sets up the mailbox, reads your website to learn the business, and writes the replies.</p>
-<a class="visor" href="/download" data-place="mail">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/mail.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Do you deliver to Pune? Asha, 11:48 PM”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Sees a question, not a complaint</li><li>Finds your delivery page</li><li>Writes it the way you do</li><li>Waits two minutes, in case you answer first</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><div class="card"><p class="t">Re: Delivery</p><p>Hi Asha, yes, we do. Two days, and free over ₹1,000. Shall I keep one aside for you?</p><p class="keys"><b>Send</b><span>Change it</span></p></div></div></div></div>
+<p class="lead">Bring your domain. X0 sets up the mailbox, reads your website to learn the business, and writes the replies.</p></div>
+<a class="visor" href="/download" data-place="mail">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>Asha asks, 11:48 PM</h3><p class="said">“Do you deliver to Pune?”</p><figure class="toy"><img src="/media/toys/mail.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Sees a question, not a complaint</b><span>A complaint would wait for you</span></li><li><b>Finds your delivery page</b><span>Pune, two days, free over ₹1,000</span></li><li><b>Writes it the way you do</b><span>Short, warm, first names</span></li><li><b>Waits two minutes, in case you answer first</b><span>Then it looks again, and sends</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><div class="card"><p class="t">Re: Delivery</p><p>Hi Asha, yes, we do. Two days, and free over ₹1,000. Shall I keep one aside for you?</p><p class="keys"><b>Send</b><span>Change it</span></p></div></div></div>
 </section>
-<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/waiting.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“What needs me today?”</b><span>Money, complaints and legal matters always wait for you.</span></figcaption></figure>
+<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/waiting.webp" src="/media/made/waiting.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“What needs me today?”</b><span>Money, complaints and legal matters always wait for you.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card box"><small>Draft</small><p>Hi Ravi, yes. Easier by phone? I’m free at four.<i class="caret"></i></p></div></div></div><figcaption><b>“Shorter, and offer a call.”</b><span>Change it in a word. It learns from that.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/sorted.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“When it says ‘invoice,’ move it to Billing.”</b><span>Sorted before you look.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Do I need my own domain?</dt><dd>Yes. You add four records, each with a copy button and a live check.</dd></div><div><dt>Does it pretend to be a person?</dt><dd>Never. It writes for your business.</dd></div><div><dt>Does it send by itself?</dt><dd>Only if you choose that. Otherwise you get drafts.</dd></div></dl>
-<nav class="near"><h2>More in Work</h2><ul class="things"><li><a href="/products/meetings"><img class="toy" src="/media/toys/meetings-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Meeting notes</b></a></li><li><a href="/products/documents"><img class="toy" src="/media/toys/documents-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Documents</b></a></li><li><a href="/products/research"><img class="toy" src="/media/toys/research-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Research</b></a></li><li><a href="/products/connected-apps"><img class="toy" src="/media/toys/connected-apps-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Connected apps</b></a></li></ul></nav>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/sorted.webp" src="/media/made/sorted.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“When it says ‘invoice,’ move it to Billing.”</b><span>Sorted before you look.</span></figcaption></figure></section>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Your old mail stays</dt><dd>Pointing a domain here moves only what’s new.</dd></div><div><dt>It learns</dt><dd>From every word you change.</dd></div><div><dt>One line on each</dt><dd>Questions, orders, sales, bills.</dd></div><div><dt>Do I need my own domain?</dt><dd>Yes. You add four records, each with a copy button and a live check.</dd></div><div><dt>Does it pretend to be a person?</dt><dd>Never. It writes for your business.</dd></div><div><dt>Does it send by itself?</dt><dd>Only if you choose that. Otherwise you get drafts.</dd></div></dl></section>
+<nav class="near"><h2>More in Work</h2><ul><li><a href="/products/meetings"><b>Meeting notes</b><span>You talk. It writes it down.</span></a></li><li><a href="/products/documents"><b>Documents</b><span>Ask for the file. Get the file.</span></a></li><li><a href="/products/research"><b>Research</b><span>An answer, and where it came from.</span></a></li><li><a href="/products/connected-apps"><b>Connected apps</b><span>Your calendar, docs and tasks, by asking.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

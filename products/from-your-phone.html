@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#your-computer">Your computer</a></p>
 <h1>Your laptop, from anywhere.</h1>
-<p class="lead">You’re on the train and the file is at home. Ask your phone. Your computer does it.</p>
-<a class="visor" href="/download" data-place="from-your-phone">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/from-your-phone.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Find the lease on my laptop.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Your phone asks your laptop</li><li>The laptop looks for it</li><li>The answer lands in your chat</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><figure class="art phone"><img src="/media/made/phone-ask.webp" alt="" width="680" height="1370" loading="lazy" decoding="async"></figure></div></div></div>
+<p class="lead">You’re on the train and the file is at home. Ask your phone. Your computer does it.</p></div>
+<a class="visor" href="/download" data-place="from-your-phone">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Find the lease on my laptop.”</p><figure class="toy"><img src="/media/toys/from-your-phone.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Your phone asks your laptop</b><span>Both signed in as you</span></li><li><b>The laptop looks for it</b><span>You don’t need its name</span></li><li><b>The answer lands in your chat</b><span>On the train, a moment later</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><figure class="art phone"><img src="/media/made/phone-ask.webp" alt="" width="680" height="1370" loading="lazy" decoding="async"></figure></div></div>
 </section>
 <section class="made"><figure><div class="pic"><div class="in"><div class="card"><p class="t">Your laptop</p><p class="note">Going off at 9:40 PM</p><p class="keys"><b>Cancel</b></p></div></div></div><figcaption><b>“Shut it down in ten minutes.”</b><span>You left it on. Again.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card"><p class="t">Waiting for your laptop</p><ul class="rows"><li><span>Put the photos in one folder</span><span class="r">Next</span></li></ul></div></div></div><figcaption><b>“It’s switched off right now.”</b><span>The job waits, up to seven days, and starts when it wakes.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/pair.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Which one do you mean?”</b><span>If you have two computers, it asks.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Can I see its screen?</dt><dd>No. You ask, it does, and you read the answer.</dd></div><div><dt>Does it work when it’s locked?</dt><dd>It waits until you unlock it.</dd></div><div><dt>Can somebody else ask it?</dt><dd>Only your own account.</dd></div></dl>
-<nav class="near"><h2>More in Your computer</h2><ul class="things"><li><a href="/products/computer"><img class="toy" src="/media/toys/computer-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Do it for me</b></a></li><li><a href="/products/files"><img class="toy" src="/media/toys/files-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Files</b></a></li><li><a href="/products/on-your-screen"><img class="toy" src="/media/toys/on-your-screen-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>On your screen</b></a></li></ul></nav>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/pair.webp" src="/media/made/pair.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Which one do you mean?”</b><span>If you have two computers, it asks.</span></figcaption></figure></section>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Signed in by your phone</dt><dd>Point it at a code. No password typed.</dd></div><div><dt>Big things still ask</dt><dd>On the computer itself.</dd></div><div><dt>More than one?</dt><dd>It shows which are on.</dd></div><div><dt>Can I see its screen?</dt><dd>No. You ask, it does, and you read the answer.</dd></div><div><dt>Does it work when it’s locked?</dt><dd>It waits until you unlock it.</dd></div><div><dt>Can somebody else ask it?</dt><dd>Only your own account.</dd></div></dl></section>
+<nav class="near"><h2>More in Your computer</h2><ul><li><a href="/products/computer"><b>Do it for me</b><span>Say it, and watch it happen.</span></a></li><li><a href="/products/files"><b>Files</b><span>Find it. Sort it. Undo it.</span></a></li><li><a href="/products/on-your-screen"><b>On your screen</b><span>Where’s that button? There.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

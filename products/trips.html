@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#out-and-about">Out & about</a></p>
 <h1>Say where. Start packing.</h1>
-<p class="lead">Today’s prices, stays side by side, and a bag that knows the weather. One page for the whole trip.</p>
-<a class="visor" href="/download" data-place="trips">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/trips.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Goa, 12 to 15 January. Two of us, near the beach.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Reads live flight prices</li><li>Puts the stays side by side</li><li>Checks the sky for those days</li><li>Starts the packing list</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><div class="card"><p class="t">Goa, 3 nights</p><table><tr><th>Delhi to Goa</th><th>Stops</th><th>From</th></tr><tr><td>6:40 AM</td><td>None</td><td>₹5,120</td></tr><tr><td>9:15 AM</td><td>One</td><td>₹4,310</td></tr><tr><td>7:50 PM</td><td>None</td><td>₹6,040</td></tr></table><p class="keys"><b>Open 6:40 AM</b><span>More</span></p></div></div></div></div>
+<p class="lead">Today’s prices, stays side by side, and a bag that knows the weather. One page for the whole trip.</p></div>
+<a class="visor" href="/download" data-place="trips">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Goa, 12 to 15 January. Two of us, near the beach.”</p><figure class="toy" data-head="289 152 384 392 11"><img src="/media/toys/trips.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Reads live flight prices</b><span>Three that fit, from ₹4,310</span></li><li><b>Puts the stays side by side</b><span>Price, distance, and the catch</span></li><li><b>Checks the sky for those days</b><span>Dry, and warm enough to swim</span></li><li><b>Starts the packing list</b><span>Nine things. Sunscreen is one</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><div class="card"><p class="t">Goa, 3 nights</p><table><tr><th>Delhi to Goa</th><th>Stops</th><th>From</th></tr><tr><td>6:40 AM</td><td>None</td><td>₹5,120</td></tr><tr><td>9:15 AM</td><td>One</td><td>₹4,310</td></tr><tr><td>7:50 PM</td><td>None</td><td>₹6,040</td></tr></table><p class="keys"><b>Open 6:40 AM</b><span>More</span></p></div></div></div>
 </section>
-<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/stays.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Which stay is closer?”</b><span>Collect them from anywhere. Compare them here.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/packing.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Start a packing list.”</b><span>It reads the weather first.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/pass.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Here’s my ticket.”</b><span>Booked it yourself? Share it, and it joins the trip.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Does X0 book for me?</dt><dd>No. You book and pay on the seller’s own site. Share the ticket back, and it joins the trip.</dd></div><div><dt>Are the prices real?</dt><dd>Live when you ask. The seller’s page has the last word.</dd></div><div><dt>Can two of us plan it?</dt><dd>Yes. You both see the same trip.</dd></div></dl>
-<nav class="near"><h2>More in Out & about</h2><ul class="things"><li><a href="/products/places"><img class="toy" src="/media/toys/places-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Places to go</b></a></li><li><a href="/products/your-sites"><img class="toy" src="/media/toys/your-sites-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Your sites</b></a></li></ul></nav>
+<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/stays.webp" src="/media/made/stays.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Which stay is closer?”</b><span>Collect them from anywhere. Compare them here.</span></figcaption></figure>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/packing.webp" src="/media/made/packing.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Start a packing list.”</b><span>It reads the weather first.</span></figcaption></figure>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/pass.webp" src="/media/made/pass.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Here’s my ticket.”</b><span>Booked it yourself? Share it, and it joins the trip.</span></figcaption></figure></section>
+<section class="know"><h2>Good to know</h2><dl><div><dt>No account to connect</dt><dd>Every card opens the seller’s own site.</dd></div><div><dt>The weather, closer in</dt><dd>About nine days ahead. Then it fills in by itself.</dd></div><div><dt>Nowhere in mind?</dt><dd>Say a month or a mood. See <a href="/products/places">Places to go</a>.</dd></div><div><dt>Does X0 book for me?</dt><dd>No. You book and pay on the seller’s own site. Share the ticket back, and it joins the trip.</dd></div><div><dt>Are the prices real?</dt><dd>Live when you ask. The seller’s page has the last word.</dd></div><div><dt>Can two of us plan it?</dt><dd>Yes. You both see the same trip.</dd></div></dl></section>
+<nav class="near"><h2>More in Out & about</h2><ul><li><a href="/products/places"><b>Places to go</b><span>Somewhere worth the journey.</span></a></li><li><a href="/products/your-sites"><b>Your sites</b><span>The shops you use, by asking.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

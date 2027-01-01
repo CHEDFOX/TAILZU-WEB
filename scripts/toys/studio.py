@@ -184,7 +184,7 @@ def _front(x, y):
     r = math.hypot(x, y) / _r(math.atan2(y, x)); return DEPTH * math.sqrt(max(0, 1 - r * r))
 
 
-def _visor(lift, grow):
+def _visor(lift, grow, open_=1):
     hw, top, side, bottom, rt, rx, ry = 520.5, 904 - 1109 - grow, 1108 - 1109, 1300 - 1109 + grow, 34 + grow + 26, 180 + grow, 192
     l, r = -hw - grow, hw + grow; P = []
     def arc(x, y, a, c, p, q):
@@ -194,7 +194,7 @@ def _visor(lift, grow):
     for i, p in enumerate(Q):
         q = Q[(i + 1) % len(Q)]; m = max(1, math.ceil(math.dist(p, q) / 14))
         for k in range(m): P.append((p[0] + (q[0] - p[0]) * k / m, p[1] + (q[1] - p[1]) * k / m))
-    my = (top + bottom) / 2; K, n = 22, len(P); v = [(0, -my / 1000, _front(0, -my / 1000) + lift)]; h = [0.5]; f = []
+    my = (top + bottom) / 2; P = [(x, my + (y - my) * open_) for x, y in P]; K, n = 22, len(P); v = [(0, -my / 1000, _front(0, -my / 1000) + lift)]; h = [0.5]; f = []
     for k in range(1, K + 1):
         for x, y in P:
             q = k / K; X, Y = x * q / 1000, -(my + (y - my) * q) / 1000; e = q ** 9; v.append((X, Y, _front(X, Y) + lift * (1 - e) - .012 * e))
@@ -204,6 +204,7 @@ def _visor(lift, grow):
     return v, f
 
 
+EYES, HEADS = [], []  # every visor, and what it was made from; every head, and how it stands: so X0 can blink and look about
 _lin = lambda h: tuple(((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 for i in (1, 3, 5))
 
 
@@ -228,6 +229,7 @@ def x0(at=(0, 0, 0), turn=0, nod=0, tilt=0, k=1, hue='red', sleep=False, ghost=N
         pts, _, kc, kr = _ant[side]; b = pts[0]; q = [(b[0] * .82, b[1] - .16), *pts]
         g.append(tube([(x, 0, y) for x, y in q], .027, skin)); g.append(ball(kr * 1.2, skin, (kc[0], 0, kc[1])))
     rim = mat('rim', .002, .25, 1) if ghost is None else skin; mesh(*_visor(.012, 16), rim)
+    if ghost is None and not sleep: EYES.append((g[-1], .012, 16))
     if ghost is not None: mesh(*_visor(.03, 0), mat(f'ghostv{ghost}', ghost * .8, .35, .5)); return _pose(g, at, turn, nod, tilt, k)
     c = _lin(TINT[hue]); m = bpy.data.materials.get('v-' + hue) or bpy.data.materials.new('v-' + hue); m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*[x * .5 for x in c], 1); b.inputs['Roughness'].default_value = .12; b.inputs['Coat Weight'].default_value = 1; b.inputs['Coat Roughness'].default_value = .03
@@ -235,14 +237,21 @@ def x0(at=(0, 0, 0), turn=0, nod=0, tilt=0, k=1, hue='red', sleep=False, ghost=N
     co = t.nodes.new('ShaderNodeTexCoord'); sp = t.nodes.new('ShaderNodeSeparateXYZ'); rp = t.nodes.new('ShaderNodeValToRGB'); el = rp.color_ramp.elements
     t.links.new(co.outputs['Generated'], sp.inputs[0]); t.links.new(sp.outputs[2], rp.inputs[0]); el[0].color = (*c, 1); el[1].color = (*[x * .32 for x in c], 1); t.links.new(rp.outputs[0], b.inputs['Emission Color'])
     b.inputs['Emission Strength'].default_value = .1 if sleep else .8
-    mesh(*_visor(.026, 0), m); return _pose(g, at, turn, nod, tilt, k)
+    mesh(*_visor(.026, 0), m)
+    if not sleep: EYES.append((g[-1], .026, 0))
+    return _pose(g, at, turn, nod, tilt, k)
 
 
 def _pose(g, at, turn, nod, tilt, k):
     e = bpy.data.objects.new('X0', None); C.objects.link(e)
     for o in g: o.parent = e
+    _turn(e, turn, nod, tilt); e.location = at; e.scale = (k, k, k)
+    if any(o is g[-1] for o, *_ in EYES): HEADS.append((e, turn, nod, tilt))
+    return e
+
+
+def _turn(e, turn, nod, tilt):
     e.rotation_euler = (Euler((0, 0, math.radians(turn))).to_matrix() @ Euler((math.radians(nod), 0, 0)).to_matrix() @ Euler((0, math.radians(tilt), 0)).to_matrix()).to_euler()
-    e.location = at; e.scale = (k, k, k); return e
 
 
 # ---- the light, the camera, the picture
@@ -281,4 +290,36 @@ def shoot(out, W=1200, H=1000, spp=64, high=15, side=0, mm=100, room=.86):
     S.render.engine = 'CYCLES'; y = S.cycles; y.samples = spp; y.use_adaptive_sampling = True; y.adaptive_threshold = .03; y.use_denoising = True; y.denoiser = 'OPENIMAGEDENOISE'; y.max_bounces = 7; y.transparent_max_bounces = 8; y.caustics_reflective = y.caustics_refractive = False
     S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ.get('TOY_THREADS', '2'))
     S.view_settings.view_transform = 'Standard'; S.view_settings.look = 'None'; S.view_settings.exposure = float(os.environ.get('TOY_EXP', '0'))
-    S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; S.render.filepath = out; bpy.ops.render.render(write_still=True)
+    S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; S.render.filepath = out
+    if os.environ.get('TOY_LOOK'): return _look(out, W, H)
+    bpy.ops.render.render(write_still=True)
+
+
+LOOKS = 4  # so many turns to each side of how it stands; then the eyes half closed, and closed
+
+
+def _look(out, W, H):
+    """only X0 again, looking from one side to the other and blinking: <out>~0.png and on, each the part of the picture X0 is in"""
+    from bpy_extras.object_utils import world_to_camera_view as seen
+    def looking(i):
+        for e, turn, nod, tilt in HEADS:
+            lo, hi, u = min(-32, turn - 10), max(32, turn + 10), i / LOOKS - 1  # from one side of the picture to the other
+            _turn(e, turn + (u * (turn - lo) if u < 0 else u * (hi - turn)), nod, tilt)
+        bpy.context.view_layer.update()
+    def eyes(k):
+        for o, lift, grow in EYES:
+            v, _ = _visor(lift, grow, k); o.data.vertices.foreach_set('co', [c for x, y, z in v for c in (x, -z, y)]); o.data.update()
+    q = []
+    for i in range(2 * LOOKS + 1):
+        looking(i); dg = bpy.context.evaluated_depsgraph_get()
+        for e, *_ in HEADS:
+            for o in e.children: m = o.evaluated_get(dg); me = m.to_mesh(); q += [seen(S, S.camera, o.matrix_world @ v.co) for v in me.vertices[:][::7]]; m.to_mesh_clear()
+    if not q: return
+    r = S.render; r.use_persistent_data = True; r.use_border = True; r.use_crop_to_border = False; m = 16 / W
+    r.border_min_x, r.border_max_x = max(0, min(p.x for p in q) - m), min(1, max(p.x for p in q) + m); r.border_min_y, r.border_max_y = max(0, min(p.y for p in q) - m * W / H), min(1, max(p.y for p in q) + m * W / H)
+    still = os.environ['TOY_LOOK'] == 'still'  # it wears something: it only blinks
+    for i in range(2 * LOOKS + 3):
+        if still and i < 2 * LOOKS + 1 and i != LOOKS: continue
+        looking(i if i <= 2 * LOOKS else LOOKS); eyes({2 * LOOKS + 1: .5, 2 * LOOKS + 2: .1}.get(i, 1))
+        r.filepath = out.replace('.png', f'~{i}.png'); bpy.ops.render.render(write_still=True)
+    json.dump([r.border_min_x, 1 - r.border_max_y, r.border_max_x, 1 - r.border_min_y], open(out.replace('.png', '.json'), 'w'))

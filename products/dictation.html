@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#writing">Writing</a></p>
 <h1>Say it. It’s typed.</h1>
-<p class="lead">Hold a key and talk the way you talk. Clean words land where your cursor is.</p>
-<a class="visor" href="/download" data-place="dictation">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/dictation.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Um, tell Dev I’ll be there at five. No wait, six. And, uh, bring the charger.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Drops the ums</li><li>Keeps six, forgets five</li><li>Adds the commas</li><li>Types it where you are</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><div class="card box"><small>To Dev</small><p>I’ll be there at six. Please bring the charger.<i class="caret"></i></p></div></div></div></div>
+<p class="lead">Hold a key and talk the way you talk. Clean words land where your cursor is.</p></div>
+<a class="visor" href="/download" data-place="dictation">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Um, tell Dev I’ll be there at five. No wait, six. And, uh, bring the charger.”</p><figure class="toy" data-head="145 384 355 355 11"><img src="/media/toys/dictation.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Drops the ums</b><span>And the uh, and the false start</span></li><li><b>Keeps six, forgets five</b><span>“No wait” is enough</span></li><li><b>Adds the commas</b><span>And the capital letters</span></li><li><b>Types it where you are</b><span>In the chat with Dev</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><div class="card box"><small>To Dev</small><p>I’ll be there at six. Please bring the charger.<i class="caret"></i></p></div></div></div>
 </section>
-<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/three.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Three things for Monday, as a list.”</b><span>Say the shape you want.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/label.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Courier it to my address.”</b><span>Long things have short names.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/birthday.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“A birthday card for my cousin. He’s thirty.”</b><span>It can start from nothing, too.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Where does it work?</dt><dd><span class="asis">iPhone</span> and Android as a keyboard. Windows, Mac and Linux in every app.</dd></div><div><dt>Is my voice kept?</dt><dd>No. Only the words, and you can clear them.</dd></div><div><dt>Password boxes?</dt><dd>It doesn’t listen there.</dd></div></dl>
-<nav class="near"><h2>More in Writing</h2><ul class="things"><li><a href="/products/keyboard"><img class="toy" src="/media/toys/keyboard-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Phone keyboard</b></a></li><li><a href="/products/rewrite"><img class="toy" src="/media/toys/rewrite-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Rewrite & reply</b></a></li><li><a href="/products/tones"><img class="toy" src="/media/toys/tones-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Tones</b></a></li><li><a href="/products/languages"><img class="toy" src="/media/toys/languages-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Languages</b></a></li><li><a href="/products/words-and-shortcuts"><img class="toy" src="/media/toys/words-and-shortcuts-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Your words</b></a></li><li><a href="/products/history"><img class="toy" src="/media/toys/history-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>What you said</b></a></li><li><a href="/products/learn-a-language"><img class="toy" src="/media/toys/learn-a-language-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Learn a language</b></a></li></ul></nav>
+<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/three.webp" src="/media/made/three.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Three things for Monday, as a list.”</b><span>Say the shape you want.</span></figcaption></figure>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/label.webp" src="/media/made/label.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Courier it to my address.”</b><span>Long things have short names.</span></figcaption></figure>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/birthday.webp" src="/media/made/birthday.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“A birthday card for my cousin. He’s thirty.”</b><span>It can start from nothing, too.</span></figcaption></figure></section>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Any app, any box</dt><dd>If you can type there, you can talk there.</dd></div><div><dt>Change your mind out loud</dt><dd>Say “scratch that.” Only what you meant stays.</dd></div><div><dt>It needs the internet</dt><dd>To write clean words.</dd></div><div><dt>Where does it work?</dt><dd><span class="asis">iPhone</span> and Android as a keyboard. Windows, Mac and Linux in every app.</dd></div><div><dt>Is my voice kept?</dt><dd>No. Only the words, and you can clear them.</dd></div><div><dt>Password boxes?</dt><dd>It doesn’t listen there.</dd></div></dl></section>
+<nav class="near"><h2>More in Writing</h2><ul><li><a href="/products/keyboard"><b>Phone keyboard</b><span>A keyboard that listens.</span></a></li><li><a href="/products/rewrite"><b>Rewrite & reply</b><span>Select it. Say what should change.</span></a></li><li><a href="/products/tones"><b>Tones</b><span>Sixteen ways to sound. One is yours.</span></a></li><li><a href="/products/languages"><b>Languages</b><span>Speak yours. Write theirs.</span></a></li><li><a href="/products/words-and-shortcuts"><b>Your words</b><span>Names right. Long things short.</span></a></li><li><a href="/products/history"><b>What you said</b><span>Every word you spoke, findable.</span></a></li><li><a href="/products/learn-a-language"><b>Learn a language</b><span>By saying it, not tapping it.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

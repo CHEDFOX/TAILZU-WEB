@@ -13,7 +13,12 @@ export default {
       h: "Your day, already in order.",
       p: "Say what’s coming, or photograph it. X0 puts it in its place and points out what clashes.",
       say: "Dentist Tuesday at eleven, dinner at Maa’s at eight, and where does the gym fit?",
-      does: ["Hears three things, not one", "Sees the design review at 11:30", "Asks, then moves it to 2:30", "Finds a free hour for the gym"],
+      does: [
+        ["Hears three things, not one", "Dentist, dinner, gym"],
+        ["Sees the design review at 11:30", "It clashes with the dentist"],
+        ["Asks, then moves it to 2:30", "From three times that are free"],
+        ["Finds a free hour for the gym", "5:30 to 6:30, before dinner"],
+      ],
       get: [art("dayline", "full")],
       ex: [
         ["Add this.", "A photo of the school notice is enough.", art("notice", "full")],
@@ -42,6 +47,11 @@ export default {
           ),
         ],
       ],
+      more: [
+        ["You see it first", "The card comes before anything is saved."],
+        ["A PDF, a screenshot", "The dates come out, ready to add."],
+        ["Clashes, caught early", "With three other times to pick from."],
+      ],
       know: [
         ["Will it change my plan by itself?", "Only what you share with a clear date, and with Undo. You can switch that off."],
         ["How far ahead?", "Today and tomorrow in full, and up to eight weeks."],
@@ -56,12 +66,22 @@ export default {
       h: "It reminds. Then it rings.",
       p: "Answer from the notification. Mark something “must not miss,” and it gets louder until somebody says done.",
       say: "Don’t let me miss the 6 AM flight.",
-      does: ["4:00, a reminder", "4:05, a louder one", "4:10, it calls you in the app", "You say done, and it stops"],
+      does: [
+        ["4:00, a reminder", "On your phone, like any other"],
+        ["4:05, a louder one", "You haven’t said done"],
+        ["4:10, it calls you in the app", "Your screen lights up, and it rings"],
+        ["You say done, and it stops", "“I’m up” counts"],
+      ],
       get: [art("ringing", "full")],
       ex: [
         ["Remind Mom about her medicine at nine.", "She answers. You can stop wondering.", art("pills", "full")],
         ["Push it to later.", "One tap, without opening anything.", card("Call the bank", note("Now"), keys("Done", "In an hour"))],
         ["Quiet from eleven to seven.", "Only what must not be missed gets through.", art("quiet", "full")],
+      ],
+      more: [
+        ["It won’t quietly give up", "Medicine, a pickup, a flight."],
+        ["One note about tomorrow", "In the evening, short."],
+        ["Stopped reading it?", "Then it stops coming."],
       ],
       know: [
         ["Is it a real phone call?", "It rings in the app, like a call, and you can talk back."],
@@ -77,7 +97,11 @@ export default {
       h: "Who owes what, to the last coin.",
       p: "Bills with their dates, money lent and borrowed, and what people promised you. Say it once, ask any time.",
       say: "Rahul owes me 500. He gave 200 back.",
-      does: ["Finds Rahul", "Writes down both amounts", "Counts. It doesn’t guess"],
+      does: [
+        ["Finds Rahul", "You lent him 500 on 4 January"],
+        ["Writes down both amounts", "500 out, 200 back"],
+        ["Counts. It doesn’t guess", "300 still to come"],
+      ],
       get: [
         card(
           "Rahul owes you 300",
@@ -98,6 +122,11 @@ export default {
         ],
         ["Where did I put the passport?", "The blue drawer. You told it in October.", art("drawer", "full")],
       ],
+      more: [
+        ["Next month’s bill", "It’s made by itself."],
+        ["Small things, lent and hidden", "The camera you lent. The drawer with the passport."],
+        ["Only you can see it", "Rahul doesn’t."],
+      ],
       know: [
         ["Does X0 pay my bills?", "No. It opens your payment app with the bill filled in. You pay."],
         ["Will it chase my friends?", "Never by itself. It writes, you send."],
@@ -112,7 +141,11 @@ export default {
       h: "Say it once. It happens every week.",
       p: "The Friday summary, the morning news, the check you keep forgetting. On time, even with the app closed.",
       say: "Every Friday at five, sum up my week.",
-      does: ["Saves it: Fridays, 5 PM", "Runs by itself, phone off or on", "Brings you the answer"],
+      does: [
+        ["Saves it: Fridays, 5 PM", "In your own time zone"],
+        ["Runs by itself, phone off or on", "You can be on a plane"],
+        ["Brings you the answer", "14 things done, most on Wednesday"],
+      ],
       get: [art("week", "full")],
       ex: [
         ["Weekdays at eight, the top tech news.", "Read for you, so you can skip most of it.", art("front", "full")],
@@ -130,6 +163,11 @@ export default {
         ],
         ["On the first, list my subscriptions.", "Once a month, no surprises.", art("subs", "full")],
       ],
+      more: [
+        ["Your morning, read for you", "The news you care about, or the weather somewhere else."],
+        ["Up to twenty", "Each with its own day and hour."],
+        ["Not a reminder", "A reminder tells you to do it. A routine does it."],
+      ],
       know: [
         ["Does my phone have to be on?", "No. It runs without you, and the answer waits."],
         ["Does it still ask?", "Yes. Anything that sends, deletes or pays waits for you."],
@@ -144,7 +182,12 @@ export default {
       h: "Three things in one breath.",
       p: "X0 takes it as one job, does the steps in order, asks you once, and tells you once.",
       say: "Find a dentist for Friday, put it on my calendar, and write to Riya with the address.",
-      does: ["Finds three, open on Friday", "Picks the closest, 4:30 PM", "Adds it to your calendar", "Writes the note to Riya"],
+      does: [
+        ["Finds three, open on Friday", "It reads their pages, not their ads"],
+        ["Picks the closest, 4:30 PM", "12, Hill Road, eleven minutes away"],
+        ["Adds it to your calendar", "Friday, 4:30"],
+        ["Writes the note to Riya", "With the address. You press send"],
+      ],
       get: [art("dentist", "full")],
       ex: [
         ["Compare three hotels. Share the best with Dev.", "You see why it picked that one.", art("hotel", "full")],
@@ -173,6 +216,11 @@ export default {
           ),
         ],
       ],
+      more: [
+        ["Every yes, together", "One message with all of them, not five interruptions."],
+        ["Honest at the end", "What was done, what wasn’t, and why."],
+        ["Every week?", 'Then it’s a routine. See <a href="/products/routines">Routines</a>.'],
+      ],
       know: [
         ["How big can it be?", "Up to six steps, and five jobs at a time."],
         ["Can I close the app?", "Yes. It carries on without you."],
@@ -187,7 +235,11 @@ export default {
       h: "What needs you. What’s done.",
       p: "One page for everything X0 is doing. What waits for your yes is on top, and you answer it right there.",
       say: "What needs me?",
-      does: ["Puts what waits on top", "Shows what’s under way", "Files away what’s done"],
+      does: [
+        ["Puts what waits on top", "The electricity bill, last day today"],
+        ["Shows what’s under way", "Your film, shot 4 of 6"],
+        ["Files away what’s done", "Kept for thirty days"],
+      ],
       get: [
         card(
           "Needs you",
@@ -203,6 +255,11 @@ export default {
         ["Undo that.", "Most answers can be taken back for ten seconds.", card("Marked as paid", keys("Undo, 8 seconds"))],
         ["What did you do this month?", "Everything it finished, day by day.", art("month", "full")],
       ],
+      more: [
+        ["Answer in the row", "You see every word of what you’re saying yes to."],
+        ["Didn’t finish?", "It says so."],
+        ["Pay opens your own app", "No payment is made here."],
+      ],
       know: [
         ["Where is it?", "The second tab on your phone, and in the window on your computer."],
         ["Will it ping me for everything?", "Only for what needs you, unless you say otherwise."],
@@ -217,7 +274,12 @@ export default {
       h: "Ask once. Somebody says yes.",
       p: "Ask your people in one line, and stop being the one who remembers everything.",
       say: "Who can pick up Kabir on Wednesday?",
-      does: ["Asks the family space", "Nudges, quietly, halfway", "Takes the first yes", "Tells everybody it’s settled"],
+      does: [
+        ["Asks the family space", "Dadi, Arjun and Maa, in one line"],
+        ["Nudges, quietly, halfway", "Only whoever hasn’t answered"],
+        ["Takes the first yes", "Arjun, after six minutes"],
+        ["Tells everybody it’s settled", "Nobody else has to reply"],
+      ],
       get: [
         card(
           "Kabir, Wednesday, 1 PM",
@@ -234,6 +296,11 @@ export default {
         ["Put milk on the family list.", "Everyone sees the same one.", art("fridge", "full")],
         ["What if nobody answers?", "You’re told in time to fix it.", x0("Nobody has said yes yet, and it’s two hours to go. Ask Dadi’s neighbour?")],
       ],
+      more: [
+        ["Share the thing itself", "A list, a plan, a trip. Everyone sees the same one."],
+        ["No boss in the space", "Whoever runs it sees no more than the others."],
+        ["Not kind?", "Block them, and report them."],
+      ],
       know: [
         ["Do they need X0 Bot?", "Yes. Only people in your space are asked."],
         ["What can they see?", "Only what you share."],
@@ -248,12 +315,21 @@ export default {
       h: "Answer without opening anything.",
       p: "A widget that knows what needs you, and a button that starts listening.",
       say: "Hold the home screen. Add X0.",
-      does: ["Shows the one thing that needs you", "You tap an answer", "It carries on, you go back"],
+      does: [
+        ["Shows the one thing that needs you", "“Who picks up Kabir at four?”"],
+        ["You tap an answer", "“I will.” Nothing opens"],
+        ["It carries on, you go back", "The family hears that it’s you"],
+      ],
       get: [art("phone-home", "phone")],
       ex: [
         ["Press the side button, and talk.", "On an iPhone: the Action button, or Control Center.", art("side", "full")],
         ["Hold the icon.", "Four things, one press away.", card("", rows([["Ask"], ["Dictate"], ["New note"], ["What needs me"]]))],
         ["Small, medium or large?", "As much of your day as you like.", art("widgets", "full")],
+      ],
+      more: [
+        ["Always fresh", "Every few minutes, and when something needs you."],
+        ["Back to your day", "You tap, and that’s all."],
+        ["Under the icon", "Hold it, and choose."],
       ],
       know: [
         ["Which phones?", "Android, and iPhone from iOS 17. The buttons need iOS 18."],

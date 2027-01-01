@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,20 +61,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#code">Code</a></p>
 <h1>One sentence. A first version.</h1>
-<p class="lead">Say what should exist. X0 asks a few questions, writes the plan, and builds it in your own GitHub.</p>
-<a class="visor" href="/download" data-place="new-projects">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/new-projects.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“A booking page for my salon.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Asks: three chairs, pay later?</li><li>Writes the plan in plain words</li><li>Waits for your yes</li><li>Builds it, step by step</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><figure class="art site"><img src="/media/made/web-salon.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure></div></div></div>
+<p class="lead">Say what should exist. X0 asks a few questions, writes the plan, and builds it in your own GitHub.</p></div>
+<a class="visor" href="/download" data-place="new-projects">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“A booking page for my salon.”</p><figure class="toy"><img src="/media/toys/new-projects.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Asks: three chairs, pay later?</b><span>Or say “you decide”</span></li><li><b>Writes the plan in plain words</b><span>Pages, bookings, reminders</span></li><li><b>Waits for your yes</b><span>Change a line, and the plan changes</span></li><li><b>Builds it, step by step</b><span>Each ends with something to open</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><figure class="art site"><img src="/media/made/web-salon.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure></div></div>
 </section>
 <section class="made"><figure><div class="pic"><div class="in"><figure class="art site"><img src="/media/made/web-photo.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“A portfolio for a photographer.”</b><span>Few words, big pictures.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><figure class="art site"><img src="/media/made/web-fair.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“A page for our school fair.”</b><span>Loud, and on one screen.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card"><p class="t">Before I start</p><ul class="rows"><li><span>Do people pay when they book?</span><span class="r">No</span></li><li><span>More than one chair?</span><span class="r">Three</span></li><li><span>Phone, or web?</span><span class="r">You decide</span></li></ul></div></div></div><figcaption><b>“You decide.”</b><span>That’s an answer, too.</span></figcaption></figure></section>
 <p class="sample">Samples, made for this page</p>
-<dl class="know"><div><dt>Do I need to write code?</dt><dd>No. You read the plan and try the result.</dd></div><div><dt>Does it put the site online?</dt><dd>It tells you how, step by step. Pressing the button is yours.</dd></div><div><dt>Is it mine?</dt><dd>Yes. Ordinary code, in your own account.</dd></div></dl>
-<nav class="near"><h2>More in Code</h2><ul class="things"><li><a href="/products/fix-code"><img class="toy" src="/media/toys/fix-code-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Fix & build</b></a></li><li><a href="/products/designs"><img class="toy" src="/media/toys/designs-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Designs</b></a></li><li><a href="/products/pull-requests"><img class="toy" src="/media/toys/pull-requests-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Pull requests</b></a></li><li><a href="/products/standing-jobs"><img class="toy" src="/media/toys/standing-jobs-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Standing jobs</b></a></li><li><a href="/products/terminal"><img class="toy" src="/media/toys/terminal-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Terminal</b></a></li><li><a href="/products/translate-your-app"><img class="toy" src="/media/toys/translate-your-app-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Translate your app</b></a></li><li><a href="/products/small-apps"><img class="toy" src="/media/toys/small-apps-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Small apps</b></a></li><li><a href="/products/your-servers"><img class="toy" src="/media/toys/your-servers-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Your servers</b></a></li></ul></nav>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Websites, phone apps</dt><dd>And the services behind them.</dd></div><div><dt>Checked by another</dt><dd>On big ones, every part is read twice.</dd></div><div><dt>Run it without X0</dt><dd>The notes for that come with it.</dd></div><div><dt>Do I need to write code?</dt><dd>No. You read the plan and try the result.</dd></div><div><dt>Does it put the site online?</dt><dd>It tells you how, step by step. Pressing the button is yours.</dd></div><div><dt>Is it mine?</dt><dd>Yes. Ordinary code, in your own account.</dd></div></dl></section>
+<nav class="near"><h2>More in Code</h2><ul><li><a href="/products/fix-code"><b>Fix & build</b><span>Say what’s broken. Read the fix.</span></a></li><li><a href="/products/designs"><b>Designs</b><span>See it before it’s code.</span></a></li><li><a href="/products/pull-requests"><b>Pull requests</b><span>Red overnight. Green by morning.</span></a></li><li><a href="/products/standing-jobs"><b>Standing jobs</b><span>Every Monday, without asking.</span></a></li><li><a href="/products/terminal"><b>Terminal</b><span>The same X0, where you already type.</span></a></li><li><a href="/products/translate-your-app"><b>Translate your app</b><span>Your app, in their language.</span></a></li><li><a href="/products/small-apps"><b>Small apps</b><span>Ask for a tool. Use it now.</span></a></li><li><a href="/products/your-servers"><b>Your servers</b><span>“Is it OK?” From the bus.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

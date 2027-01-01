@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,19 +61,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#your-day">Your day</a></p>
 <h1>Answer without opening anything.</h1>
-<p class="lead">A widget that knows what needs you, and a button that starts listening.</p>
-<a class="visor" href="/download" data-place="home-screen">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/home-screen.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Hold the home screen. Add X0.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Shows the one thing that needs you</li><li>You tap an answer</li><li>It carries on, you go back</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><figure class="art phone"><img src="/media/made/phone-home.webp" alt="" width="1060" height="1910" loading="lazy" decoding="async"></figure></div></div></div>
+<p class="lead">A widget that knows what needs you, and a button that starts listening.</p></div>
+<a class="visor" href="/download" data-place="home-screen">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Hold the home screen. Add X0.”</p><figure class="toy" data-head="462 433 334 341 11"><img src="/media/toys/home-screen.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Shows the one thing that needs you</b><span>“Who picks up Kabir at four?”</span></li><li><b>You tap an answer</b><span>“I will.” Nothing opens</span></li><li><b>It carries on, you go back</b><span>The family hears that it’s you</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><figure class="art phone"><img src="/media/made/phone-home.webp" alt="" width="1060" height="1910" loading="lazy" decoding="async"></figure></div></div>
 </section>
-<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/side.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Press the side button, and talk.”</b><span>On an <span class="asis">iPhone</span>: the Action button, or Control Center.</span></figcaption></figure>
+<section class="made"><figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/side.webp" src="/media/made/side.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Press the side button, and talk.”</b><span>On an <span class="asis">iPhone</span>: the Action button, or Control Center.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card"><ul class="rows"><li><span>Ask</span></li><li><span>Dictate</span></li><li><span>New note</span></li><li><span>What needs me</span></li></ul></div></div></div><figcaption><b>“Hold the icon.”</b><span>Four things, one press away.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/widgets.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Small, medium or large?”</b><span>As much of your day as you like.</span></figcaption></figure></section>
-<dl class="know"><div><dt>Which phones?</dt><dd>Android, and <span class="asis">iPhone</span> from iOS 17. The buttons need iOS 18.</dd></div><div><dt>Can others read it?</dt><dd>On a locked phone, private questions don’t show their words.</dd></div><div><dt>Can I pay from it?</dt><dd>No. Paying and deleting always happen in the app.</dd></div></dl>
-<nav class="near"><h2>More in Your day</h2><ul class="things"><li><a href="/products/planning"><img class="toy" src="/media/toys/planning-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Planning</b></a></li><li><a href="/products/reminders"><img class="toy" src="/media/toys/reminders-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Reminders</b></a></li><li><a href="/products/bills"><img class="toy" src="/media/toys/bills-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Bills & debts</b></a></li><li><a href="/products/routines"><img class="toy" src="/media/toys/routines-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Routines</b></a></li><li><a href="/products/errands"><img class="toy" src="/media/toys/errands-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Errands</b></a></li><li><a href="/products/activity"><img class="toy" src="/media/toys/activity-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Activity</b></a></li><li><a href="/products/family"><img class="toy" src="/media/toys/family-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Family & friends</b></a></li></ul></nav>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/widgets.webp" src="/media/made/widgets.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Small, medium or large?”</b><span>As much of your day as you like.</span></figcaption></figure></section>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Always fresh</dt><dd>Every few minutes, and when something needs you.</dd></div><div><dt>Back to your day</dt><dd>You tap, and that’s all.</dd></div><div><dt>Under the icon</dt><dd>Hold it, and choose.</dd></div><div><dt>Which phones?</dt><dd>Android, and <span class="asis">iPhone</span> from iOS 17. The buttons need iOS 18.</dd></div><div><dt>Can others read it?</dt><dd>On a locked phone, private questions don’t show their words.</dd></div><div><dt>Can I pay from it?</dt><dd>No. Paying and deleting always happen in the app.</dd></div></dl></section>
+<nav class="near"><h2>More in Your day</h2><ul><li><a href="/products/planning"><b>Planning</b><span>Say it, and it’s on your day.</span></a></li><li><a href="/products/reminders"><b>Reminders</b><span>It asks again until it’s done.</span></a></li><li><a href="/products/bills"><b>Bills & debts</b><span>Who owes what, to the last coin.</span></a></li><li><a href="/products/routines"><b>Routines</b><span>Say it once. It happens every week.</span></a></li><li><a href="/products/errands"><b>Errands</b><span>Three things in one breath.</span></a></li><li><a href="/products/activity"><b>Activity</b><span>What needs you. What’s done.</span></a></li><li><a href="/products/family"><b>Family & friends</b><span>Ask once. Somebody says yes.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

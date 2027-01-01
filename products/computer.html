@@ -43,6 +43,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/foot.js">
 <link rel="modulepreload" href="/js/pixel.js">
 <link rel="modulepreload" href="/js/play.js">
+<link rel="modulepreload" href="/js/look.js">
+<link rel="modulepreload" href="/js/stage.js">
+<link rel="modulepreload" href="/js/shelf.js">
 <link rel="modulepreload" href="/js/day.js">
 </head>
 <body>
@@ -58,20 +61,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="page">
 <header class="head"><div><p class="where"><a href="/products">Products</a> <a href="/products#your-computer">Your computer</a></p>
 <h1>Say it. Watch it happen.</h1>
-<p class="lead">Opening, clicking, filling in. X0 uses your apps the way you do, and stops before anything that matters.</p>
-<a class="visor" href="/download" data-place="computer">Get X0 Bot</a></div>
-<img class="toy" src="/media/toys/computer.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></header>
-<section class="flow">
-<div><h2>You say</h2><div class="pic said"><p>“Write a leave letter for Friday, and get it ready to send.”</p></div></div>
-<div><h2>X0 does</h2><div class="pic does"><ol><li>Opens Word</li><li>Writes the letter</li><li>Opens a mail, and attaches it</li><li>Stops at Send</li></ol></div></div>
-<div><h2>You get</h2><div class="pic gets"><div class="in"><div class="card"><p class="t">Ready. Press Send?</p><ul class="rows"><li><span>To</span><span class="r">Anita, HR</span></li><li><span>Attached</span><span class="r">Leave on <span class="asis">Friday.docx</span></span></li></ul><p class="keys"><b>Send</b><span>Let me read it</span></p></div></div></div></div>
+<p class="lead">Opening, clicking, filling in. X0 uses your apps the way you do, and stops before anything that matters.</p></div>
+<a class="visor" href="/download" data-place="computer">Get X0 Bot</a></header>
+<section class="stage">
+<div class="asks"><h3>You say</h3><p class="said">“Write a leave letter for Friday, and get it ready to send.”</p><figure class="toy"><img src="/media/toys/computer.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Opens Word</b><span>You see every click</span></li><li><b>Writes the letter</b><span>Friday, the wedding, back on Monday</span></li><li><b>Opens a mail, and attaches it</b><span>To Anita, in HR</span></li><li><b>Stops at Send</b><span>That one is yours</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
+<div class="gets"><h3>You get</h3><div class="in"><div class="card"><p class="t">Ready. Press Send?</p><ul class="rows"><li><span>To</span><span class="r">Anita, HR</span></li><li><span>Attached</span><span class="r">Leave on <span class="asis">Friday.docx</span></span></li></ul><p class="keys"><b>Send</b><span>Let me read it</span></p></div></div></div>
 </section>
 <section class="made"><figure><div class="pic"><div class="in"><figure class="art print"><img src="/media/made/letter.webp" alt="" width="930" height="1230" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“The letter it wrote.”</b><span>A finished thing, not an open app.</span></figcaption></figure>
-<figure><div class="pic"><div class="in"><figure class="art full"><img src="/media/made/off.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></figure></div></div><figcaption><b>“Shut down in ten minutes.”</b><span>Volume, light, sleep, too. Anything big gives you time to say no.</span></figcaption></figure>
+<figure><div class="pic"><div class="in"><figure class="art full"><video data-loop muted playsinline loop preload="none" poster="/media/made/off.webp" src="/media/made/off.mp4" width="1000" height="1000"></video></figure></div></div><figcaption><b>“Shut down in ten minutes.”</b><span>Volume, light, sleep, too. Anything big gives you time to say no.</span></figcaption></figure>
 <figure><div class="pic"><div class="in"><div class="card"><p class="t">Your turn</p><p>It wants your card number. I’ll look away.</p><p class="keys"><b>Done, go on</b><span>Stop here</span></p></div></div></div><figcaption><b>“Book this slot.”</b><span>Passwords, codes, cards and “are you human” are always yours.</span></figcaption></figure></section>
 <p class="sample">Samples, made for this page</p>
-<dl class="know"><div><dt>Windows or Mac?</dt><dd>Both. Not on Linux yet.</dd></div><div><dt>Can it see my bank?</dt><dd>It won’t look at banking, payment, password, tax or health apps.</dd></div><div><dt>How do I stop it?</dt><dd>Press Esc. Any time.</dd></div></dl>
-<nav class="near"><h2>More in Your computer</h2><ul class="things"><li><a href="/products/files"><img class="toy" src="/media/toys/files-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>Files</b></a></li><li><a href="/products/on-your-screen"><img class="toy" src="/media/toys/on-your-screen-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>On your screen</b></a></li><li><a href="/products/from-your-phone"><img class="toy" src="/media/toys/from-your-phone-s.webp" alt="" width="960" height="800" loading="lazy" decoding="async"><b>From your phone</b></a></li></ul></nav>
+<section class="know"><h2>Good to know</h2><dl><div><dt>Whole jobs</dt><dd>It ends with a letter, not with Word open.</dd></div><div><dt>When it can’t</dt><dd>It says so, and stops.</dd></div><div><dt>It never pays</dt><dd>Not by itself, not once.</dd></div><div><dt>Windows or Mac?</dt><dd>Both. Not on Linux yet.</dd></div><div><dt>Can it see my bank?</dt><dd>It won’t look at banking, payment, password, tax or health apps.</dd></div><div><dt>How do I stop it?</dt><dd>Press Esc. Any time.</dd></div></dl></section>
+<nav class="near"><h2>More in Your computer</h2><ul><li><a href="/products/files"><b>Files</b><span>Find it. Sort it. Undo it.</span></a></li><li><a href="/products/on-your-screen"><b>On your screen</b><span>Where’s that button? There.</span></a></li><li><a href="/products/from-your-phone"><b>From your phone</b><span>Your laptop, from anywhere.</span></a></li></ul></nav>
 </main>
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>

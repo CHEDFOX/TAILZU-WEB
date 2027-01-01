@@ -13,12 +13,22 @@ export default {
       h: "Say it. It’s typed.",
       p: "Hold a key and talk the way you talk. Clean words land where your cursor is.",
       say: "Um, tell Dev I’ll be there at five. No wait, six. And, uh, bring the charger.",
-      does: ["Drops the ums", "Keeps six, forgets five", "Adds the commas", "Types it where you are"],
+      does: [
+        ["Drops the ums", "And the uh, and the false start"],
+        ["Keeps six, forgets five", "“No wait” is enough"],
+        ["Adds the commas", "And the capital letters"],
+        ["Types it where you are", "In the chat with Dev"],
+      ],
       get: [box("I’ll be there at six. Please bring the charger.", "To Dev")],
       ex: [
         ["Three things for Monday, as a list.", "Say the shape you want.", art("three", "full")],
         ["Courier it to my address.", "Long things have short names.", art("label", "full")],
         ["A birthday card for my cousin. He’s thirty.", "It can start from nothing, too.", art("birthday", "full")],
+      ],
+      more: [
+        ["Any app, any box", "If you can type there, you can talk there."],
+        ["Change your mind out loud", "Say “scratch that.” Only what you meant stays."],
+        ["It needs the internet", "To write clean words."],
       ],
       know: [
         ["Where does it work?", "iPhone and Android as a keyboard. Windows, Mac and Linux in every app."],
@@ -34,12 +44,21 @@ export default {
       h: "A keyboard that listens.",
       p: "Type when you want to, talk when you don’t. X0 sits in the corner, in every app.",
       say: "Yes, I will reach by seven.",
-      does: ["Tap X0 in the corner", "Talk. The keys go to sleep", "Tap again. It’s typed"],
+      does: [
+        ["Tap X0 in the corner", "It wakes, and the wave moves"],
+        ["Talk. The keys go to sleep", "A stray thumb types nothing"],
+        ["Tap again. It’s typed", "In the box you were in"],
+      ],
       get: [art("keys-light", "keys")],
       ex: [
         ["Dark, please.", "Light or dark, short or tall keys.", art("keys-dark", "keys")],
         ["And Hindi, in its own letters.", "Switch languages on the space bar.", art("keys-hindi", "keys")],
         ["Make it shorter.", "It fixes what’s already there.", swap("Hi, I just wanted to let you know that I may be running a little late.", "Running ten minutes late.")],
+      ],
+      more: [
+        ["Move the cursor", "Hold space, and slide."],
+        ["A full stop", "Space, twice."],
+        ["A buzz, where you like it", "On only the keys you choose."],
       ],
       know: [
         ["Which phones?", "iPhone and Android."],
@@ -54,13 +73,23 @@ export default {
       title: "Rewrite Text Where It Stands, By Voice — X0 Bot",
       h: "Select it. Say what should change.",
       p: "The words change where they stand. And when you owe an answer, say the gist: X0 writes the rest.",
-      say: "Friendlier, and half as long.",
-      does: ["Reads what you selected", "Keeps the facts", "Changes the tone", "Puts it back in the same place"],
+      say: "Friendlier, and shorter.",
+      does: [
+        ["Reads what you selected", "Seventeen words, slightly cross"],
+        ["Keeps the facts", "It’s the invoice, and it’s late"],
+        ["Changes the tone", "From cross to kind"],
+        ["Puts it back in the same place", "Your screen doesn’t move"],
+      ],
       get: [swap("As per my last email, the invoice is still pending and I need it at the earliest.", "Hi Dev, could you send the invoice when you get a minute? Thank you!")],
       ex: [
         ["Tell her yes, but after six.", "Only the gist. It writes the reply.", box("Yes, happy to! Could we make it after six?", "Reply to Anita")],
         ["Explain this.", "Nothing changes. You get the meaning.", art("word", "full")],
         ["Three lines. No more.", "From forty to three, and it means the same.", art("gist", "full")],
+      ],
+      more: [
+        ["Again, until it’s right", "Say “shorter” twice. It doesn’t mind."],
+        ["A whole paragraph", "Select it, name a language, and it’s translated."],
+        ["From the gist", "Put the cursor in the reply box, and say what you mean."],
       ],
       know: [
         ["Does it work on a phone?", "Replies do, from the X0 keyboard. Rewriting a selection is for the computer."],
@@ -76,7 +105,11 @@ export default {
       h: "Same words. Sixteen ways to say them.",
       p: "Professional for the client, warm for your grandmother, pirate for no reason at all. One of them writes like you.",
       say: "I’ll be late.",
-      does: ["Sees which app you’re in", "Picks the tone you use there", "Keeps the facts the same"],
+      does: [
+        ["Sees which app you’re in", "Chats, mail or work"],
+        ["Picks the tone you use there", "Casual for Dev, polite for the bank"],
+        ["Keeps the facts the same", "Ten minutes stays ten minutes"],
+      ],
       get: [fan("tone-1", "tone-3", "tone-2")],
       ex: [
         [
@@ -94,6 +127,11 @@ export default {
         ["Write it the way I would.", "Say ten everyday lines. It takes three minutes.", swap("I shall arrive shortly.", "omw, 10 mins"), tags(["Me", "Not me"], 0)],
         ["Make one up: my teacher voice.", "Give it a name, and say how it writes.", art("teacher", "full")],
       ],
+      more: [
+        ["It knows where you are", "Set a tone for each app, once."],
+        ["Wrong guess?", "Press “not me,” and it learns."],
+        ["Add them slowly", "One is enough to start with."],
+      ],
       know: [
         ["Does it change my facts?", "It’s told not to. Names, numbers and times stay as you said them."],
         ["Is this my voice?", "No. It’s how your words are written, not how you sound."],
@@ -108,12 +146,21 @@ export default {
       h: "Speak yours. Write theirs.",
       p: "Talk in any of 74 languages, or two at once. End with “in Spanish,” and that’s what gets written.",
       say: "Kal nahi aa paunga. In Spanish, politely.",
-      does: ["Hears Hindi, in any letters", "Keeps the meaning, and the manners", "Writes it in Spanish"],
+      does: [
+        ["Hears Hindi, in any letters", "“I can’t come tomorrow”"],
+        ["Keeps the meaning, and the manners", "You said politely, so it apologises"],
+        ["Writes it in Spanish", "To Lucía, ready to send"],
+      ],
       get: [box("Lo siento mucho, mañana no podré ir.", "To Lucía"), note("“I’m very sorry, I won’t be able to come tomorrow.”")],
       ex: [
         ["Same thing, in Hindi letters.", "Its own script, or English letters. You choose.", art("kal", "full")],
         ["Leave my Hinglish alone.", "Nothing is translated unless you ask.", box("Meeting 4 baje hai, and please be on time yaar.", "To the team")],
         ["And for everybody else.", "One line, as many languages as you need.", art("thanks", "full")],
+      ],
+      more: [
+        ["Two at once", "Hindi and English in one breath is fine."],
+        ["A whole paragraph", "On your computer: select it, and name the language."],
+        ["On your phone, too", 'From the <a href="/products/keyboard">X0 keyboard</a>.'],
       ],
       know: [
         ["Which languages?", '74, with all 22 of India’s scheduled ones. <a href="/languages">See the list</a>.'],
@@ -129,7 +176,11 @@ export default {
       h: "Names right. Long things short.",
       p: "Teach X0 the names it should never get wrong, and give long things a short name.",
       say: "Save “my address.” 14, Rose Villa, Third Lane, behind the cinema.",
-      does: ["Saves it under a short name", "Waits until you say it", "Writes the whole thing"],
+      does: [
+        ["Saves it under a short name", "“My address”"],
+        ["Waits until you say it", "On your phone or your computer"],
+        ["Writes the whole thing", "Every comma of it"],
+      ],
       get: [you("Send it to my address."), box("Send it to 14, Rose Villa, Third Lane, behind the cinema.", "Anywhere you type")],
       ex: [
         ["It’s Sharvari, with a V.", "Say it once. Then it’s right everywhere.", art("tag", "full")],
@@ -147,6 +198,11 @@ export default {
           ),
         ],
       ],
+      more: [
+        ["It picks up names", "People, streets, your company. As you go."],
+        ["Today’s date", "A shortcut can fill that in, too."],
+        ["Anything you type twice", "An address, a sign-off, your payment ID."],
+      ],
       know: [
         ["How many can I save?", "Four hundred words, and as many shortcuts."],
         ["Does it learn by itself?", "Yes, and you can forget any word it learned."],
@@ -161,7 +217,11 @@ export default {
       h: "Every word you spoke, findable.",
       p: "The long message from yesterday, the idea from the car. Search it, copy it, or have it forgotten.",
       say: "That thing about the gate code.",
-      does: ["Searches the words, not the sound", "Shows where you wrote it", "Copies it again"],
+      does: [
+        ["Searches the words, not the sound", "It never kept the sound"],
+        ["Shows where you wrote it", "In chats, on Monday"],
+        ["Copies it again", "One press, ready to paste"],
+      ],
       get: [
         card(
           "2 found",
@@ -177,6 +237,11 @@ export default {
         ["Where did my words go?", "Your numbers, seen only by you.", art("where", "full")],
         ["Forget this line.", "One line, or all of it.", swap("The surprise is on Saturday.", "Forgotten.")],
       ],
+      more: [
+        ["What it counts", "Words, minutes, apps and languages."],
+        ["Yours alone", "Nobody else sees the numbers."],
+        ["The same list on both", "Your phone and your computer."],
+      ],
       know: [
         ["Is my voice in there?", "No. Only the text."],
         ["Can I switch it off?", "Yes. Then nothing you dictate is kept there."],
@@ -191,7 +256,11 @@ export default {
       h: "Learn it by saying it.",
       p: "Short sets, real turns of talk, and your own words first. Learned means said right, out loud, twice.",
       say: "Teach me Spanish, in Hindi. I’m going in March.",
-      does: ["Starts with what a trip needs", "Says it, then listens to you", "Asks again before you forget"],
+      does: [
+        ["Starts with what a trip needs", "The station, the way, the bill"],
+        ["Says it, then listens to you", "Close counts as close"],
+        ["Asks again before you forget", "La estación, again, tomorrow"],
+      ],
       get: [art("station", "full")],
       ex: [
         ["How do I say “I’m lost”?", "What you ask today is in tomorrow’s set.", art("lost", "full")],
@@ -208,6 +277,11 @@ export default {
             ]),
           ),
         ],
+      ],
+      more: [
+        ["Taught in your language", "Spanish, explained in Hindi."],
+        ["Your words first", "What you ask for today comes back tomorrow."],
+        ["Back before you forget", "Just before a word would slip away."],
       ],
       know: [
         ["Is my accent a problem?", "No. Close counts as close, and you go again."],

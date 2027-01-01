@@ -14,12 +14,21 @@ export default {
       h: "Say what you see.",
       p: "A picture of something that doesn’t exist yet. You describe it, X0 makes it, and you say what to change.",
       say: "A tiny house, living on a cup of tea.",
-      does: ["Draws what you described", "Shows you", "Changes only what you say"],
+      does: [
+        ["Draws what you described", "One cup, one house, lights on"],
+        ["Shows you", "You say yes, or what’s off"],
+        ["Changes only what you say", "Bigger windows. The cup stays"],
+      ],
       get: [model("p-cup")],
       ex: [
         ["A goldfish in a light bulb.", "Strange is fine.", model("p-bulb")],
         ["The moon, tied to my chair.", "So is impossible.", model("p-moon")],
         ["Lamps in the dark. Nothing else.", "Or perfectly real.", photo("goods/lamps", "full grey")],
+      ],
+      more: [
+        ["Words, spelled right", "They’re read back and checked before you see them."],
+        ["Any look", "A photo, a toy, a drawing. Say which."],
+        ["Another, like this one", 'See <a href="/products/make-it-again">Make it again</a>.'],
       ],
       know: [
         ["Can I use my own photos?", "Yes, up to four. Say what should become of them."],
@@ -36,7 +45,12 @@ export default {
       h: "Your words, looking their best.",
       p: "Say what it’s for and what it must say. Then change the date as often as the family does.",
       say: "Diwali sale. Saturday, ten to nine, 20% off.",
-      does: ["Chooses a picture that fits", "Sets your words on it", "Reads them back, letter by letter", "Gives you every size"],
+      does: [
+        ["Chooses a picture that fits", "Lamps, for Diwali"],
+        ["Sets your words on it", "Saturday, ten to nine, 20% off"],
+        ["Reads them back, letter by letter", "Before you see it"],
+        ["Gives you every size", "Chat, wall, shop window"],
+      ],
       get: [fan("story-sale", "poster-sale", "poster-sunday")],
       ex: [
         ["An invitation for Dadi’s 70th.", "“Sunday, seven o’clock. Come hungry.”", art("poster-dadi", "print")],
@@ -45,6 +59,11 @@ export default {
         ["A logo for my café.", "Ask for four, keep one.", strip(art("logo-kaapi", "sq"), art("logo-phool", "sq")), strip(art("logo-chakka", "sq"), art("logo-oven", "sq"))],
         ["Film week, in the rain.", "An idea, not just a picture.", art("poster-rain", "print")],
         ["Same one, wide, for the shop window.", "For the chat, the wall, the street.", art("banner-sale", "wide")],
+      ],
+      more: [
+        ["Change one thing", "The date, the name, the colour. The rest stays."],
+        ["Next year, again", 'Only the new date. See <a href="/products/make-it-again">Make it again</a>.'],
+        ["For your business?", 'See <a href="/terms">the terms</a>.'],
       ],
       know: [
         ["Is the spelling right?", "It’s checked. Read it once yourself before you print a hundred."],
@@ -61,7 +80,11 @@ export default {
       h: "Say what should change. Only that does.",
       p: "Take out the background, the stranger, the afternoon. Say it, or draw round it. The rest stays as it was.",
       say: "Only the jug.",
-      does: ["Finds the jug, handle and all", "Cuts round it", "Leaves your original alone"],
+      does: [
+        ["Finds the jug, handle and all", "Even the gap in the handle"],
+        ["Cuts round it", "On nothing, ready for any page"],
+        ["Leaves your original alone", "You get a new picture"],
+      ],
       get: [strip(photo("goods/jug", "sq grey"), photo("goods/jug-cut", "sq light grey"))],
       ex: [
         [
@@ -79,6 +102,11 @@ export default {
         ["Make it evening.", "The light changes. The street doesn’t.", strip(photo("town/wide-noon-1400", "sq grey"), photo("town/wide-night-1400", "sq grey"))],
         ["Change the date on it.", "Tap the words and type over them, in the same lettering.", strip(art("poster-sale", "tall"), art("poster-sunday", "tall"))],
       ],
+      more: [
+        ["Ten looks", "Film, faded, black and white. Or just brighter."],
+        ["Larger", "Up to four times the size."],
+        ["Old versions", "Up to forty for each picture."],
+      ],
       know: [
         ["Can I do it by hand?", "Yes: crop, blur, adjust, cut out, add words."],
         ["Does it lose quality?", "What you didn’t change comes from your own photo."],
@@ -94,12 +122,21 @@ export default {
       h: "The photo, a second later.",
       p: "Take a still picture, yours or one X0 made, and say what should move.",
       say: "Let it rain. Bring the rickshaw closer.",
-      does: ["Looks at what could move", "Moves the rain and the lights", "Adds the sound of it"],
+      does: [
+        ["Looks at what could move", "Rain, lights, one rickshaw"],
+        ["Moves the rain and the lights", "The street holds still"],
+        ["Adds the sound of it", "Press it, and listen"],
+      ],
       get: [clip("day/film", "day/shot-1", "Hear it")],
       ex: [
         ["From this one picture.", "This is all it started with.", photo("day/shot-1", "full")],
         ["Turn the bottle slowly.", "One good photo is enough for a product clip.", model("m-bottle")],
         ["The same move, on all ten.", "Liked it once? Use it again.", strip(photo("goods/jug", "sq grey"), photo("goods/powder", "sq grey"), photo("goods/lamps", "sq grey"))],
+      ],
+      more: [
+        ["Keep changing it", "It’s a video now. Slow it, cut it, add music."],
+        ["Photos of people", "Only ones you may use."],
+        ["Not quite it?", "Same photo. Say something else."],
       ],
       know: [
         ["How long is the clip?", "A few seconds. It takes a few minutes."],
@@ -116,7 +153,12 @@ export default {
       h: "From one line to a film.",
       p: "Ten seconds for a reel, or three minutes with a story. You can stop it at any step.",
       say: "A rickshaw in the rain. Slow, black and white.",
-      does: ["Writes the shots", "Draws them first, for you to see", "Films the ones you like", "Adds the sound, and cuts it"],
+      does: [
+        ["Writes the shots", "Six of them, in order"],
+        ["Draws them first, for you to see", "In pencil. Nothing is filmed yet"],
+        ["Films the ones you like", "One at a time"],
+        ["Adds the sound, and cuts it", "So it ends where it should"],
+      ],
       get: [clip("day/film", "day/shot-1", "Hear it")],
       ex: [
         [
@@ -127,6 +169,11 @@ export default {
         ],
         ["The second shot: closer.", "Only that one is made again.", photo("day/p3", "full")],
         ["Upright, for reels.", "Every shape, from the same shots.", strip(photo("day/p1", "slim"), photo("day/p1", "sq"), photo("day/shot-1", "wide"))],
+      ],
+      more: [
+        ["Stop at any step", "The words, the drawings, the shots."],
+        ["The same face, again", 'Keep a character. See <a href="/products/characters">Characters</a>.'],
+        ["Told when it’s ready", "You don’t have to wait there."],
       ],
       know: [
         ["How long does it take?", "Minutes, not seconds. You’re told when it’s ready."],
@@ -143,7 +190,11 @@ export default {
       h: "Once made up, never lost.",
       p: "Make somebody up once, keep them, and call them by name in the next film or poster.",
       say: "Rani again. Same rickshaw, new street.",
-      does: ["Finds Rani in your cast", "Keeps her shape and her dents", "Puts her on the new street"],
+      does: [
+        ["Finds Rani in your cast", "A rickshaw, three films old"],
+        ["Keeps her shape and her dents", "Very close, every time"],
+        ["Puts her on the new street", "Same rain, new shops"],
+      ],
       get: [strip(photo("day/sketch-2", "sq"), photo("day/p1", "sq")), strip(photo("day/p3", "sq"), photo("day/shot-1", "sq"))],
       ex: [
         [
@@ -161,6 +212,11 @@ export default {
         ["Give the chai seller a voice.", "He sounds the same from shot to shot.", card("The chai seller", hum("talk", 40), note("A little hoarse, always in a hurry"))],
         ["Put the owl in it.", "Anything you can describe can come back.", model("m-owl")],
       ],
+      more: [
+        ["Places too", "The stall, the street, the room."],
+        ["By name", "No describing them again."],
+        ["Delete the film?", "The character stays until you forget them."],
+      ],
       know: [
         ["Exactly the same?", "Very close, not identical in every shot."],
         ["Can it be a real person?", "No. They’re made up."],
@@ -176,7 +232,11 @@ export default {
       h: "Cut it by talking.",
       p: "Send a video, and say what you’d tell an editor sitting next to you.",
       say: "Cut the first three seconds. Slow down the cake.",
-      does: ["Watches it once", "Finds where the cake comes in", "Trims, slows, and smooths the join"],
+      does: [
+        ["Watches it once", "All 46 seconds"],
+        ["Finds where the cake comes in", "At 0:14"],
+        ["Trims, slows, and smooths the join", "So the cut doesn’t show"],
+      ],
       get: [
         strip(photo("town/say-1", "sq grey"), photo("town/cake-1", "sq grey"), photo("town/say-3", "sq grey")),
         card(
@@ -197,6 +257,11 @@ export default {
         ],
         ["Put “sale ends Sunday” at the bottom.", "Spelled right, in every shot.", photo("town/table-1", "full grey", "Sale ends Sunday")],
       ],
+      more: [
+        ["Name the moment", "“Where the dog jumps” is enough."],
+        ["Clean sound", "The fan, the street and the hum go."],
+        ["Your own music", "Send it along."],
+      ],
       know: [
         ["How long can it be?", "Up to ten minutes."],
         ["Can it change the picture itself?", "Yes, up to ten seconds at a time."],
@@ -212,7 +277,12 @@ export default {
       h: "Every word, on time.",
       p: "In the language that was spoken, or in any of 35. For YouTube, an editor, or drawn into the video.",
       say: "Subtitle this in English, and in Hindi.",
-      does: ["Listens to every word", "Breaks lines where people breathe", "Checks nobody reads too fast", "Writes the files"],
+      does: [
+        ["Listens to every word", "Names too, if you type them once"],
+        ["Breaks lines where people breathe", "Two lines at most"],
+        ["Checks nobody reads too fast", "Each one stays long enough"],
+        ["Writes the files", "English and Hindi, `.srt` and `.vtt`"],
+      ],
       get: [photo("town/say-2", "full grey", "I thought you’d forgotten.")],
       ex: [
         ["And the Hindi one.", "Same second, same scene.", photo("town/say-3", "full grey", "मुझे लगा तुम भूल गए।")],
@@ -226,6 +296,11 @@ export default {
             ["Drawn in", "Video"],
           ]),
         ],
+      ],
+      more: [
+        ["Your video stays as it is", "Unless you ask for the words drawn in."],
+        ["35 languages", "Or the one that was spoken."],
+        ["For silent feeds", "Words drawn into the picture."],
       ],
       know: [
         ["How long can it be?", "Thirty minutes of video, or an hour of sound."],
@@ -242,12 +317,22 @@ export default {
       h: "See it. Then build it in 3D.",
       p: "First comes a picture. When it looks right, X0 builds it as a real model you can take away.",
       say: "A desk lamp. Round shade, thin neck, heavy base.",
-      does: ["Draws it, for your yes", "Builds it, part by part", "Looks at its own work", "Fixes what’s off"],
+      does: [
+        ["Draws it, for your yes", "Round shade, thin neck, heavy base"],
+        ["Builds it, part by part", "Shade, neck, base"],
+        ["Looks at its own work", "It takes a picture, and checks"],
+        ["Fixes what’s off", "The neck was too thick"],
+      ],
       get: [model("m-lamp")],
       ex: [
         ["My shop’s name, in steel.", "Ready for the end of a film.", model("m-title")],
         ["Put my label on the bottle.", "Send a logo, a label or your own model.", model("m-bottle")],
         ["Coins, pouring onto a table.", "It falls the way things fall.", model("m-coins")],
+      ],
+      more: [
+        ["It moves", "Turn it, drop it, let it snow."],
+        ["Your things in it", "A model, a logo or a label, up to 50 MB."],
+        ["See it first", "A picture comes before the model."],
       ],
       know: [
         ["Which programs open it?", "Blender, Maya, Cinema 4D, Unreal, Unity and the web."],
@@ -264,7 +349,11 @@ export default {
       h: "The same one. New name.",
       p: "The poster that worked, the song, the way you finish your reels. Next time, change only what’s different.",
       say: "My festival poster again, for Holi.",
-      does: ["Opens how you made the last one", "Asks only for what changes", "Makes it new, in the same style"],
+      does: [
+        ["Opens how you made the last one", "The Diwali one"],
+        ["Asks only for what changes", "The name, the day, the offer"],
+        ["Makes it new, in the same style", "Powder instead of lamps"],
+      ],
       get: [strip(art("poster-sale", "tall"), art("poster-holi", "tall"))],
       ex: [
         [
@@ -292,6 +381,11 @@ export default {
             ]),
           ),
         ],
+      ],
+      more: [
+        ["Anything you made", "Posters, songs, films, and how you cut a video."],
+        ["It finds the blanks", "You don’t have to mark them."],
+        ["Only yours", "Nobody else can use it."],
       ],
       know: [
         ["Will it look the same?", "The same idea and style, made new. Not a copy to the last dot."],

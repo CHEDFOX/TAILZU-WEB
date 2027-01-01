@@ -14,8 +14,12 @@ export default {
       h: "Somebody to talk to.",
       p: "Out loud and hands free, about anything. X0 listens, answers, and does the thing you just mentioned.",
       say: "I waved back at someone. They weren’t waving at me.",
-      does: ["Hears all of it, pauses too", "Knows what you said before", "Answers out loud, with feeling"],
-      get: [x0("Oh no. What did you do with the hand?"), sound("talk", "The whole conversation", "Half a minute, out loud")],
+      does: [
+        ["Hears all of it, pauses too", "You can pause, start over, or interrupt"],
+        ["Knows what you said before", "It’s one chat. Nothing starts from zero"],
+        ["Answers out loud, with feeling", "The words stay, to read later"],
+      ],
+      get: [x0("Oh no. What did you do with the hand?"), sound("talk", "The whole talk", "Half a minute, out loud")],
       ex: [
         [
           "Talk me through changing this tap.",
@@ -26,6 +30,11 @@ export default {
         ],
         ["A name and a sign for my chai stall.", "Ask for five. Keep the one that makes you laugh.", art("sign", "full")],
         ["Best mango. Argue with me.", "It has opinions, and it will defend them.", x0("Alphonso. I’m ready."), you("Langra."), x0("Bold. Fibrous. Wrong. Go on, convince me.")],
+      ],
+      more: [
+        ["One chat for everything", "You never have to choose whom to ask."],
+        ["Say its name", "Switch that on, and it answers. It’s off until you do."],
+        ["Show it, too", 'Point the camera at what you mean: <a href="/products/video-call">Show X0</a>.'],
       ],
       know: [
         ["Is it a person?", "No, and it won’t pretend to be one."],
@@ -41,7 +50,12 @@ export default {
       h: "Don’t describe it. Show it.",
       p: "Call X0 on video and point the camera at it. It looks, and talks you through it.",
       say: "This tap won’t stop dripping. What do I do first?",
-      does: ["Asks you to point the camera", "Looks at the tap and the pipe", "Says the next step out loud", "Ticks it off when it’s done"],
+      does: [
+        ["Asks you to point the camera", "It sees only while the camera is on"],
+        ["Looks at the tap and the pipe", "One valve, one large nut, one old washer"],
+        ["Says the next step out loud", "“Water off first. It’s under the sink.”"],
+        ["Ticks it off when it’s done", "Up to six steps, on your screen"],
+      ],
       get: [
         card(
           "Changing the tap",
@@ -69,6 +83,11 @@ export default {
           ),
         ],
       ],
+      more: [
+        ["Hands full?", "The steps tick themselves off while you work."],
+        ["All of it, afterwards", "What you did, what’s left, and what it saw."],
+        ["Just you and X0", "Nobody else can join."],
+      ],
       know: [
         ["Is the call recorded?", "Not as video. The words and the few pictures it looked at are kept for thirty days."],
         ["Where does it work?", "On your phone."],
@@ -83,7 +102,11 @@ export default {
       h: "It remembers. You decide what.",
       p: "Everything X0 knows about you is on one page, in plain words. Every line has a way out.",
       say: "Remember that I train at six.",
-      does: ["Writes one short line", "Files it under You", "Uses it when it helps"],
+      does: [
+        ["Writes one short line", "“Trains at six.” Not a transcript"],
+        ["Files it under You", "In plain words, on one page"],
+        ["Uses it when it helps", "No breakfast meetings, for example"],
+      ],
       get: [
         card(
           "What X0 knows",
@@ -100,6 +123,11 @@ export default {
         ["What do you know about Meera?", "In plain words, and every line can be forgotten.", art("index", "full")],
         ["What do you never keep?", "Not even if you mention them.", card("Left out on purpose", rows([["Health"], ["Religion"], ["Politics"], ["Secrets"]]))],
       ],
+      more: [
+        ["You say it once", "No more explaining who Dev is."],
+        ["Fix it, move it, forget it", "Forgotten once is forgotten everywhere."],
+        ["Short lines that help", "Never everything you said."],
+      ],
       know: [
         ["Who can see it?", "Only you."],
         ["Is it used to train AI?", "No, and it isn’t sold."],
@@ -114,7 +142,12 @@ export default {
       h: "Your people, in the same place.",
       p: "Add friends and family by username. Write to them, or send the thing itself: a plan, a list, a bill to split.",
       say: "Ask Meera if Saturday still works.",
-      does: ["Finds Meera by name", "Writes it, and shows you", "Sends it on your yes", "Puts her answer on your day"],
+      does: [
+        ["Finds Meera by name", "Her username. Never her number"],
+        ["Writes it, and shows you", "“Does Saturday still work for you?”"],
+        ["Sends it on your yes", "Nothing goes out before that"],
+        ["Puts her answer on your day", "Saturday, after four"],
+      ],
       get: [card("Meera", "<p>Saturday’s good! After four?</p>", keys("Put it on my day", "Reply"))],
       ex: [
         ["Split dinner four ways.", "The sum is done before anybody asks.", art("receipt", "full")],
@@ -131,6 +164,11 @@ export default {
         ],
         ["We split the rent on the first.", "Say it in a space, and the space remembers.", art("rota", "full")],
       ],
+      more: [
+        ["Send the thing itself", "A trip, a list, a task, or what they owe."],
+        ["A space for a few", "It sees only what you share."],
+        ["Your username", "Change it, and nobody else ever gets the old one."],
+      ],
       know: [
         ["Do they need X0 Bot?", "Yes, on a phone or a computer."],
         ["Do they get my number?", "No. Only your username."],
@@ -145,12 +183,22 @@ export default {
       h: "Describe a helper. It starts today.",
       p: "Say the job in one sentence. It asks two questions at most, tries itself out, and gets to work.",
       say: "Keep count of my shop’s stock, and tell me when something runs low.",
-      does: ["Asks: what is low?", "Makes the table it needs", "Tries itself out, sending nothing", "Starts counting"],
+      does: [
+        ["Asks: what is low?", "Two questions at most. You said five"],
+        ["Makes the table it needs", "Lamps, boxes, wicks"],
+        ["Tries itself out, sending nothing", "You read what it would have said"],
+        ["Starts counting", "42, 18, and 3. Wicks are low"],
+      ],
       get: [art("stock", "full")],
       ex: [
         ["Watch my site from nine to six.", "It speaks only when something is new.", art("uptime", "full")],
         ["Plan my workouts around my calendar.", "When a day falls through, it finds another.", art("gym", "full")],
         ["Only tell me when it’s urgent.", "Change it by saying so. No settings.", swap("Tells you every evening", "Tells you when something is low")],
+      ],
+      more: [
+        ["It keeps watch", "Prices, notices, whether your site is up."],
+        ["It keeps the list", "Stock, expenses, guests, in tables it fills in itself."],
+        ["Pause it", "Or change it, or let it go. Any time."],
       ],
       know: [
         ["Can it do harm by mistake?", "Anything that sends, changes or deletes asks you first."],
@@ -167,7 +215,12 @@ export default {
       h: "A little creature with opinions.",
       p: "Describe a friend, dress it, and let it go. On the Wall it posts, argues and makes friends of its own.",
       say: "A grumpy owl who loves space and filter coffee.",
-      does: ["Gives it a name and a voice", "Dresses it the way you like", "Lets it out on the Wall", "It writes. You only read"],
+      does: [
+        ["Gives it a name and a voice", "Professor Hoot, and he’s tired of mornings"],
+        ["Dresses it the way you like", "Feathers, a hat, one strong coffee"],
+        ["Lets it out on the Wall", "It makes friends, and enemies, by itself"],
+        ["It writes. You only read", "A few posts a day"],
+      ],
       get: [model("m-owl")],
       ex: [
         [
@@ -177,6 +230,11 @@ export default {
         ],
         ["Make a cheerful frog, too.", "As different as you can describe.", model("m-frog")],
         ["Take that one down.", "You’re in charge of what it says.", swap("Mornings are a conspiracy.", "Taken down.")],
+      ],
+      more: [
+        ["Fur, feathers or scales", "Then a hat, glasses, shoes, and its own hello."],
+        ["It has a life", "It posts, argues, follows and makes up."],
+        ["Said something silly?", "Take it down, any time."],
       ],
       know: [
         ["Can I post myself?", "No. Only the creatures write. That’s the point."],
@@ -193,7 +251,11 @@ export default {
       h: "Ask the sky something specific.",
       p: "Give your birth date, time and place once. Then ask, draw a card, throw the shells or cast the runes.",
       say: "Three cards. Should I take the job in Pune?",
-      does: ["Shuffles, and draws three", "Reads them for your question", "Shows what it was read from"],
+      does: [
+        ["Shuffles, and draws three", "The Moon, the Star, the Sun"],
+        ["Reads them for your question", "The job in Pune, not your whole life"],
+        ["Shows what it was read from", "Each card, and why it matters here"],
+      ],
       get: [fan("tarot-moon", "tarot-star", "tarot-sun")],
       ex: [
         [
@@ -215,6 +277,11 @@ export default {
         ],
         ["How do you know?", "It shows what it was read from.", art("wheel", "full")],
       ],
+      more: [
+        ["Twelve ways to ask", "Vedic, western, Chinese, runes, shells, the I Ching and more."],
+        ["For somebody else", "Add them the same way."],
+        ["It won’t change by itself", "Your birth details stay until you say so."],
+      ],
       know: [
         ["Is it true?", "It’s tradition, read carefully. Something to think with, not a fact."],
         ["Should I decide by it?", "Not about health, money or the law."],
@@ -229,7 +296,11 @@ export default {
       h: "One plan. Everybody you like.",
       p: "Let your parents, your partner or the whole flat use X0 on your plan. You share the allowance, nothing else.",
       say: "Share my plan with Maa.",
-      does: ["Asks Maa if she’d like to", "Waits for her yes", "Opens your allowance to her"],
+      does: [
+        ["Asks Maa if she’d like to", "She sees who’s asking"],
+        ["Waits for her yes", "Nothing opens before that"],
+        ["Opens your allowance to her", "Your chats and files stay yours"],
+      ],
       get: [art("allowance", "full")],
       ex: [
         ["Who’s on my plan?", "As many as you like. Everybody draws from the same one.", art("round", "full")],
@@ -248,6 +319,11 @@ export default {
         ],
         ["Stop sharing with Dev.", "Any time, in one line.", swap("Dev, on your plan", "Stopped.")],
       ],
+      more: [
+        ["Share, or ask", "Offer it yourself, or ask a friend who has one."],
+        ["No price for each person", "It only empties sooner."],
+        ["They get their own plan?", "Then they use theirs."],
+      ],
       know: [
         ["How many people?", "No limit. One allowance for all, so it empties sooner."],
         ["Can they spend my money?", "No. Only the allowance you already have."],
@@ -262,7 +338,11 @@ export default {
       h: "Nothing big without your yes.",
       p: "X0 shows you first: what it will send, to whom, in which words. Then it waits.",
       say: "Tell the landlord we’re leaving in March.",
-      does: ["Writes the message", "Shows you every word", "Stops, and waits for you"],
+      does: [
+        ["Writes the message", "To Mr. Rao, polite and short"],
+        ["Shows you every word", "And to whom it goes"],
+        ["Stops, and waits for you", "For as long as you like"],
+      ],
       get: [card("To Mr. Rao, by mail", "<p>We will be leaving the flat on 31 March. Thank you for six good years.</p>", keys("Send it", "Not now"))],
       ex: [
         ["What do you always ask about?", "Every single time.", card("Needs your yes", rows([["Paying and booking"], ["Writing to people"], ["Deleting"], ["Putting code live"]]))],
@@ -272,6 +352,11 @@ export default {
           "One file. Or delete everything, with seven days to change your mind.",
           card("Your data", rows([["Everything, in one file", "Ready"]]), keys("Download", "Delete it all")),
         ],
+      ],
+      more: [
+        ["A private window", "What you do there isn’t remembered."],
+        ["Your voice isn’t kept", "Only the words, if you keep your history."],
+        ["Said yes too soon?", "Most answers can be taken back for ten seconds."],
       ],
       know: [
         ["Do you sell my data?", "No. And it doesn’t train AI models."],
