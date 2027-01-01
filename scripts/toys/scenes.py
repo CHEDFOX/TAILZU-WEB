@@ -274,7 +274,7 @@ def documents():
     random.seed(5)
     for i in range(16): slab(2.7, 2.0, .09, [paper, paper, light, paper][i % 4](), (random.uniform(-.09, .09), .1 + random.uniform(-.09, .09), .06 + i * .098), (0, 0, random.uniform(-5, 5)), r=.03, bev=.01)
     sheet(2.66, 1.96, 'doc-land', (0, .1, 1.64), (0, 0, -4))
-    x0((.42, .35, 2.4), turn=-16, nod=14, tilt=6, k=1.0, hue='moss'); group(slab(1.9, 2.5, .05, paper(), r=.03, bev=.01), sheet(1.86, 2.46, 'letter', (0, 0, .03)), at=(-1.75, -.75, 1.22), rot=(76, 0, -14)); group(slab(1.5, 1.05, .05, paper(), r=.03, bev=.01), sheet(1.46, 1.02, 'sheet-sum', (0, 0, .03)), at=(1.95, -1.1, .54), rot=(74, 0, 20))
+    x0((.42, .35, 2.4), turn=-16, nod=14, tilt=6, k=1.0, hue='moss'); group(slab(1.9, 2.5, .05, paper(), r=.03, bev=.01), sheet(1.86, 2.46, 'letter', (0, 0, .03)), at=(-1.8, -1.28, 1.22), rot=(76, 0, -14)); group(slab(1.5, 1.05, .05, paper(), r=.03, bev=.01), sheet(1.46, 1.02, 'sheet-sum', (0, 0, .03)), at=(1.95, -1.1, .54), rot=(74, 0, 20))
 
 
 def research():

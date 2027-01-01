@@ -860,8 +860,12 @@ body:has(.day) {
 .scenes {
   /* the block on the home page opens into it */
   view-transition-name: stage;
+  /* and stays in view on a low window, while the lines go by */
+  position: sticky;
+  top: var(--bar);
   display: grid;
   grid-area: 1 / 2 / 3 / 4;
+  align-self: start;
 }
 .hours {
   margin: 0 calc(var(--g) * -1.5);
@@ -1058,7 +1062,6 @@ body:has(.day) {
   }
   /* it stays where it can be seen while the lines under it are pressed */
   .scenes {
-    position: sticky;
     z-index: 1;
     top: calc(var(--g) * 7);
     order: 1;
