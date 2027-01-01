@@ -93,7 +93,7 @@ export const RGB = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)),
     return `rgb(${o.map(Math.round)})`;
   };
 export const mini = (cv, pose, e = 1) => {
-  /* zoom: drawn larger than it is laid out (js/pages/day.js), so with more pixels */
+  /* zoom: drawn larger than it is laid out (js/pages/flow.js), so with more pixels */
   size(cv, 4.4e6, Math.max(0.85, env.quality) * (cv.zoom || 1));
   const x = cv.extra,
     o = {

@@ -1,17 +1,19 @@
-/* The site. Two pages: home (the block, the town under it, and the contact form last) and the day.
+/* The site: home (the block, the town under it, and the contact form last), the day, and the products with a page for each.
    This file decides which is showing, carries the block you press into the page behind it, and keeps the one clock everything moves on. */
 import { screen } from "./x0/screen.js";
 import { $, $$, body, calm, env, glass, hop, load3D, mini, seen } from "./common.js";
 import { here, onTravel, to, visit } from "./where.js";
 import { stepper } from "./step.js";
 import { opening } from "./pages/home.js";
-import { dayFlow } from "./pages/day.js";
+import { flow } from "./pages/flow.js";
+import { goods, isGood } from "./pages/goods.js";
+import { DAY as MOMENTS } from "./pages/scenes.js";
 import { aroundTown } from "./pages/town.js";
 import { contact } from "./pages/contact.js";
-import { CONTACT, DAY, HOME, TOWN } from "./pages/places.js";
+import { CONTACT, DAY, HOME, PLACES, TOWN } from "./pages/places.js";
 import "./pixel.js";
 
-const main = Object.fromEntries(["home", "day"].map((id) => [id, $("#at-" + id)]));
+const main = Object.fromEntries(["home", "day", "goods"].map((id) => [id, $("#at-" + id)]));
 
 let on = "home",
   id = "home",
@@ -19,7 +21,8 @@ let on = "home",
   grow = null,
   later = 0;
 const door = opening($("#open")),
-  day = dayFlow($("#flow"), hop, () => step.still),
+  day = flow($("#flow"), MOMENTS, hop, () => step.still),
+  shelf = goods(main.goods, hop, () => step.still),
   town = aroundTown($("#around"), () => step),
   inTown = () => on === "home" && seen(town.stage);
 /* the screens of the home page under the block, by address */
@@ -38,8 +41,11 @@ const VIEW = {
     },
   },
   day,
+  goods: shelf,
 };
-const known = (id) => id in VIEW || id in UNDER;
+/* the page that plays scenes, if it is one of those that is showing */
+const playing = () => (on === "day" ? day : on === "goods" ? shelf.flow : null);
+const known = (id) => id === HOME.id || id === DAY.id || isGood(id) || id in UNDER;
 const travel = (id) => {
   if (id !== here()) visit(id);
   route();
@@ -65,7 +71,7 @@ function route() {
     from = grow?.id === asked && !calm ? grow.r : null;
   grow = null;
   id = known(asked) ? asked : "home";
-  on = VIEW[id] ? id : "home";
+  on = isGood(id) ? "goods" : id === DAY.id ? id : "home";
   step.stop();
   /* from one screen of the home page to the other: walk there */
   if (up && on === "home" && was === "home") return step.to(UNDER[id] || door.section, 620);
@@ -75,10 +81,11 @@ function route() {
   main.home.classList.remove("beneath");
   for (const k in main) main[k].hidden = k !== on;
   document.body.dataset.view = on;
-  document.title = (id === DAY.id ? DAY : HOME).title;
-  const now = to(id);
+  document.title = (PLACES.find((p) => p.id === id) || HOME).title;
+  /* a product's page belongs to the list of them */
+  const now = to(on === "goods" ? "products" : id);
   $$(".top nav a").forEach((a) => (a.getAttribute("href") === now ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  VIEW[on]?.start();
+  VIEW[on]?.start(id);
   scrollTo({ top: UNDER[id] ? UNDER[id].getBoundingClientRect().top + scrollY : 0, behavior: "instant" });
   if (!from || was !== "home") return;
   const el = main[on],
@@ -109,7 +116,9 @@ const top = $(".top"),
 function header() {
   const street = inTown() && under(town.stage),
     over = street || (on === "home" && under(door.section));
-  top.classList.toggle("lit", (street && town.dark) || (on === "day" && day.dark() && under($("#flow"))));
+  const p = playing(),
+    end = on === "goods" && shelf.end;
+  top.classList.toggle("lit", (street && town.dark) || !!(end && under(end)) || (!!p?.dark() && under(p.root)));
   top.classList.toggle("solid", !over);
 }
 
@@ -129,7 +138,8 @@ function tick(at) {
     dt = Math.min(0.034, raw / 1000),
     now = at / 1000;
   last = at;
-  if (on === "home" || seen($("#flow"))) VIEW[on].tick(dt, now);
+  const p = playing();
+  if (!p || seen(p.root)) VIEW[on].tick(dt, now);
   let pose = null;
   for (const c of $$("canvas.mini", main[on])) if (seen(c)) mini(c, (pose ||= body(dt, now)), calm ? 1 : 1 - Math.exp(-dt * 9));
   header();
@@ -160,7 +170,7 @@ if (new URLSearchParams(location.search).has("check"))
     travel,
     stops: step.stops,
     go: () => step,
-    flow: day.now,
+    flow: () => playing()?.now(),
     to(sel, i = 0) {
       const el = $$(sel, main[on])[i];
       step.stop();
@@ -169,5 +179,15 @@ if (new URLSearchParams(location.search).has("check"))
     snap() {
       if (on === "home") town.snap();
     },
-    state: () => ({ on, page: id, quality: +env.quality.toFixed(2), noGL: env.noGL, soon: env.soon, step: day.step(), kind: day.kind(), clip: day.clip(), ...town.state() }),
+    state: () => ({
+      on,
+      page: id,
+      quality: +env.quality.toFixed(2),
+      noGL: env.noGL,
+      soon: env.soon,
+      step: (playing() || day).step(),
+      kind: (playing() || day).kind(),
+      clip: day.clip(),
+      ...town.state(),
+    }),
   };

@@ -6,11 +6,13 @@
 //   node scripts/pages.mjs            write them, the HEAD and the PRELOAD list in index.html, and pages.xml
 //   node scripts/pages.mjs --check    exit 1 if any of that is stale
 //
-// Run it after editing index.html or js/pages/places.js, and after adding a
+// Run it after editing index.html, js/pages/places.js, js/pages/scenes.js or js/goods/, and after adding a
 // module to js/. Then `node csp.mjs`.
 import fs from "node:fs";
 import path from "node:path";
+import { GOODS, SHELF } from "../js/goods/index.js";
 import { DAY, HOME } from "../js/pages/places.js";
+import { DAY as MOMENTS } from "../js/pages/scenes.js";
 import { to } from "../js/where.js";
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -22,15 +24,16 @@ const swap = (s, name, inner) => {
   return s.replace(re, (_, a, b) => a + inner + b);
 };
 
-/* The day's moments, as js/pages/scenes.js has them: what is on the page, for the crawlers that run no script (most of the AI ones). */
-const day = read("js/pages/scenes.js"),
-  part = (k) => [...day.matchAll(new RegExp(`^ {4}${k}: ("(?:[^"\\\\]|\\\\.)*"),?$`, "gm"))].map((m) => JSON.parse(m[1])),
-  [heads, lines] = [part("h"), part("p")];
-if (heads.length < 6 || heads.length !== lines.length) throw new Error(`js/pages/scenes.js: ${heads.length} headings, ${lines.length} lines`);
-const moments = heads.map((h, i) => `  <h2>${esc(h)}</h2>\n  <p>${esc(lines[i])}</p>`);
+/* What is on a page, for the crawlers that run no script (most of the AI ones): each scene's heading, its line and how it goes; then a product's answers. */
+const sub = (h, p) => `  <h2>${esc(h)}</h2>\n  <p>${esc(p)}</p>`,
+  told = (scenes) => scenes.slice(1).map((d) => sub(d.h, d.p) + (d.how ? `\n  <ol>${d.how.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>` : ""));
 
 /** Every page but the home page: its name, its title, what it is about, and its words. */
-export const PAGES = [{ ...DAY, words: [`  <p>${esc(DAY.about)}</p>`, ...moments] }];
+export const PAGES = [
+  { ...SHELF, words: [`  <p>${esc(SHELF.about)}</p>`, ...GOODS.map((g) => `  <h2><a href="${to(g.id)}">${esc(g.name)}</a></h2>\n  <p>${esc(g.line)}</p>`)] },
+  ...GOODS.map((g) => ({ ...g, up: SHELF, words: [`  <p>${esc(g.scenes[0].p)}</p>`, ...told(g.scenes), ...g.know.map(([q, a]) => sub(q, a))] })),
+  { ...DAY, words: [`  <p>${esc(DAY.about)}</p>`, ...told(MOMENTS)] },
+];
 
 // js/app.js and everything it imports, so the browser asks for them all at once. The 3D (import(…)) stays out: it comes later.
 function modules(f = "js/app.js", seen = new Set()) {
@@ -47,7 +50,7 @@ const MORE = [
   ["/pricing", "Pricing"],
   ["/languages", "Every language"],
 ];
-const links = `  <ul>\n${[...PAGES.map((p) => [to(p.id), p.name]), ...MORE].map(([href, name]) => `    <li><a href="${href}">${name}</a></li>`).join("\n")}\n  </ul>\n`;
+const links = `  <ul>\n${[...PAGES.map((p) => [to(p.id), p.name]), ...MORE].map(([href, name]) => `    <li><a href="${href}">${esc(name)}</a></li>`).join("\n")}\n  </ul>\n`;
 let home = swap(read("index.html"), "PRELOAD", [...modules()].map((f) => `<link rel="modulepreload" href="/${f}">\n`).join(""));
 home = swap(home, "LINKS", links);
 
@@ -76,8 +79,34 @@ const SITE = "https://x0bot.com",
   facts = (p) => ({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebPage", "@id": SITE + to(p.id), url: SITE + to(p.id), name: p.name, description: p.about, inLanguage: "en", isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": `${SITE}/#app` } },
-      { "@type": "BreadcrumbList", itemListElement: [["X0 Bot", "/"], [p.name, to(p.id)]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + path })) },
+      {
+        "@type": "WebPage",
+        "@id": SITE + to(p.id),
+        url: SITE + to(p.id),
+        name: p.name,
+        description: p.about,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE}/#website` },
+        about: { "@id": `${SITE}/#app` },
+      },
+      ...(p.know
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${SITE + to(p.id)}#questions`,
+              mainEntity: p.know.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+            },
+          ]
+        : []),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [["X0 Bot", "/"], ...(p.up ? [[p.up.name, to(p.up.id)]] : []), [p.name, to(p.id)]].map(([name, path], i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name,
+          item: SITE + path,
+        })),
+      },
     ],
   });
 const out = new Map([["index.html", home]]);

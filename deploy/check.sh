@@ -59,11 +59,11 @@ t "robots.txt" "$S/robots.txt" 200 "^cache-control: public, max-age=3600"
 t "a clip" "$S/media/home/pen.mp4" "200|206" "^content-type: video/mp4" "^cache-control: public, max-age=604800"
 t "the contact form may send" "$S/" 200 "connect-src [^;]*https://forms\.xooteq\.online"
 t "the list of its pages" "$S/pages.xml" 200
-for p in day; do
+for p in day products writing mail code studio meetings computer planner; do
   t "/$p" "$S/$p" 200 "^content-type: text/html" "^content-security-policy: default-src 'none'; script-src 'self' 'sha256-"
 done
 t "a page by its file name" "$S/day.html" 308 "^location: .*/day$"
-t "an old page about email" "$S/uses/email" 301 "^location: https://x0bot.com/day$"
+t "an old page about email" "$S/uses/email" 301 "^location: https://x0bot.com/mail$"
 t "an old page with no new one" "$S/uses/astrology" 301 "^location: https://x0bot.com/$"
 t "a page that is not there" "$S/no-such-page" 404
 

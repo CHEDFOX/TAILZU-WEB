@@ -1,6 +1,7 @@
-/* One day on one screen. It is a phone, then it stretches into a computer, then into a cinema: what starts in your hand carries on at your desk.
+/* One screen that plays a list of scenes, a flick of the wheel for each. It is a phone, then it stretches into a computer, then into a cinema.
    The phone is the app's own chat screen, at its own sizes. The computer does what the desktop app does. X0 rides on the edge the whole way.
-   What happens when is in scenes.js; the songs, the desktop, the film and the talk at night each have a file of their own; spill.js draws behind the screen. */
+   A day with X0 is one such list (scenes.js), and so is the page of every product (js/goods/). The songs, the desktop, the film and the talk at night
+   each have a file of their own, made only for a list that has them; spill.js draws behind the screen. */
 import { rider as ride } from "../x0/rider.js";
 import { $, $$, bars, calm, clock, get, ss, tall } from "../common.js";
 import { deskTop } from "./desk.js";
@@ -8,7 +9,7 @@ import { film } from "./film.js";
 import { night } from "./night.js";
 import { songs } from "./song.js";
 import { spill } from "./spill.js";
-import { DAY, TICK } from "./scenes.js";
+import { TICK } from "./parts.js";
 import { MEDIA } from "../where.js";
 const I = (d, w = 1.7, z = 20) =>
   `<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -33,34 +34,50 @@ for (const q of Object.values(SHAPE)) {
 }
 const tools = `<p class="tools" aria-hidden="true"><span>Copy</span><span>Share</span><span>Report</span></p>`;
 const POINTER = `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 3l14 8.2-6.3 1.6L9.2 19z" fill="#0a0a0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-/** onHop: X0 gives a little jump. still(): whether nobody is scrolling right now. */
-export function dayFlow(root, onHop, still) {
-  const count = (d) => (d.takes && !d.loop ? d.takes.length : d.says || 0);
-  root.innerHTML = `<div class="holder"><canvas class="spill" aria-hidden="true"></canvas><div class="set" role="group" aria-label="X0 on your phone and your computer"><i class="shade"></i><div class="dev"><div class="glass"><div class="app"><div class="head" aria-hidden="true"><i>${I(PLUS)}</i><i>${I(BALLOON)}</i></div><div id="chat"></div><div class="foot" aria-hidden="true"><div class="field"><i>${I(PLUS)}</i><span></span><i class="mic">${I(MIC, 1.7, 18)}</i><i class="go">${TALK}</i></div><div class="dock">${DOCK}</div></div></div><div class="scr"><div class="menubar" aria-hidden="true"><b></b><span>File</span><span>Edit</span><span>View</span><time></time></div><div id="scene"></div></div></div></div><div class="mover"><canvas class="mini rider" data-hue="red" aria-hidden="true"></canvas></div><p class="you ask2" hidden></p></div></div><div class="words">${DAY.map(
-    (d, i) => {
-      const n = count(d),
-        last = i === DAY.length - 1,
-        body = i
-          ? `<h2>${d.h}</h2><p>${d.p}</p>${n ? `<ol class="${Array.isArray(d.says) ? "todo" : "todo-here"}">${Array.isArray(d.says) ? d.says.map((q, j) => `<li><button type="button" data-take="${j}"><i>${TICK}</i>${q}</button></li>`).join("") : ""}</ol>` : ""}${d.get ? get("day", last ? "Get X0 Bot" : "Get it for your computer") : ""}`
-          : `<h1>Just say it.</h1><p>A song, a film, a tidy desk, a fixed bug. You have the last word.</p>${get("first")}`,
-        copy = `<div class="copy">${body}</div>`;
-      if (n) return `<section class="step list n${n}"><div class="pin">${copy}</div>${'<i class="mark" data-stop></i>'.repeat(n)}</section>`;
-      return last ? `<section class="step last" data-stop><div class="pin">${copy}</div></section>` : `<section class="step" data-stop>${copy}</section>`;
-    },
-  ).join("")}</div>`;
+/* the words beside a scene: a heading, a line, and either the things you can say or how it goes, line by line, as it happens on the screen */
+function copy(d, i) {
+  const say = Array.isArray(d.says),
+    list = say
+      ? `<ol class="todo">${d.says.map((q, j) => `<li><button type="button" data-take="${j}"><i>${TICK}</i>${q}</button></li>`).join("")}</ol>`
+      : d.says
+        ? `<ol class="todo-here"></ol>`
+        : d.how
+          ? `<ol class="how">${d.how.map((q) => `<li>${q}</li>`).join("")}</ol>`
+          : "";
+  return `<div class="copy">${i ? `<h2>${d.h}</h2>` : `<h1>${d.h}</h1>`}<p>${d.p}</p>${list}${d.get ? get(i ? "flow" : "first", d.get) : ""}</div>`;
+}
+/** list: the scenes. onHop: X0 gives a little jump. still(): whether nobody is scrolling right now.
+    one: the same words for the whole list, with something in them for each scene ([data-pick]): the list of products is such a page. */
+export function flow(root, list, onHop, still, one = "") {
+  const count = (d) => (d.takes && !d.loop ? d.takes.length : d.says || 0),
+    stops = (n) => '<i class="mark" data-stop></i>'.repeat(n);
+  root.innerHTML = `<div class="holder"><canvas class="spill" aria-hidden="true"></canvas><div class="set" role="group" aria-label="X0 on your phone and your computer"><i class="shade"></i><div class="dev"><div class="glass"><div class="app"><div class="head" aria-hidden="true"><i>${I(PLUS)}</i><i>${I(BALLOON)}</i></div><div class="chat"></div><div class="foot" aria-hidden="true"><div class="field"><i>${I(PLUS)}</i><span></span><i class="mic">${I(MIC, 1.7, 18)}</i><i class="go">${TALK}</i></div><div class="dock">${DOCK}</div></div><div class="pane"></div></div><div class="scr"><div class="menubar" aria-hidden="true"><b></b><span>File</span><span>Edit</span><span>View</span><time></time></div><div class="scene"></div></div></div></div><div class="mover"><canvas class="mini rider" data-hue="red" aria-hidden="true"></canvas></div><p class="you ask2" hidden></p></div></div><div class="words">${
+    one
+      ? `<section class="step list n${list.length}"><div class="pin"><div class="copy">${one}</div></div>${stops(list.length)}</section>`
+      : list
+          .map((d, i) => {
+            const n = count(d);
+            if (n) return `<section class="step list n${n}"><div class="pin">${copy(d, i)}</div>${stops(n)}</section>`;
+            return d.end ? `<section class="step last" data-stop><div class="pin">${copy(d, i)}</div></section>` : `<section class="step" data-stop>${copy(d, i)}</section>`;
+          })
+          .join("")
+  }</div>`;
   const set = $(".set", root),
-    chat = $("#chat", root),
+    chat = $(".chat", root),
     field = $(".field", root),
     typed = $("span", field),
     go = $(".go", field),
-    scene = $("#scene", root),
+    scene = $(".scene", root),
+    pane = $(".pane", root),
     ask = $(".ask2", root),
     mover = $(".mover", root),
     rider = $(".rider", root),
     holder = $(".holder", root),
-    parts = $$(".step", root),
-    copies = $$(".copy", root),
+    /* with the same words all along, every stop is a scene of its own */
+    parts = $$(one ? ".mark" : ".step", root),
+    copies = one ? parts.map(() => $(".copy", root)) : $$(".copy", root),
     marks = parts.map((q) => $$(".mark", q)),
+    picks = $$("[data-pick]", root),
     takes = $$("[data-take]", root),
     menu = $(".top"),
     EMPTY = "Say it…  / a bot, @ someone";
@@ -68,7 +85,9 @@ export function dayFlow(root, onHop, still) {
     run = 0,
     k = 0,
     line = 0,
-    kind = "phone";
+    kind = "phone",
+    /* where the scene is played: the chat, a screen of its own on the phone, or the computer's */
+    stage = scene;
   const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms)),
     add = (cls, html) => {
       const d = document.createElement("div");
@@ -98,26 +117,39 @@ export function dayFlow(root, onHop, still) {
     shade = $(".shade", root),
     X = ride(mover, rider),
     T = clock(),
-    desk = deskTop(onHop),
-    song = songs(onHop),
-    movie = film(onHop),
-    late = night(DAY.find((d) => d.talk).talk, onHop, () => aloud),
+    has = (f, make) => (list.some(f) ? make() : null),
+    desk = has(
+      (d) => d.list === "tidy",
+      () => deskTop(onHop),
+    ),
+    song = has(
+      (d) => /data-tune/.test(JSON.stringify([d.takes, d.chat])),
+      () => songs(onHop),
+    ),
+    movie = has(
+      (d) => d.kind === "cine",
+      () => film(onHop),
+    ),
+    late = has(
+      (d) => d.talk,
+      () => night(list.find((d) => d.talk).talk, onHop, () => aloud),
+    ),
     behind = $(".spill", root),
     backdrop = { w: 0, x: 0 },
-    back = spill(behind, { box: () => box, left: () => backdrop.x, level: song.level, wave: late.wave, light: movie.light });
-  glassEl.append(movie.root);
-  $(".todo-here", root).replaceWith(desk.todo);
+    back = spill(behind, { box: () => box, left: () => backdrop.x, level: song?.level, wave: late?.wave, light: movie?.light });
+  if (movie) glassEl.append(movie.root);
+  if (desk) $(".todo-here", root).replaceWith(desk.todo);
   /* moments with several stops: which one it is at, and how to go to another */
   const LIST = {
     tidy: desk,
     songs: {
       start: (n) => sing(n),
       to: (n) => sing(n),
-      stop: song.stop,
+      stop: () => song.stop(),
       get at() {
         return take;
       },
-      tick: song.tick,
+      tick: (dt) => song.tick(dt),
     },
   };
   let take = 0,
@@ -248,6 +280,7 @@ export function dayFlow(root, onHop, still) {
     scr.style.opacity = ob.toFixed(3);
     scr.style.visibility = ob > 0.004 ? "" : "hidden";
     scr.style.transform = `scale(${mix(0.6, 1, m).toFixed(4)})`;
+    if (!movie) return;
     movie.root.style.opacity = oc.toFixed(3);
     movie.root.style.visibility = oc > 0.004 ? "" : "hidden";
   }
@@ -257,12 +290,12 @@ export function dayFlow(root, onHop, still) {
       to = [G.x + G.w / 2, G.py, G.z],
       how;
     const on = kind === "desk" && m > 0.8 && c < 0.2,
-      at = on && DAY[step].list === "tidy" ? desk.stand() : null;
+      at = on && list[step].list === "tidy" ? desk.stand() : null;
     if (at) {
       id = "desk " + at.id;
       to = [G.x + G.w / 2 + at.to[0], G.y + G.h / 2 + at.to[1], at.to[2]];
       how = at.how;
-    } else if (on && DAY[step].night) {
+    } else if (on && list[step].night) {
       /* at night it comes down off the edge and fills the screen */
       id = "night";
       to = [G.x + G.w / 2, G.y + 134, 340];
@@ -294,33 +327,50 @@ export function dayFlow(root, onHop, still) {
   }
   const upto = (n) => {
     k = n;
-    scene.dataset.k = n;
-    $$("[data-at]", scene).forEach((x) => x.classList.toggle("in", +x.dataset.at <= n));
+    stage.dataset.k = n;
+    $$("[data-at]", stage).forEach((x) => x.classList.toggle("in", +x.dataset.at <= n));
+    /* and what has had its time goes again */
+    $$("[data-off]", stage).forEach((x) => x.classList.toggle("off", +x.dataset.off <= n));
+    /* how it goes, beside the screen: a line is lit when its part has come */
+    const d = list[step];
+    if (d?.how && !one) $$(".how li", copies[step]).forEach((x, i) => x.classList.toggle("on", n >= (d.lit?.[i] ?? i + 1)));
+  };
+  /* what is typed waits its turn, word by word; and what has a place on the scene is put there */
+  const paced = () => {
+    for (const x of $$("[data-x], [data-i]", stage)) {
+      for (const q of ["x", "y", "fx"]) if (x.dataset[q]) x.style.setProperty("--" + q, px(+x.dataset[q]));
+      for (const q of ["i", "r"]) if (x.dataset[q]) x.style.setProperty("--" + q, x.dataset[q]);
+    }
+    $$("[data-pace]", stage).forEach((q) => $$("i", q).forEach((x, n) => (x.style.animationDelay = (+q.dataset.late + n * q.dataset.pace).toFixed(2) + "s")));
   };
   /* a time that runs as fast as you watch it */
   function clocks(dt) {
-    for (const x of $$("[data-count]", scene)) {
-      if (x.closest("[data-at]:not(.in)")) continue;
-      x.t = Math.min(+x.dataset.count, (x.t || 0) + (calm ? 99 : dt * x.dataset.rate));
-      x.textContent = `${x.t.toFixed(1)} s`;
+    for (const x of $$("[data-count]", stage)) {
+      if (x.closest("[data-at]:not(.in)") || (x.dataset.until && x.closest(x.dataset.until))) continue;
+      const to = +x.dataset.count;
+      x.t = Math.min(to, (x.t || 0) + (calm ? 9999 : dt * x.dataset.rate));
+      /* left: how long is left; clock: how long it has been; n: a number; else seconds */
+      const as = x.dataset.as,
+        s = as === "left" ? Math.ceil(to - x.t) : Math.round(x.t);
+      x.textContent = as === "left" || as === "clock" ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : as ? s : `${x.t.toFixed(1)} s`;
     }
   }
   /* the pointer goes to the button that waits, and presses it, unless you were quicker */
   async function point(sel, ok) {
-    const b = $(sel, scene);
-    if (!b || b.disabled) return;
+    const b = $(sel, stage);
+    if (!b || b.disabled || $(".went", b.parentNode)) return;
     let x = 0,
       y = 0;
-    for (let n = b; n && n !== scene; n = n.offsetParent) {
+    for (let n = b; n && n !== stage; n = n.offsetParent) {
       x += n.offsetLeft;
       y += n.offsetTop;
     }
     const p = document.createElement("i");
-    p.className = "pointer";
-    p.innerHTML = POINTER;
+    p.className = kind === "phone" ? "finger" : "pointer";
+    if (kind !== "phone") p.innerHTML = POINTER;
     const to = `translate(${x + b.offsetWidth * 0.62}px,${y + b.offsetHeight * 0.55}px)`;
     p.style.transform = `translate(${x + b.offsetWidth * 0.6 + 150}px,${y + 170}px)`;
-    scene.append(p);
+    stage.append(p);
     void p.offsetWidth;
     p.style.transform = to;
     await T.wait(calm ? 0 : 0.75);
@@ -333,18 +383,22 @@ export function dayFlow(root, onHop, still) {
   /* one exchange in the chat: what you say, then what X0 answers */
   async function talk(D, chatter, ok, first, turn) {
     const old = [...chat.children];
+    k = 0;
     type("");
     if (turn) {
       old.forEach((o) => o.remove());
       setTimeout(() => {
-        if (kind === "phone") scene.innerHTML = "";
+        if (kind === "phone") scene.innerHTML = pane.innerHTML = "";
       }, 600);
     } else old.forEach((o) => o.classList.add("out"));
     if (!first && !turn) X.hop();
     if (turn) {
       chat.textContent = "";
       add("since", `Today, ${D.at}`);
-      if (chatter[0].me) add("m you", chatter[0].me);
+      if (chatter[0].me) {
+        add("m you", chatter[0].me);
+        upto(1);
+      }
     }
     if (!first) await wait(turn ? 330 : 170);
     if (!ok()) return;
@@ -362,6 +416,7 @@ export function dayFlow(root, onHop, still) {
         if (!ok()) return;
         type("");
         add("m you", m.me);
+        upto(k + 1);
         onHop(0.5);
         await wait(160);
       } else {
@@ -369,9 +424,11 @@ export function dayFlow(root, onHop, still) {
         await wait(m.html ? 420 : 300);
         if (!ok()) return;
         t.innerHTML = answer(D, m);
+        upto(k + 1);
         $$(".say i", t).forEach((x, i) => (x.style.animationDelay = (i * 0.025).toFixed(3) + "s"));
         const el = $(".tune", t);
         if (el) song.card(el);
+        paced();
         onHop(0.9);
         await wait(260 + m.say.split(" ").length * 22);
       }
@@ -381,7 +438,7 @@ export function dayFlow(root, onHop, still) {
   function sing(n, first = false, turn = false) {
     take = n;
     const mine = ++run,
-      D = DAY[step];
+      D = list[step];
     takes.forEach((b, i) => {
       b.classList.toggle("on", i === n);
       b.setAttribute("aria-current", String(i === n));
@@ -392,10 +449,10 @@ export function dayFlow(root, onHop, still) {
     if (i === step) return;
     leave();
     const first = step < 0,
-      turn = !first && (DAY[i].kind === "phone") !== (kind === "phone");
+      turn = !first && (list[i].kind === "phone") !== (kind === "phone");
     step = i;
     const mine = ++run,
-      D = DAY[i],
+      D = list[i],
       ok = () => mine === run;
     kind = D.kind;
     k = 0;
@@ -404,9 +461,20 @@ export function dayFlow(root, onHop, still) {
     root.classList.toggle("dark", !!D.dark);
     root.classList.toggle("night", !!D.night);
     back.set(D.spill);
-    if (kind === "phone") {
+    picks.forEach((x, n) => {
+      x.classList.toggle("on", n === i);
+      x.setAttribute("aria-current", String(n === i));
+    });
+    app.classList.toggle("own", !!D.pane);
+    stage = D.pane ? pane : kind === "phone" ? chat : scene;
+    stage.className = stage === pane ? "pane" : stage === chat ? "chat" : "scene";
+    stage.dataset.k = 0;
+    if (kind === "phone" && !D.pane) {
       if (D.list) return sing(line, first, turn);
-      if (!D.takes) return talk(D, D.chat, ok, first, turn);
+      if (!D.takes) {
+        await talk(D, D.chat, ok, first, turn);
+        return ok() && play(D, ok, 0);
+      }
       /* the first screen goes through a few of the things you can say */
       for (let n = 0; ok(); n = (n + 1) % D.takes.length) {
         await talk(D, D.takes[n], ok, first && !n, turn && !n);
@@ -417,10 +485,15 @@ export function dayFlow(root, onHop, still) {
     }
     if (turn)
       setTimeout(() => {
-        if (kind !== "phone") chat.textContent = "";
+        if (kind !== "phone") chat.textContent = pane.textContent = "";
+        else if (stage === pane) scene.innerHTML = "";
       }, 600);
+    if (D.pane) {
+      pane.innerHTML = `<div class="sheet">${D.pane}</div>`;
+      paced();
+      upto(0);
+    }
     if (kind === "desk") {
-      scene.className = "";
       if (D.list) scene.replaceChildren(...desk.on);
       else if (D.night) scene.replaceChildren(late.root);
       else scene.innerHTML = D.html;
@@ -437,6 +510,7 @@ export function dayFlow(root, onHop, still) {
           x.style.setProperty("--d", l.classList.contains("slow") ? `${(0.1 + n * 0.19).toFixed(2)}s` : "0.1s");
         });
       }
+      paced();
       $(".menubar b", root).textContent = D.app;
       $(".menubar time", root).textContent = D.time;
       upto(0);
@@ -446,32 +520,47 @@ export function dayFlow(root, onHop, still) {
     if (kind === "cine") movie.start(calm);
     await T.wait(turn ? 0.42 : 0.12);
     if (!ok()) return;
-    ask.innerHTML = bars + D.ask;
-    ask.hidden = false;
-    onHop(0.6);
-    if (kind === "cine") return;
-    let t = 0.12;
-    for (let n = 0; n < D.t.length; n++) {
-      await T.wait(D.t[n] - t);
-      if (!ok()) return;
-      t = D.t[n];
-      upto(n + 1);
+    if (D.ask) {
+      ask.innerHTML = bars + D.ask;
+      ask.hidden = false;
       onHop(0.6);
     }
+    play(D, ok, 0.12);
+  }
+  /* the parts of a scene, each at its time; then the button that waits is pressed, by the pointer if nobody else does; then what comes of it */
+  async function play(D, ok, t) {
+    for (const at of D.t || []) {
+      await T.wait(at - t);
+      if (!ok()) return;
+      t = at;
+      upto(k + 1);
+      onHop(0.6);
+    }
+    if (!D.press) return;
     await T.wait(D.press[0] - t);
     if (ok()) point(D.press[1], ok);
   }
+  async function after(D, ok) {
+    for (const s of D.then || []) {
+      await T.wait(s);
+      if (!ok()) return;
+      upto(k + 1);
+      onHop(0.6);
+    }
+  }
   /* whoever turned the sound on, or off, wants the talk at the end that way too */
   let aloud = false;
+  const heard = () => !!(song?.on() || movie?.on() || late?.on());
   root.addEventListener("click", (e) => {
-    if (e.target.closest(".hush, .snd, .bar button, .talk")) aloud = song.on() || movie.on() || late.on();
+    if (e.target.closest(".hush, .snd, .bar button, .talk")) aloud = heard();
   });
   /* whatever was playing stops when its moment has gone */
   function leave() {
-    const D = DAY[step];
+    const D = list[step];
     T.drop();
     if (!D) return;
     if (D.list) LIST[D.list].stop();
+    if (D.song) song.stop();
     if (D.kind === "cine") movie.stop();
     if (D.night) late.stop();
   }
@@ -517,9 +606,30 @@ export function dayFlow(root, onHop, still) {
       scene.classList.add("held");
     }
   });
+  /* any other button on the screen: the scene gets a class, and goes on if it was the one it waited for */
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]"),
+      mine = run,
+      D = list[step];
+    if (!b || b.disabled) return;
+    const pick = D.press && b.matches(D.press[1]),
+      more = "more" in b.dataset;
+    /* most answers are the only one; a few (data-more) can be changed for another, and leave the rest to press */
+    for (const x of $$(more ? "[data-more]" : "[data-go]", b.parentNode)) {
+      x.disabled = !more || x === b;
+      if (!more) continue;
+      x.classList.remove("went");
+      stage.classList.remove(x.dataset.go);
+    }
+    if (b.dataset.then) b.innerHTML = TICK + b.dataset.then;
+    b.classList.add("went");
+    stage.classList.add(b.dataset.go);
+    onHop(1.5);
+    if (pick) after(D, () => mine === run);
+  });
   takes.forEach((b, i) =>
     b.addEventListener("click", () => {
-      song.ask(DAY[step].takes[i][1].html);
+      song.ask(list[step].takes[i][1].html);
       if (i !== take) sing(i);
     }),
   );
@@ -527,7 +637,7 @@ export function dayFlow(root, onHop, still) {
   /* The songs and the desktop have a stop for each thing you say, while the screen and the words stay where they are. Scroll, and it goes to that one;
      when it goes on by itself, or you press another, the page moves along unseen, so the next flick is always the next thing. */
   function follow(mid) {
-    const l = LIST[DAY[step].list],
+    const l = LIST[list[step].list],
       els = marks[step],
       n = last(els, mid);
     if (n !== line) l.to((line = n));
@@ -537,6 +647,7 @@ export function dayFlow(root, onHop, still) {
     }
   }
   return {
+    root,
     start() {
       step = -1;
       run++;
@@ -547,14 +658,16 @@ export function dayFlow(root, onHop, still) {
       X.reset();
       back.reset();
       root.classList.remove("dark", "night");
-      chat.textContent = scene.innerHTML = "";
+      chat.textContent = scene.innerHTML = pane.innerHTML = "";
+      app.classList.remove("own");
+      stage = scene;
       ask.hidden = true;
       type("");
     },
     step: () => step,
     kind: () => kind,
-    clip: desk.state,
-    dark: () => !!DAY[step]?.dark,
+    clip: () => desk?.state(),
+    dark: () => !!list[step]?.dark,
     stop() {
       run++;
       leave();
@@ -564,17 +677,18 @@ export function dayFlow(root, onHop, still) {
       const at = last(parts, mid);
       if (at !== step) line = marks[at].length ? last(marks[at], mid) : 0;
       show(at);
-      const D = DAY[at];
+      const D = list[at];
       T.tick(dt);
       if (D.list) follow(mid);
       form(dt);
       if (D.list) LIST[D.list].tick(dt);
+      if (D.song) song.tick(dt);
       if (D.kind === "cine") movie.tick(dt);
       if (D.night) late.tick(dt);
-      if (D.html) clocks(dt);
+      if (D.html || D.pane) clocks(dt);
       stand(dt);
       back.tick(dt, tall.matches);
     },
-    now: () => ({ m, c, box: G, x0: X.now(), sound: song.on() || movie.on() || late.on() }),
+    now: () => ({ m, c, box: G, x0: X.now(), sound: heard() }),
   };
 }

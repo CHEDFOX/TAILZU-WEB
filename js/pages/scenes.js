@@ -1,22 +1,8 @@
-/* The day, moment by moment: when, what you say, what X0 answers and what is on the screen. js/pages/day.js plays it.
+/* The day, moment by moment: when, what you say, what X0 answers and what is on the screen. js/pages/flow.js plays it.
    kind: which shape the screen has (phone, desk, cine). takes: several answers under one heading, each with a stop of its own.
    t: when each part arrives (seconds); data-at in the markup says which part; data-perch: where X0 stands from that part on, and how big;
    press: the button the pointer presses when nobody else does. spill: what goes on behind the screen (js/pages/spill.js). */
-import { MEDIA } from "../where.js";
-const me = (t) => ({ me: t }),
-  x0 = (say, html = "", bare = 0) => ({ say, html, bare });
-export const TICK = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
-/* the app's own "steps": a bead for now, open beads for what is next, a dotted thread between */
-const steps = (l) => `<ol class="beads">${l.map(([t, n], i) => `<li${i ? "" : ' class="now"'}><b>${t}</b><small>${n}</small></li>`).join("")}</ol>`,
-  win = (cls, name, body) => `<div class="win ${cls}"><header aria-hidden="true"><i></i><i></i><i></i><span>${name}</span></header>${body}</div>`,
-  words = (t) =>
-    t
-      .split(" ")
-      .map((w) => `<i>${w}</i>`)
-      .join(" "),
-  still = (n, cls = "") => `<img class="${cls}" src="${MEDIA}day/${n}.webp" alt="" draggable="false">`,
-  cells = (n) => "<i></i>".repeat(n);
-const tune = (id) => `<div class="tune" data-tune="${id}"></div>`;
+import { cells, me, pic, steps, tune, win, words, x0 } from "./parts.js";
 
 export const DAY = [
   {
@@ -24,9 +10,12 @@ export const DAY = [
     at: "7:30 AM",
     hue: "red",
     loop: 2.6,
+    h: "Just say it.",
+    p: "A song, a film, a tidy desk, a fixed bug. You have the last word.",
+    get: "Get X0 Bot",
     takes: [
       [me("Make me a song."), x0("Here. Turn it up.", `<div class="tile hum">${cells(34)}</div>`, 1)],
-      [me("Film a rickshaw in the rain."), x0("Rolling.", `<div class="tile">${still("shot-1")}</div>`, 1)],
+      [me("Film a rickshaw in the rain."), x0("Rolling.", `<div class="tile">${pic("day/shot-1")}</div>`, 1)],
       [me("Tidy my laptop."), x0("Done. 18 files, 3 folders.", `<div class="tile trio"><i><b>Photos</b></i><i><b>Home</b></i><i><b>Work</b></i></div>`, 1)],
       [
         me("Checkout is slow. Fix it."),
@@ -78,7 +67,7 @@ export const DAY = [
     h: "Say it. It’s done.",
     p: "X0 works on your computer. Anything that matters waits for your yes.",
     says: 5,
-    get: 1,
+    get: "Get it for your computer",
   },
   {
     kind: "desk",
@@ -148,6 +137,7 @@ export const DAY = [
       ["you", "Okay. It’s a bit funny.", "warm"],
       ["x0", "There you are. Now sleep. I’ll ring you at seven.", "drowsy"],
     ],
-    get: 1,
+    get: "Get X0 Bot",
+    end: 1,
   },
 ];

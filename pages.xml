@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://x0bot.com/products</loc></url>
+  <url><loc>https://x0bot.com/writing</loc></url>
+  <url><loc>https://x0bot.com/mail</loc></url>
+  <url><loc>https://x0bot.com/code</loc></url>
+  <url><loc>https://x0bot.com/studio</loc></url>
+  <url><loc>https://x0bot.com/meetings</loc></url>
+  <url><loc>https://x0bot.com/computer</loc></url>
+  <url><loc>https://x0bot.com/planner</loc></url>
   <url><loc>https://x0bot.com/day</loc></url>
 </urlset>

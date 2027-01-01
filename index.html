@@ -44,6 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preload" href="/media/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/media/home/pen.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/goods.css">
 <!-- PRELOAD: js/app.js and what it imports, written by scripts/pages.mjs -->
 <link rel="modulepreload" href="/js/app.js">
 <link rel="modulepreload" href="/js/x0/screen.js">
@@ -54,13 +55,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="modulepreload" href="/js/step.js">
 <link rel="modulepreload" href="/js/pages/home.js">
 <link rel="modulepreload" href="/js/pages/places.js">
+<link rel="modulepreload" href="/js/goods/index.js">
+<link rel="modulepreload" href="/js/goods/writing.js">
+<link rel="modulepreload" href="/js/pages/parts.js">
+<link rel="modulepreload" href="/js/goods/mail.js">
+<link rel="modulepreload" href="/js/goods/code.js">
+<link rel="modulepreload" href="/js/goods/studio.js">
+<link rel="modulepreload" href="/js/goods/meetings.js">
+<link rel="modulepreload" href="/js/goods/computer.js">
+<link rel="modulepreload" href="/js/goods/planner.js">
 <link rel="modulepreload" href="/js/x0/rider.js">
-<link rel="modulepreload" href="/js/pages/day.js">
+<link rel="modulepreload" href="/js/pages/flow.js">
 <link rel="modulepreload" href="/js/pages/desk.js">
 <link rel="modulepreload" href="/js/pages/film.js">
 <link rel="modulepreload" href="/js/pages/night.js">
 <link rel="modulepreload" href="/js/pages/song.js">
 <link rel="modulepreload" href="/js/pages/spill.js">
+<link rel="modulepreload" href="/js/pages/goods.js">
 <link rel="modulepreload" href="/js/pages/scenes.js">
 <link rel="modulepreload" href="/js/pages/town.js">
 <link rel="modulepreload" href="/js/town/fireworks.js">
@@ -88,6 +99,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>X0 Bot, with a zero. People also write it Xobot, XO Bot, X0Bot or X Zero Bot, and they all mean this one: the AI assistant at <span class="asis">x0bot.com</span>.</p>
   <!-- LINKS -->
   <ul>
+    <li><a href="/products">Products</a></li>
+    <li><a href="/writing">Writing</a></li>
+    <li><a href="/mail">Mail</a></li>
+    <li><a href="/code">Code</a></li>
+    <li><a href="/studio">Studio</a></li>
+    <li><a href="/meetings">Meetings</a></li>
+    <li><a href="/computer">Computer</a></li>
+    <li><a href="/planner">Days &amp; Trips</a></li>
     <li><a href="/day">A day with X0</a></li>
     <li><a href="/ai-assistant">What X0 Bot does</a></li>
     <li><a href="/ai-meeting-notes">Meeting notes</a></li>
@@ -111,17 +130,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="top">
   <a class="logo" href="/">X0 Bot</a>
-  <nav aria-label="Main"><a href="/day">A day with X0</a><a href="/#town">Around town</a><a href="/pricing">Pricing</a></nav>
+  <nav aria-label="Main"><a href="/products">Products</a><a href="/day">A day with X0</a><a href="/pricing">Pricing</a></nav>
   <a class="get" href="/download" data-place="mast">Get X0 Bot</a>
 </header>
 
-<!-- One of these shows at a time (js/app.js): home (the block, the town under it, the contact form) or the day. -->
+<!-- One of these shows at a time (js/app.js): home (the block, the town under it, the contact form), the day, or the products. -->
 <main id="at-home"><div id="open"></div><div id="around"></div><div id="write"></div></main>
-<main id="at-day" hidden><div id="flow"></div></main>
+<main id="at-day" hidden><div id="flow" class="flow"></div></main>
+<main id="at-goods" hidden></main>
 
 <footer>
   <span>X0 Bot &copy; 2026 &middot; Xooteq Lab</span>
-  <nav aria-label="Footer"><a href="/day">A day with X0</a><a href="/#town">Around town</a><a href="/pricing">Pricing</a><a href="/faq">Questions</a><a href="/#contact">Contact</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/download" data-place="foot">Download</a><button type="button" aria-expanded="false" aria-controls="credits">Credits</button></nav>
+  <nav aria-label="Footer"><a href="/products">Products</a><a href="/day">A day with X0</a><a href="/#town">Around town</a><a href="/pricing">Pricing</a><a href="/faq">Questions</a><a href="/#contact">Contact</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/download" data-place="foot">Download</a><button type="button" aria-expanded="false" aria-controls="credits">Credits</button></nav>
   <p class="credits" id="credits" hidden>X0 Bot is written with a zero. Xobot, XO Bot and X0Bot all mean this one. The turning pen adapts <a href="https://commons.wikimedia.org/wiki/File:Pen_spinning_-_Fingerpass_Normal.gif" target="_blank" rel="noopener">Pen spinning, Fingerpass Normal</a> by Raphael Henrique Figueira, reframed, retimed and drawn in dots, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The town is drawn with <span class="asis">three.js</span> (MIT).</p>
 </footer>
 <script type="module" src="/js/app.js"></script>

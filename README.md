@@ -5,12 +5,13 @@ backend's pages and the downloads. The one library is three.js, cut down to the 
 (`js/vendor/`); it loads after the page is up.
 
 ```
-index.html            the home page, and the mould the other page is made from
-day.html              written by scripts/pages.mjs, never by hand: the same page with its own title, summary and words
-css/site.css          everything the site looks like; css/nojs.css is for a browser without JavaScript
+index.html            the home page, and the mould the other pages are made from
+day.html, products.html, mail.html …
+                      written by scripts/pages.mjs, never by hand: the same page with its own title, summary and words
+css/site.css          what the site looks like, css/goods.css the products; css/nojs.css is for a browser without JavaScript
 js/                   the site: app.js decides which page shows, pages/ holds one file for each (archi.md has the whole map)
 media/                pictures, the pen's clip and the typeface
-scripts/pages.mjs     writes day.html, the list of modules to fetch early, and pages.xml
+scripts/pages.mjs     writes the other pages, the list of modules to fetch early, and pages.xml
 api/                  Meta's pixel as Vercel served it; unused on the VPS (see Meta's pixel)
 vercel.json           rewrites to the API, redirects, headers, the CSP, caching: the one place they are written
 csp.mjs               writes the inline hashes into the CSP, then remakes deploy/nginx/
@@ -40,7 +41,15 @@ swipe or one arrow key goes to the next whole screen.
   screen, and the page turns black for the evening. It stops and asks before anything that matters, and nothing makes a sound
   until somebody asks for it. The songs, the film and the two voices of the talk are samples made for the site (`media/day/`), not recordings of X0's own work.
 
-The header and the foot lead to both, and to the backend's pages. The credits are in the foot.
+- **Products** (`/products`). Seven names, one for each thing X0 does: Writing, Mail, Code, Studio, Meetings, Computer, Days & Trips.
+  A flick goes from one to the next while the same screen shows what it does; a press opens its page.
+- **A product** (`/writing`, `/mail`, `/code`, `/studio`, `/meetings`, `/computer`, `/planner`). What it is in one line, then
+  four or five things people use it for, one to a screen: a heading, a line, and how it goes in three short steps that
+  light up as they happen on the screen. Most of the buttons on the screen can be pressed. Last, on black, the plain answers: how to start,
+  what it will not do, what waits for your yes, and the way to the next product. Only what the app does today is shown, and
+  the shops, people and projects in the scenes are made up.
+
+The header and the foot lead to them, and to the backend's pages. The credits are in the foot.
 
 Every window shows the same page: the same menu, words, buttons and pictures, and on the day's screen everything in the same
 place. Sizes are never written for one kind of device; they are a number of `--u` (or `--s`, for small words, which stop
@@ -64,7 +73,7 @@ link carries `data-place`, so the tag manager can tell them apart.
 ## After any change
 
 ```
-node scripts/pages.mjs    # after any edit to index.html or js/pages/places.js, or a new file in js/
+node scripts/pages.mjs    # after any edit to index.html, js/pages/places.js, js/pages/scenes.js or js/goods/, or a new file in js/
 node csp.mjs              # after that, and after any edit to an inline <script> or <style>
 node deploy/nginx.mjs     # after any edit to vercel.json (csp.mjs runs it too)
 ```
@@ -75,10 +84,11 @@ A stale hash stops that block outright: a stale script hash is a blank page.
 
 ## What machines read
 
-Every page's title, summary and shared-link card come from `js/pages/places.js`;
+Every page's title, summary and shared-link card come from `js/pages/places.js` and `js/goods/`;
 `scripts/pages.mjs` writes them into the HTML. What X0 Bot is, as structured
 data, stands between `FACTS` markers in `index.html`. The backend writes none of
-it. `scripts/pages.mjs` also puts the day's moments into `/day` as plain words.
+it. `scripts/pages.mjs` also puts the day's moments into `/day`, and each product's uses and
+answers into its page, as plain words (the answers as structured data too).
 The rest is drawn by script; a crawler that runs none reads the head and
 the `<noscript>` block. `pages.xml` lists the site's own pages, `sitemap.xml`
 the backend's.

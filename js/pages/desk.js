@@ -1,4 +1,4 @@
-/* Ten past ten in the day (js/pages/day.js): you say it, X0 does it on the computer. The mess goes into folders, the lease is found, named and sent on. It stops and asks before anything that matters.
+/* Ten past ten in the day (js/pages/flow.js): you say it, X0 does it on the computer. The mess goes into folders, the lease is found, named and sent on. It stops and asks before anything that matters.
    Everything it does here is something the desktop app does; the words on its cards are the app's own. */
 import { $, $$, cl, calm, bars, captions, clock } from "../common.js";
 import { MEDIA } from "../where.js";

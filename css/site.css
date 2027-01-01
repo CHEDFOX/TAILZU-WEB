@@ -215,7 +215,7 @@ p {
 }
 
 /* one screen: a phone that stretches into a computer and folds back */
-#flow {
+.flow {
   --side: max(var(--pad), calc((100vw - 1420 * var(--u)) / 2));
   position: relative;
   overflow: clip;
@@ -238,7 +238,7 @@ p {
 .step {
   min-height: calc(100 * var(--vh));
 }
-/* the words of a step, in one piece: js/pages/day.js measures it to know how much room is left for the screen */
+/* the words of a step, in one piece: js/pages/flow.js measures it to know how much room is left for the screen */
 .copy {
   width: 100%;
   display: flex;
@@ -446,7 +446,7 @@ p {
   width: 240px;
   height: 240px;
 }
-#chat {
+.chat {
   position: absolute;
   left: 20px;
   right: 20px;
@@ -765,7 +765,7 @@ p {
 .menubar time {
   margin-left: auto;
 }
-#scene {
+.scene {
   position: absolute;
   inset: 30px 0 0;
 }
@@ -905,7 +905,7 @@ p {
   height: 100%;
   pointer-events: none;
 }
-#flow,
+.flow,
 .dev,
 .glass,
 .step :is(h1, h2, p),
@@ -916,7 +916,7 @@ p {
     box-shadow 0.55s;
 }
 /* the evening: the page goes dark with the film, and stays dark */
-#flow.dark {
+.flow.dark {
   background: #0a0a0a;
   color: #fff;
 }
@@ -1217,7 +1217,7 @@ p {
   left: 16px;
   color: #a5a5aa;
 }
-#scene:not([data-k="0"]) .old {
+.scene:not([data-k="0"]) .old {
   background: #ececef;
 }
 .code .new {
@@ -1230,7 +1230,7 @@ p {
 .code .new.in {
   height: 25px;
 }
-#scene:is([data-k="3"], [data-k="4"]) .old {
+.scene:is([data-k="3"], [data-k="4"]) .old {
   background: none;
   color: #a5a5aa;
   text-decoration: line-through;
@@ -1566,7 +1566,7 @@ p {
   justify-content: center;
   margin-top: 12px;
 }
-#scene:is(.sent, .held) .yes2 {
+.scene:is(.sent, .held) .yes2 {
   opacity: 0;
   translate: 0 14px;
   pointer-events: none;
@@ -3022,11 +3022,11 @@ footer a:hover {
     margin: 0;
     padding: 0;
   }
-  #flow {
+  .flow {
     grid-template-columns: minmax(0, 1fr);
     padding: 0;
   }
-  /* --room: how much of the window the screen has, from js/pages/day.js; the words take what they need below it */
+  /* --room: how much of the window the screen has, from js/pages/flow.js; the words take what they need below it */
   .holder {
     grid-area: 1/1;
     height: var(--room, calc(62 * var(--vh)));
