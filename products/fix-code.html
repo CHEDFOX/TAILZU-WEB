@@ -64,7 +64,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="lead">X0 reads your project on GitHub, agrees a plan, makes the change on its own branch and runs your tests.</p></div>
 <a class="btn" href="/download" data-place="fix-code">Get X0 Bot</a></header>
 <section class="stage">
-<div class="asks"><h3>You say</h3><p class="said">“Checkout takes nine seconds. Fix it.”</p><figure class="toy"><img src="/media/toys/fix-code.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="asks"><h3>You say</h3><p class="said">“Checkout takes nine seconds. Fix it.”</p><figure class="toy" data-move="277 407 435 267 11 swing"><img src="/media/toys/fix-code.webp" alt="" width="960" height="800" fetchpriority="high" decoding="async"></figure></div>
 <div class="acts"><h3>X0 does</h3><ol class="does"><li><b>Reads 14 files</b><span>Only the ones checkout touches</span></li><li><b>Finds prices loaded one by one</b><span>In <span class="asis">checkout/total.ts</span></span></li><li><b>Shows a plan, you say yes</b><span>Three steps, in plain words</span></li><li><b>Runs your 212 tests</b><span>All of them pass</span></li></ol><button type="button" class="again" hidden>Show me again</button></div>
 <div class="gets"><h3>You get</h3><div class="in"><div class="card code asis"><p class="t">checkout/total.ts</p><pre><span class="cut">for (i of cart) await price(i);</span><span class="add">await Promise.all(cart.map(price));</span></pre></div><div class="card"><p class="t">9.1 seconds, now 0.4</p><p class="note">All 212 tests pass</p><p class="keys"><b>Merge</b><span>Ask for a change</span></p></div></div></div>
 </section>
