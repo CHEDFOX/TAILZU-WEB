@@ -47,10 +47,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["You see it first", "The card comes before anything is saved."],
-        ["A PDF, a screenshot", "The dates come out, ready to add."],
-        ["Clashes, caught early", "With three other times to pick from."],
+      short: [
+        ["3 free times", "To pick from when two things clash."],
+        ["8 weeks", "That far ahead. Today and tomorrow in full."],
+        ["A photo", "Enough for a school notice. The dates come out."],
       ],
       know: [
         ["Will it change my plan by itself?", "Only what you share with a clear date, and with Undo. You can switch that off."],
@@ -78,10 +78,10 @@ export default {
         ["Push it to later.", "One tap, without opening anything.", card("Call the bank", note("Now"), keys("Done", "In an hour"))],
         ["Quiet from eleven to seven.", "Only what must not be missed gets through.", art("quiet", "full")],
       ],
-      more: [
-        ["It won’t quietly give up", "Medicine, a pickup, a flight."],
-        ["One note about tomorrow", "In the evening, short."],
-        ["Stopped reading it?", "Then it stops coming."],
+      short: [
+        ["It rings", "What must not be missed calls you in the app."],
+        ["Won’t give up", "On medicine, a pickup, a flight."],
+        ["One tap", "Pushes it later. Nothing opens."],
       ],
       know: [
         ["Is it a real phone call?", "It rings in the app, like a call, and you can talk back."],
@@ -122,10 +122,10 @@ export default {
         ],
         ["Where did I put the passport?", "The blue drawer. You told it in October.", art("drawer", "full")],
       ],
-      more: [
-        ["Next month’s bill", "It’s made by itself."],
-        ["Small things, lent and hidden", "The camera you lent. The drawer with the passport."],
-        ["Only you can see it", "Rahul doesn’t."],
+      short: [
+        ["Counted", "To the last coin. It never guesses."],
+        ["You pay", "It opens your payment app, bill filled in."],
+        ["Only you", "Nobody else sees it. Not even Rahul."],
       ],
       know: [
         ["Does X0 pay my bills?", "No. It opens your payment app with the bill filled in. You pay."],
@@ -163,10 +163,10 @@ export default {
         ],
         ["On the first, list my subscriptions.", "Once a month, no surprises.", art("subs", "full")],
       ],
-      more: [
-        ["Your morning, read for you", "The news you care about, or the weather somewhere else."],
-        ["Up to twenty", "Each with its own day and hour."],
-        ["Not a reminder", "A reminder tells you to do it. A routine does it."],
+      short: [
+        ["20 routines", "Each with its own day and hour."],
+        ["15 minutes", "As often as that, with your phone off."],
+        ["3 misses", "After three in a row it pauses, and tells you."],
       ],
       know: [
         ["Does my phone have to be on?", "No. It runs without you, and the answer waits."],
@@ -216,10 +216,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["Every yes, together", "One message with all of them, not five interruptions."],
-        ["Honest at the end", "What was done, what wasn’t, and why."],
-        ["Every week?", 'Then it’s a routine. See <a href="/products/routines">Routines</a>.'],
+      short: [
+        ["6 steps", "In one job. Five jobs at a time."],
+        ["One yes", "Every question arrives together, not five times."],
+        ["Done or not", "It says which, and why."],
       ],
       know: [
         ["How big can it be?", "Up to six steps, and five jobs at a time."],
@@ -255,10 +255,10 @@ export default {
         ["Undo that.", "Most answers can be taken back for ten seconds.", card("Marked as paid", keys("Undo, 8 seconds"))],
         ["What did you do this month?", "Everything it finished, day by day.", art("month", "full")],
       ],
-      more: [
-        ["Answer in the row", "You see every word of what you’re saying yes to."],
-        ["Didn’t finish?", "It says so."],
-        ["Pay opens your own app", "No payment is made here."],
+      short: [
+        ["One page", "For everything X0 is doing."],
+        ["On top", "What needs your yes. Answer it right there."],
+        ["30 days", "Of everything it finished, day by day."],
       ],
       know: [
         ["Where is it?", "The second tab on your phone, and in the window on your computer."],
@@ -296,10 +296,10 @@ export default {
         ["Put milk on the family list.", "Everyone sees the same one.", art("fridge", "full")],
         ["What if nobody answers?", "You’re told in time to fix it.", x0("Nobody has said yes yet, and it’s two hours to go. Ask Dadi’s neighbour?")],
       ],
-      more: [
-        ["Share the thing itself", "A list, a plan, a trip. Everyone sees the same one."],
-        ["No boss in the space", "Whoever runs it sees no more than the others."],
-        ["Not kind?", "Block them, and report them."],
+      short: [
+        ["One line", "Asks everybody in your space."],
+        ["First yes", "Settles it. Nobody else has to reply."],
+        ["In time", "If nobody answers, you hear while you can fix it."],
       ],
       know: [
         ["Do they need X0 Bot?", "Yes. Only people in your space are asked."],
@@ -326,10 +326,10 @@ export default {
         ["Hold the icon.", "Four things, one press away.", card("", rows([["Ask"], ["Dictate"], ["New note"], ["What needs me"]]))],
         ["Small, medium or large?", "As much of your day as you like.", art("widgets", "full")],
       ],
-      more: [
-        ["Always fresh", "Every few minutes, and when something needs you."],
-        ["Back to your day", "You tap, and that’s all."],
-        ["Under the icon", "Hold it, and choose."],
+      short: [
+        ["Nothing opens", "Tap an answer on the widget. Done."],
+        ["3 sizes", "Small, medium or large."],
+        ["One press", "The Action button starts it listening, from iOS 18."],
       ],
       know: [
         ["Which phones?", "Android, and iPhone from iOS 17. The buttons need iOS 18."],

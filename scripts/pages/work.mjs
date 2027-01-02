@@ -26,10 +26,10 @@ export default {
         ["Shorter, and offer a call.", "Change it in a word. It learns from that.", box("Hi Ravi, yes. Easier by phone? I’m free at four.", "Draft")],
         ["When it says “invoice,” move it to Billing.", "Sorted before you look.", art("sorted", "full")],
       ],
-      more: [
-        ["Your old mail stays", "Pointing a domain here moves only what’s new."],
-        ["It learns", "From every word you change."],
-        ["One line on each", "Questions, orders, sales, bills."],
+      short: [
+        ["Your voice", "It learns from every word you change."],
+        ["Always yours", "Money, complaints and legal matters wait for you."],
+        ["4 records", "Bring your own domain. Each one has a live check."],
       ],
       know: [
         ["Do I need my own domain?", "Yes. You add four records, each with a copy button and a live check."],
@@ -71,10 +71,10 @@ export default {
           card("Launch, 12 January", note("In your Google Docs")),
         ],
       ],
-      more: [
-        ["On your computer", "Say “take notes.” Nobody has to join the call."],
-        ["Read it in eighteen languages", "What was really said is there, too."],
-        ["Like any guest", "Somebody has to let it into the call."],
+      short: [
+        ["Who does what", "A name on every job. Decisions kept apart."],
+        ["4 services", "Meet, Zoom, Teams and Webex, as your guest."],
+        ["18 languages", "To read it in. What was said stays, too."],
       ],
       know: [
         ["Should I tell people?", "Yes. In a call, X0 says who it is and whom it’s for."],
@@ -102,10 +102,10 @@ export default {
         ["Five slides on our Diwali offer.", "For PowerPoint. Change a word, or all of them.", art("slide-1", "wide")],
         ["What does this contract say about leaving?", "Hand it forty pages. Ask for one line.", art("lease", "full")],
       ],
-      more: [
-        ["Hand it the long one", "A PDF, a sheet, a photo of a letter."],
-        ["Change it by saying so", "It makes a new one. The old one stays."],
-        ["Up to eight files", "With one question."],
+      short: [
+        ["Real files", "Word, Excel, PowerPoint. Open, change, print."],
+        ["8 files", "Hand them over at once, with one question."],
+        ["A new copy", "Your original is never changed."],
       ],
       know: [
         ["How long can it be?", "About eight pages, or three hundred rows at a time."],
@@ -144,10 +144,10 @@ export default {
         ],
         ["Will it rain on Saturday?", "Quick ones come quickly.", art("sky", "full")],
       ],
-      more: [
-        ["A quick one", "Weather, currencies, metro times, the news."],
-        ["No web, no guess", "If it couldn’t get through, it says that."],
-        ["Thirty deep ones a day", "And two hundred searches."],
+      short: [
+        ["15 pages", "A deep one reads up to that many, in full."],
+        ["Sources", "It tells you what they say, and which one said it."],
+        ["No guess", "If it couldn’t get through, it says so."],
       ],
       know: [
         ["What if it finds nothing?", "It says so."],
@@ -185,10 +185,10 @@ export default {
         ],
         ["Tell Riya I’m running late.", "On WhatsApp: it opens filled in, you press send.", box("Running ten minutes late. Start without me!", "WhatsApp, to Riya")],
       ],
-      more: [
-        ["You set how far it goes", "For each app, one by one."],
-        ["Disconnect", "Any time."],
-        ["Nothing to connect", "Some just open, filled in. You press the last button."],
+      short: [
+        ["Word for word", "Every change is shown before it’s made."],
+        ["Your limits", "Set how far it goes, app by app."],
+        ["Always asks", "Before deleting or paying. Every single time."],
       ],
       know: [
         ["Does it read my email?", "No. It writes one and opens it in Gmail for you to send."],

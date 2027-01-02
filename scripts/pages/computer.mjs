@@ -39,10 +39,10 @@ export default {
           card("Your turn", "<p>It wants your card number. I’ll look away.</p>", keys("Done, go on", "Stop here")),
         ],
       ],
-      more: [
-        ["Whole jobs", "It ends with a letter, not with Word open."],
-        ["When it can’t", "It says so, and stops."],
-        ["It never pays", "Not by itself, not once."],
+      short: [
+        ["Every click", "You watch each one as it works."],
+        ["Esc", "Stops it. Any time."],
+        ["Never pays", "Passwords, codes and cards stay yours."],
       ],
       know: [
         ["Windows or Mac?", "Both. Not on Linux yet."],
@@ -70,10 +70,10 @@ export default {
         ["Give these proper names.", "One, or five hundred in one go.", art("rename", "full")],
         ["Undo that.", "The last ten jobs can be put back.", art("undo", "full")],
       ],
-      more: [
-        ["Five hundred at once", "Move, rename or sort, in one go."],
-        ["Little leaves your computer", "Only what’s needed to answer, like file names."],
-        ["Say it your way", "“The PDF from the bank, last month.”"],
+      short: [
+        ["500 files", "Moved, renamed or sorted in one go."],
+        ["10 undos", "The last ten jobs can all go back."],
+        ["The bin", "Nothing is deleted for good."],
       ],
       know: [
         ["Does it read my files?", "To move and name them, it looks at names, kinds and dates."],
@@ -100,10 +100,10 @@ export default {
         ["Explain how this works.", "It draws while it talks, one step at a time.", art("board", "full")],
         ["Read me this chart.", "Only what it shows.", art("sales", "full")],
       ],
-      more: [
-        ["Draw over anything", "A circle, an arrow, a hat on your boss’s slide."],
-        ["A few seconds of video", "It can read that, too."],
-        ["Not kept", "Pictures of your screen are only used to answer you."],
+      short: [
+        ["One look", "Only when you ask. Never kept."],
+        ["A ring", "Drawn round the button you need."],
+        ["Off limits", "Banking, payments, passwords, tax and health."],
       ],
       know: [
         ["Is it always looking?", "No. Only when you ask."],
@@ -134,10 +134,10 @@ export default {
         ],
         ["Which one do you mean?", "If you have two computers, it asks.", art("pair", "full")],
       ],
-      more: [
-        ["Signed in by your phone", "Point it at a code. No password typed."],
-        ["Big things still ask", "On the computer itself."],
-        ["More than one?", "It shows which are on."],
+      short: [
+        ["7 days", "A job waits that long for a laptop that’s off."],
+        ["No password", "Point your phone at a code to sign in."],
+        ["Only you", "No other account can ask it."],
       ],
       know: [
         ["Can I see its screen?", "No. You ask, it does, and you read the answer."],

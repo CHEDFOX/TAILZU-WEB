@@ -36,10 +36,10 @@ export default {
         ["Start a packing list.", "It reads the weather first.", art("packing", "full")],
         ["Here’s my ticket.", "Booked it yourself? Share it, and it joins the trip.", art("pass", "full")],
       ],
-      more: [
-        ["No account to connect", "Every card opens the seller’s own site."],
-        ["The weather, closer in", "About nine days ahead. Then it fills in by itself."],
-        ["Nowhere in mind?", 'Say a month or a mood. See <a href="/products/places">Places to go</a>.'],
+      short: [
+        ["Live prices", "Flights, read the moment you ask."],
+        ["About 9 days", "Of weather ahead. Then it fills in by itself."],
+        ["One page", "Flights, stays and bags for the whole trip."],
       ],
       know: [
         ["Does X0 book for me?", "No. You book and pay on the seller’s own site. Share the ticket back, and it joins the trip."],
@@ -79,10 +79,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["Before you fall for it", "The season, the days, and what you need to get in."],
-        ["Ask for anywhere", "It reads about a place and makes you its page, with sources."],
-        ["Changed your mind?", "Take a place off your list, any time."],
+      short: [
+        ["3 places", "Each with a reason to go."],
+        ["The catch", "The month to go, and what could stop you."],
+        ["One press", "Makes it a trip, with live prices."],
       ],
       know: [
         ["Are the pictures real?", "The ones we drew say that they’re drawn."],
@@ -131,10 +131,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["More than a thousand sites", "Pick one, or type its address."],
-        ["The tedious part", "Cancelling, returning, finding out where it is."],
-        ["Done with a site?", "Press Disconnect, and the sign-in is deleted."],
+      short: [
+        ["1,000+ sites", "Sign in once to the ones you use."],
+        ["Bad reviews", "It reads those too, before it picks."],
+        ["You pay", "It stops at the last button."],
       ],
       know: [
         ["Do you get my password?", "No. You type it on the site’s own page, and X0 never keeps it."],

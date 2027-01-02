@@ -120,7 +120,7 @@ README.md               how the pages behave, what to run after a change, how pu
 | A poster, a map, a receipt in an example | `scripts/designs/`: draw it, `shoot.cjs`, then `scripts/toys/pack.py`; `art("its name", "full")` in the product's entry |
 | A movement in a drawing | its line in `scripts/designs/moves.mjs`, then `film.cjs` into `media/made/`; the page takes the clip by itself |
 | The thing at the top of a product's page, and how it moves | its function in `scripts/toys/scenes.py` (`V['move']` is the movement), run with `TOY_MOVE=1`, then `pack.py` and `moves.py` |
-| What a step says under its name, what is good to know | `does` and `more` in the product's entry |
+| What a step says under its name, the three things in large letters, the plain answers | `does`, `short` and `know` in the product's entry |
 | When things on a stage arrive, and how | `js/stage.js` (when), the movements at the end of `css/page.css` (how) |
 | A new product | an entry in its category's file, then `node scripts/pages.mjs && node csp.mjs`; the list, the links, the address and the words for search engines come from that |
 | A new category | a file beside the others, and a line in `scripts/pages/shelf.mjs` |

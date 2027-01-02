@@ -30,10 +30,10 @@ export default {
         ["A lullaby in Hindi, for Aarav.", "Slow, and never the same twice.", art("cover-lullaby", "big")],
         ["Use these lyrics. Make it a wedding song.", "Your words, set to music.", art("cover-wedding", "big")],
       ],
-      more: [
-        ["Your own recording", "Up to thirty minutes, to clean, cut and mix."],
+      short: [
+        ["5 minutes", "Of song, at most. It plays in a minute or two."],
+        ["Your lyrics", "Or its own. Sung, mixed, ready."],
         ["Any mood", "Rain and piano, or a wedding in full swing."],
-        ["For the next birthday", 'Change only the name. See <a href="/products/make-it-again">Make it again</a>.'],
       ],
       know: [
         ["How long can a song be?", "Two minutes if you don’t say. Up to five."],
@@ -61,10 +61,10 @@ export default {
         ["A man’s voice instead.", "Same words, same second.", art("pair2", "full")],
         ["Louder at the end.", "Music steps back while somebody speaks, and comes up after.", art("swell", "full")],
       ],
-      more: [
-        ["A woman’s, or a man’s", "In the words you give it."],
-        ["A door, a crowd, a train", "From the second you name."],
-        ["Under your video", "Or only the sound, on its own."],
+      short: [
+        ["To the second", "Rain from 0:05 starts at 0:05."],
+        ["Your words", "Said by a woman’s voice, or a man’s."],
+        ["Steps back", "Music lowers while somebody speaks."],
       ],
       know: [
         ["Can it copy my voice?", "No. It doesn’t copy real people’s voices."],
@@ -96,10 +96,10 @@ export default {
         ["Move this bit to the front.", "The sound is drawn in parts. Tap one, move it, drop it.", art("parts", "full")],
         ["Make it sound like a phone.", "Or a radio, a hall, under water.", tags(["Phone", "Radio", "Hall", "Under water"], 0), card("", hum("talk", 40))],
       ],
-      more: [
-        ["A lecture, a voice note", "Anything with a voice in it."],
-        ["A little room", "Add some air round a flat voice."],
-        ["From a video, too", 'See <a href="/products/video-editing">Video editing</a>.'],
+      short: [
+        ["30 minutes", "Of recording, cleaned in one go."],
+        ["Pulled apart", "Voice from fan. Or music from voice."],
+        ["Same pitch", "Faster, without the squeak."],
       ],
       know: [
         ["How long can it be?", "Up to thirty minutes."],

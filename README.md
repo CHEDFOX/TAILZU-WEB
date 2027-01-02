@@ -38,12 +38,16 @@ page one turn of the wheel, one swipe or one arrow key goes to the next whole sc
   short and small, with a small block filled for each thing sorted, and it ends in white fireworks. The town is a set built and lit in
   Blender (`scripts/town/`), shown as pictures and, in the frame, short clips; only the fireworks are drawn live.
 - **Products** (`/products`). Nine categories (With you, Your day, Out & about, Writing, Work, Pictures & film, Sound, Your computer,
-  Code), always in reach at the top. Each has one large scene, and beside it the names of everything X0 does there: point at a name and the
-  scene becomes that thing happening, press it and its page opens. Left alone, a category that is being looked at goes on by itself.
+  Code), always in reach at the top. Each is its name, the names of everything X0 does there in a row, and under them one wide stage:
+  what the chosen thing is for in a line, then what you say, what X0 does and what you get, side by side. Point at a name and the stage
+  becomes that thing happening, press it and its page opens. Left alone, a category that is being looked at goes on by itself.
+  In a narrow window the stage has two parts, or one, and the steps go by one at a time.
 - **A product** (`/products/<name>`), one page for each thing X0 does. All have the same shape: what it is; a wide stage
   where it happens in order (your words beside the thing it is about, photographed in black and white; the steps ticked off with a detail each; the result building itself);
-  three examples with the words that asked for them; six things good to know; and what else is in its category. Short lines and real results,
-  nothing that is only decoration. Every thing has one small movement of its own: a letter comes out of its envelope, a button goes down, a record turns.
+  *In short*, three things about it in large letters on black, a number among them counting up to what it says; three examples with the
+  words that asked for them; three plain answers, the question small and the answer in full voice; and the names of what else is in its
+  category. Few words, each worth reading, and real results; nothing that is only decoration. Every thing has one small movement of its
+  own: a letter comes out of its envelope, a button goes down, a record turns.
   X0's face is on the home page and nowhere else on the site.
   Only what the app does today is there, with its limits; the people, shops and projects in the pictures are made up.
 - **A day with X0** (`/day`). One working day of somebody who sells lamps, in nine lines from 7:10 to 11:20, each following from the one

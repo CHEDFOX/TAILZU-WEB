@@ -76,13 +76,27 @@ function words(el) {
   return (el.dataset.n = n);
 }
 
+/* a number goes from nothing to what it says, in the room it will need at the end */
+function count(el, wait) {
+  const to = +el.textContent.replace(/,/g, ""),
+    t0 = performance.now() + wait * 1000;
+  el.style.minWidth = `${el.offsetWidth}px`;
+  const step = (now) => {
+    const u = Math.max(0, Math.min(1, (now - t0) / 900));
+    el.textContent = Math.round(to * (1 - (1 - u) ** 3)).toLocaleString("en-US");
+    if (u < 1) requestAnimationFrame(step);
+  };
+  el.textContent = "0";
+  requestAnimationFrame(step);
+}
+
 const running = new WeakMap();
 /** Play a stage from the start. quick: the result does not wait for the last step. */
 export function play(stage, quick) {
   if (calm) return;
   const gets = stage.querySelector(".gets .in"),
     spoken = 0.5 + words(stage.querySelector(".said")) * 0.075,
-    steps = stage.querySelectorAll(".does > li, .doing > span").length,
+    steps = stage.querySelectorAll(".does > li").length,
     each = quick ? 0.7 : 0.85;
   running.get(stage)?.forEach((stop) => stop());
   stage.style.setProperty("--said", `${spoken.toFixed(2)}s`);
@@ -121,6 +135,15 @@ if (!calm) {
     stage.querySelector(".gets .in").classList.add("wait");
     words(stage.querySelector(".said"));
     seen(stage, 0.3, () => play(stage));
+  }
+  /* the three things about it come one after the other, and a number among them counts up to what it says */
+  const short = document.querySelector(".short");
+  if (short) {
+    short.classList.add("run", "wait");
+    seen(short, 0.4, () => {
+      short.classList.remove("wait");
+      short.querySelectorAll("i").forEach((el, k) => count(el, 0.25 + k * 0.14));
+    });
   }
   /* the examples under it, each as soon as some of it shows: an empty box would look broken */
   for (const box of document.querySelectorAll(".made .in")) {

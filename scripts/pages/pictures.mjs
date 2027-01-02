@@ -25,10 +25,10 @@ export default {
         ["The moon, tied to my chair.", "So is impossible.", model("p-moon")],
         ["Lamps in the dark. Nothing else.", "Or perfectly real.", photo("goods/lamps", "full grey")],
       ],
-      more: [
-        ["Words, spelled right", "They’re read back and checked before you see them."],
+      short: [
         ["Any look", "A photo, a toy, a drawing. Say which."],
-        ["Another, like this one", 'See <a href="/products/make-it-again">Make it again</a>.'],
+        ["Spelled right", "Words are read back before you see them."],
+        ["4 photos", "Start from up to four of your own."],
       ],
       know: [
         ["Can I use my own photos?", "Yes, up to four. Say what should become of them."],
@@ -60,10 +60,10 @@ export default {
         ["Film week, in the rain.", "An idea, not just a picture.", art("poster-rain", "print")],
         ["Same one, wide, for the shop window.", "For the chat, the wall, the street.", art("banner-sale", "wide")],
       ],
-      more: [
-        ["Change one thing", "The date, the name, the colour. The rest stays."],
-        ["Next year, again", 'Only the new date. See <a href="/products/make-it-again">Make it again</a>.'],
-        ["For your business?", 'See <a href="/terms">the terms</a>.'],
+      short: [
+        ["Every size", "Chat, wall and shop window, from one."],
+        ["Letter by letter", "Your words are read back before you see it."],
+        ["One change", "The date, the name, the colour. The rest stays."],
       ],
       know: [
         ["Is the spelling right?", "It’s checked. Read it once yourself before you print a hundred."],
@@ -102,10 +102,10 @@ export default {
         ["Make it evening.", "The light changes. The street doesn’t.", strip(photo("town/wide-noon-1400", "sq grey"), photo("town/wide-night-1400", "sq grey"))],
         ["Change the date on it.", "Tap the words and type over them, in the same lettering.", strip(art("poster-sale", "tall"), art("poster-sunday", "tall"))],
       ],
-      more: [
-        ["Ten looks", "Film, faded, black and white. Or just brighter."],
-        ["Larger", "Up to four times the size."],
-        ["Old versions", "Up to forty for each picture."],
+      short: [
+        ["4×", "Up to four times the size."],
+        ["40 versions", "Kept for each picture."],
+        ["10 looks", "Film, faded, black and white."],
       ],
       know: [
         ["Can I do it by hand?", "Yes: crop, blur, adjust, cut out, add words."],
@@ -133,10 +133,10 @@ export default {
         ["Turn the bottle slowly.", "One good photo is enough for a product clip.", model("m-bottle")],
         ["The same move, on all ten.", "Liked it once? Use it again.", strip(photo("goods/jug", "sq grey"), photo("goods/powder", "sq grey"), photo("goods/lamps", "sq grey"))],
       ],
-      more: [
-        ["Keep changing it", "It’s a video now. Slow it, cut it, add music."],
-        ["Photos of people", "Only ones you may use."],
-        ["Not quite it?", "Same photo. Say something else."],
+      short: [
+        ["1 photo", "One still picture is all it needs."],
+        ["With sound", "Press it, and hear the rain."],
+        ["A new video", "Your photo stays as it was."],
       ],
       know: [
         ["How long is the clip?", "A few seconds. It takes a few minutes."],
@@ -170,10 +170,10 @@ export default {
         ["The second shot: closer.", "Only that one is made again.", photo("day/p3", "full")],
         ["Upright, for reels.", "Every shape, from the same shots.", strip(photo("day/p1", "slim"), photo("day/p1", "sq"), photo("day/shot-1", "wide"))],
       ],
-      more: [
-        ["Stop at any step", "The words, the drawings, the shots."],
-        ["The same face, again", 'Keep a character. See <a href="/products/characters">Characters</a>.'],
-        ["Told when it’s ready", "You don’t have to wait there."],
+      short: [
+        ["3 minutes", "With a story. Or ten seconds for a reel."],
+        ["Drawn first", "The whole film in pencil, before it’s shot."],
+        ["One shot", "Made again when you say closer."],
       ],
       know: [
         ["How long does it take?", "Minutes, not seconds. You’re told when it’s ready."],
@@ -212,10 +212,10 @@ export default {
         ["Give the chai seller a voice.", "He sounds the same from shot to shot.", card("The chai seller", hum("talk", 40), note("A little hoarse, always in a hurry"))],
         ["Put the owl in it.", "Anything you can describe can come back.", model("m-owl")],
       ],
-      more: [
+      short: [
+        ["By name", "Call them back. No describing again."],
+        ["Very close", "Every time: shape, dents and voice."],
         ["Places too", "The stall, the street, the room."],
-        ["By name", "No describing them again."],
-        ["Delete the film?", "The character stays until you forget them."],
       ],
       know: [
         ["Exactly the same?", "Very close, not identical in every shot."],
@@ -257,10 +257,10 @@ export default {
         ],
         ["Put “sale ends Sunday” at the bottom.", "Spelled right, in every shot.", photo("town/table-1", "full grey", "Sale ends Sunday")],
       ],
-      more: [
-        ["Name the moment", "“Where the dog jumps” is enough."],
-        ["Clean sound", "The fan, the street and the hum go."],
-        ["Your own music", "Send it along."],
+      short: [
+        ["10 minutes", "Of video, cut by saying so."],
+        ["The moment", "“Where the dog jumps” is enough."],
+        ["A copy", "Your original is never touched."],
       ],
       know: [
         ["How long can it be?", "Up to ten minutes."],
@@ -297,10 +297,10 @@ export default {
           ]),
         ],
       ],
-      more: [
-        ["Your video stays as it is", "Unless you ask for the words drawn in."],
+      short: [
         ["35 languages", "Or the one that was spoken."],
-        ["For silent feeds", "Words drawn into the picture."],
+        ["2 lines", "At most, broken where people breathe."],
+        ["30 minutes", "Of video, or an hour of sound."],
       ],
       know: [
         ["How long can it be?", "Thirty minutes of video, or an hour of sound."],
@@ -329,10 +329,10 @@ export default {
         ["Put my label on the bottle.", "Send a logo, a label or your own model.", model("m-bottle")],
         ["Coins, pouring onto a table.", "It falls the way things fall.", model("m-coins")],
       ],
-      more: [
-        ["It moves", "Turn it, drop it, let it snow."],
-        ["Your things in it", "A model, a logo or a label, up to 50 MB."],
-        ["See it first", "A picture comes before the model."],
+      short: [
+        ["Picture first", "You say yes before anything is built."],
+        ["Yours to keep", "Blender, Maya, Cinema 4D, Unreal, Unity, the web."],
+        ["20 seconds", "Of movement. Turn it, drop it, let it snow."],
       ],
       know: [
         ["Which programs open it?", "Blender, Maya, Cinema 4D, Unreal, Unity and the web."],
@@ -382,10 +382,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["Anything you made", "Posters, songs, films, and how you cut a video."],
-        ["It finds the blanks", "You don’t have to mark them."],
-        ["Only yours", "Nobody else can use it."],
+      short: [
+        ["The blanks", "It finds what changes. You fill in only that."],
+        ["60 kept", "Posters, songs, films and edits."],
+        ["By itself", "Every Monday at nine, if you like."],
       ],
       know: [
         ["Will it look the same?", "The same idea and style, made new. Not a copy to the last dot."],

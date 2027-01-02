@@ -25,10 +25,10 @@ export default {
         ["Courier it to my address.", "Long things have short names.", art("label", "full")],
         ["A birthday card for my cousin. He’s thirty.", "It can start from nothing, too.", art("birthday", "full")],
       ],
-      more: [
-        ["Any app, any box", "If you can type there, you can talk there."],
-        ["Change your mind out loud", "Say “scratch that.” Only what you meant stays."],
-        ["It needs the internet", "To write clean words."],
+      short: [
+        ["Any app", "If you can type there, you can talk there."],
+        ["No ums", "The uh and the false start are dropped, too."],
+        ["5 systems", "iPhone, Android, Windows, Mac and Linux."],
       ],
       know: [
         ["Where does it work?", "iPhone and Android as a keyboard. Windows, Mac and Linux in every app."],
@@ -55,10 +55,10 @@ export default {
         ["And Hindi, in its own letters.", "Switch languages on the space bar.", art("keys-hindi", "keys")],
         ["Make it shorter.", "It fixes what’s already there.", swap("Hi, I just wanted to let you know that I may be running a little late.", "Running ten minutes late.")],
       ],
-      more: [
-        ["Move the cursor", "Hold space, and slide."],
-        ["A full stop", "Space, twice."],
-        ["A buzz, where you like it", "On only the keys you choose."],
+      short: [
+        ["Every app", "X0 sits in the corner of your keys."],
+        ["Two taps", "One to talk. One to type it."],
+        ["Space bar", "Hold it to move the cursor. Use it to switch language."],
       ],
       know: [
         ["Which phones?", "iPhone and Android."],
@@ -86,10 +86,10 @@ export default {
         ["Explain this.", "Nothing changes. You get the meaning.", art("word", "full")],
         ["Three lines. No more.", "From forty to three, and it means the same.", art("gist", "full")],
       ],
-      more: [
-        ["Again, until it’s right", "Say “shorter” twice. It doesn’t mind."],
-        ["A whole paragraph", "Select it, name a language, and it’s translated."],
-        ["From the gist", "Put the cursor in the reply box, and say what you mean."],
+      short: [
+        ["In place", "The words change where they stand."],
+        ["Facts stay", "It’s still the invoice, still late. Just kinder."],
+        ["The gist", "Say it, and X0 writes the reply."],
       ],
       know: [
         ["Does it work on a phone?", "Replies do, from the X0 keyboard. Rewriting a selection is for the computer."],
@@ -127,10 +127,10 @@ export default {
         ["Write it the way I would.", "Say ten everyday lines. It takes three minutes.", swap("I shall arrive shortly.", "omw, 10 mins"), tags(["Me", "Not me"], 0)],
         ["Make one up: my teacher voice.", "Give it a name, and say how it writes.", art("teacher", "full")],
       ],
-      more: [
-        ["It knows where you are", "Set a tone for each app, once."],
-        ["Wrong guess?", "Press “not me,” and it learns."],
-        ["Add them slowly", "One is enough to start with."],
+      short: [
+        ["16 tones", "Professional, warm, pirate. One writes like you."],
+        ["3 minutes", "And ten everyday lines, to teach it your own."],
+        ["Each app", "Easy in chats, polite in mail. By itself."],
       ],
       know: [
         ["Does it change my facts?", "It’s told not to. Names, numbers and times stay as you said them."],
@@ -157,10 +157,10 @@ export default {
         ["Leave my Hinglish alone.", "Nothing is translated unless you ask.", box("Meeting 4 baje hai, and please be on time yaar.", "To the team")],
         ["And for everybody else.", "One line, as many languages as you need.", art("thanks", "full")],
       ],
-      more: [
+      short: [
+        ["74 languages", "All 22 of India’s scheduled ones among them."],
         ["Two at once", "Hindi and English in one breath is fine."],
-        ["A whole paragraph", "On your computer: select it, and name the language."],
-        ["On your phone, too", 'From the <a href="/products/keyboard">X0 keyboard</a>.'],
+        ["Only if asked", "Nothing is translated by itself."],
       ],
       know: [
         ["Which languages?", '74, with all 22 of India’s scheduled ones. <a href="/languages">See the list</a>.'],
@@ -198,10 +198,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["It picks up names", "People, streets, your company. As you go."],
-        ["Today’s date", "A shortcut can fill that in, too."],
-        ["Anything you type twice", "An address, a sign-off, your payment ID."],
+      short: [
+        ["400 words", "Names to teach it. And as many shortcuts."],
+        ["Said once", "Then it’s right on your phone and computer."],
+        ["600 characters", "In one shortcut: an address, a sign-off."],
       ],
       know: [
         ["How many can I save?", "Four hundred words, and as many shortcuts."],
@@ -237,10 +237,10 @@ export default {
         ["Where did my words go?", "Your numbers, seen only by you.", art("where", "full")],
         ["Forget this line.", "One line, or all of it.", swap("The surprise is on Saturday.", "Forgotten.")],
       ],
-      more: [
-        ["What it counts", "Words, minutes, apps and languages."],
-        ["Yours alone", "Nobody else sees the numbers."],
-        ["The same list on both", "Your phone and your computer."],
+      short: [
+        ["Searchable", "Every word you spoke. Never the sound."],
+        ["One press", "Copies it again, ready to paste."],
+        ["Forgettable", "One line, or all of it."],
       ],
       know: [
         ["Is my voice in there?", "No. Only the text."],
@@ -278,10 +278,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["Taught in your language", "Spanish, explained in Hindi."],
-        ["Your words first", "What you ask for today comes back tomorrow."],
-        ["Back before you forget", "Just before a word would slip away."],
+      short: [
+        ["Out loud", "Learned means said right, twice."],
+        ["24 steps", "Each one is something you can do."],
+        ["Any pair", "Spanish, explained in Hindi."],
       ],
       know: [
         ["Is my accent a problem?", "No. Close counts as close, and you go again."],

@@ -39,10 +39,10 @@ export default {
         ],
         ["Add a dark mode switch.", "You say yes to a plan once. Then you try it.", art("dark", "full")],
       ],
-      more: [
-        ["Show it something", "A screenshot, a recording, a design, a link."],
-        ["It checks itself", "Your own tests, types and build."],
-        ["What was broken before", "Listed apart, so you can tell."],
+      short: [
+        ["Own branch", "Your main one is never touched without you."],
+        ["Your tests", "They all run before you read the fix."],
+        ["Real lines", "Every answer points at one."],
       ],
       know: [
         ["Does it touch my main branch?", "Never without you. It doesn’t merge."],
@@ -82,10 +82,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["Websites, phone apps", "And the services behind them."],
-        ["Checked by another", "On big ones, every part is read twice."],
-        ["Run it without X0", "The notes for that come with it."],
+      short: [
+        ["1 sentence", "Then a few questions, then a plan."],
+        ["Read twice", "On big ones, every part is checked by another."],
+        ["Yours", "Ordinary code, in your own GitHub."],
       ],
       know: [
         ["Do I need to write code?", "No. You read the plan and try the result."],
@@ -125,10 +125,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["“Too loud” is enough", "Say it as you would to a friend."],
-        ["Only what you picked", "That’s all that’s made again."],
-        ["Go back", "Every version is still there."],
+      short: [
+        ["Pressable", "A working page, not a picture of one."],
+        ["Every version", "Kept. The third may be the good one."],
+        ["One press", "Turns the design into a change to your app."],
       ],
       know: [
         ["Is it only a picture?", "No. It’s a working page you can press."],
@@ -171,10 +171,10 @@ export default {
         ["Why is this red?", "The reason, not the log.", card("1 of 212 failed", "<p>The test expects yesterday’s date. It fails after midnight.</p>", keys("Fix it"))],
         ["What happened last night?", "A test failed at 2:10. You were asleep.", art("branch", "full")],
       ],
-      more: [
-        ["It won’t cheat", "No skipped tests, no forced pushes."],
-        ["A matter of judgement?", "Then it asks you."],
-        ["Chores land here, too", 'See <a href="/products/standing-jobs">Standing jobs</a>.'],
+      short: [
+        ["Overnight", "It fixes what fails and answers reviewers."],
+        ["3 tries", "Three a day. Then it stops, and tells you."],
+        ["Never merges", "That button is yours."],
       ],
       know: [
         ["Does it ever merge?", "No. That button is yours."],
@@ -212,10 +212,10 @@ export default {
         ["Every Friday, tidy up the to-dos.", "The notes you left for later.", art("sticky", "full")],
         ["Did it run every week?", "Run one now, move it, or pause it.", art("mondays", "full")],
       ],
-      more: [
-        ["As big as you like", "Say how much it may take on."],
-        ["Your time zone", "Monday at nine means your nine."],
-        ["Allowance used up?", "It waits for the next month."],
+      short: [
+        ["20 jobs", "In plain words, in your own time zone."],
+        ["By morning", "A finished change waits, summary on top."],
+        ["Never merges", "You read it first."],
       ],
       know: [
         ["Does it merge by itself?", "Never."],
@@ -247,10 +247,10 @@ export default {
         ["Hand it the error.", "Anything you can pipe, it can read.", term(['$ cat err.log | xode -p "why?"', "The port is taken. An old", "server is still running."])],
         ["I’m closing the laptop.", "The work goes on, and your phone shows it.", art("relay", "full")],
       ],
-      more: [
-        ["It never forces", "No resets, nothing of yours hidden."],
-        ["Remove a computer", "In the app, any time."],
-        ["On your phone, too", "The same job, where you left it."],
+      short: [
+        ["1 line", "Installs it on Mac, Linux or Windows."],
+        ["Close the lid", "The work goes on. Your phone shows it."],
+        ["No forcing", "No resets. Nothing of yours hidden."],
       ],
       know: [
         ["Do I type my password?", "No. You approve the sign-in in the app."],
@@ -302,10 +302,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["Room for the long ones", "So nothing is cut off."],
-        ["One pull request", "Read it, then merge."],
-        ["Kept in your project", "The list of words goes where the code goes."],
+      short: [
+        ["3 kinds", "Web, iPhone and Android apps."],
+        ["Right to left", "The whole screen turns for Arabic."],
+        ["Only what’s new", "After a change, just the new words are done."],
       ],
       know: [
         ["As good as a translator?", "A strong first version. Have somebody who speaks it read the important screens."],
@@ -333,10 +333,10 @@ export default {
         ["Chart my sales by month.", "Paste the numbers in.", art("app-chart", "big")],
         ["Go back to version two.", "Every version is kept.", tags(["1", "2", "3", "4"], 1), card("Version 2", note("Before the title got bigger"))],
       ],
-      more: [
-        ["A plan you can see", "How something works, as a picture."],
-        ["Numbers, drawn", "Paste them in, and ask for a shape."],
-        ["Touch what you mean", "And say what’s wrong with it."],
+      short: [
+        ["In the chat", "It runs right there. Nothing to install."],
+        ["Point at it", "Say what’s wrong. It’s changed."],
+        ["Every version", "Kept, so you can go back."],
       ],
       know: [
         ["Is it a real app?", 'It’s a small page that runs in the chat. For a real one, see <a href="/products/new-projects">New projects</a>.'],
@@ -379,10 +379,10 @@ export default {
         ],
         ["Never change anything.", "Connect it to look only. That can be undone on the server, and nowhere else.", tags(["Look only", "Ask me first"], 0)],
       ],
-      more: [
-        ["Linux, or over SSH", "With a key made for it."],
-        ["Restart what’s stuck", "From your phone."],
-        ["Since yesterday?", "Ask what changed."],
+      short: [
+        ["1 line", "Connects a Linux server."],
+        ["No open port", "The server calls out. Nothing calls in."],
+        ["Shown first", "The whole command, before it runs."],
       ],
       know: [
         ["Does it open a port?", "No. The server calls out, and nothing can call in."],

@@ -31,10 +31,10 @@ export default {
         ["A name and a sign for my chai stall.", "Ask for five. Keep the one that makes you laugh.", art("sign", "full")],
         ["Best mango. Argue with me.", "It has opinions, and it will defend them.", x0("Alphonso. I’m ready."), you("Langra."), x0("Bold. Fibrous. Wrong. Go on, convince me.")],
       ],
-      more: [
-        ["One chat for everything", "You never have to choose whom to ask."],
-        ["Say its name", "Switch that on, and it answers. It’s off until you do."],
-        ["Show it, too", 'Point the camera at what you mean: <a href="/products/video-call">Show X0</a>.'],
+      short: [
+        ["One chat", "For everything. Nothing starts from zero."],
+        ["Out loud", "With feeling. The words stay, to read later."],
+        ["Cut in", "Pause it, interrupt it, start over. It keeps up."],
       ],
       know: [
         ["Is it a person?", "No, and it won’t pretend to be one."],
@@ -83,10 +83,10 @@ export default {
           ),
         ],
       ],
-      more: [
-        ["Hands full?", "The steps tick themselves off while you work."],
-        ["All of it, afterwards", "What you did, what’s left, and what it saw."],
-        ["Just you and X0", "Nobody else can join."],
+      short: [
+        ["6 steps", "At most, on your screen. Ticked off as you go."],
+        ["Notes after", "What you did, what’s left, and what it saw."],
+        ["Just you", "It sees only while your camera is on."],
       ],
       know: [
         ["Is the call recorded?", "Not as video. The words and the few pictures it looked at are kept for thirty days."],
@@ -123,10 +123,10 @@ export default {
         ["What do you know about Meera?", "In plain words, and every line can be forgotten.", art("index", "full")],
         ["What do you never keep?", "Not even if you mention them.", card("Left out on purpose", rows([["Health"], ["Religion"], ["Politics"], ["Secrets"]]))],
       ],
-      more: [
-        ["You say it once", "No more explaining who Dev is."],
-        ["Fix it, move it, forget it", "Forgotten once is forgotten everywhere."],
-        ["Short lines that help", "Never everything you said."],
+      short: [
+        ["One page", "Everything it knows about you, in plain words."],
+        ["Said once", "No more explaining who Dev is."],
+        ["Only you", "Never sold. Never used to train AI."],
       ],
       know: [
         ["Who can see it?", "Only you."],
@@ -164,10 +164,10 @@ export default {
         ],
         ["We split the rent on the first.", "Say it in a space, and the space remembers.", art("rota", "full")],
       ],
-      more: [
-        ["Send the thing itself", "A trip, a list, a task, or what they owe."],
-        ["A space for a few", "It sees only what you share."],
-        ["Your username", "Change it, and nobody else ever gets the old one."],
+      short: [
+        ["By name", "A username finds them. Never a phone number."],
+        ["Your yes", "Nothing goes out before it."],
+        ["Not just words", "Send the trip, the list, the bill to split."],
       ],
       know: [
         ["Do they need X0 Bot?", "Yes, on a phone or a computer."],
@@ -195,10 +195,10 @@ export default {
         ["Plan my workouts around my calendar.", "When a day falls through, it finds another.", art("gym", "full")],
         ["Only tell me when it’s urgent.", "Change it by saying so. No settings.", swap("Tells you every evening", "Tells you when something is low")],
       ],
-      more: [
-        ["It keeps watch", "Prices, notices, whether your site is up."],
-        ["It keeps the list", "Stock, expenses, guests, in tables it fills in itself."],
-        ["Pause it", "Or change it, or let it go. Any time."],
+      short: [
+        ["1 sentence", "Describe the job. It starts today."],
+        ["2 questions", "At most, before it gets to work."],
+        ["20 helpers", "All private. Each asks before it sends."],
       ],
       know: [
         ["Can it do harm by mistake?", "Anything that sends, changes or deletes asks you first."],
@@ -231,10 +231,10 @@ export default {
         ["Make a cheerful frog, too.", "As different as you can describe.", model("m-frog")],
         ["Take that one down.", "You’re in charge of what it says.", swap("Mornings are a conspiracy.", "Taken down.")],
       ],
-      more: [
-        ["Fur, feathers or scales", "Then a hat, glasses, shoes, and its own hello."],
-        ["It has a life", "It posts, argues, follows and makes up."],
-        ["Said something silly?", "Take it down, any time."],
+      short: [
+        ["Its own life", "It posts, argues, follows and makes up."],
+        ["A few a day", "Posts in its own words. You only read."],
+        ["No names", "Nobody can tell that it’s yours."],
       ],
       know: [
         ["Can I post myself?", "No. Only the creatures write. That’s the point."],
@@ -277,10 +277,10 @@ export default {
         ],
         ["How do you know?", "It shows what it was read from.", art("wheel", "full")],
       ],
-      more: [
-        ["Twelve ways to ask", "Vedic, western, Chinese, runes, shells, the I Ching and more."],
-        ["For somebody else", "Add them the same way."],
-        ["It won’t change by itself", "Your birth details stay until you say so."],
+      short: [
+        ["12 ways", "Vedic, western, Chinese, runes, shells and more."],
+        ["Your question", "Answered. Not a horoscope for everybody."],
+        ["Its reasons", "Each card, and why it matters here."],
       ],
       know: [
         ["Is it true?", "It’s tradition, read carefully. Something to think with, not a fact."],
@@ -319,10 +319,10 @@ export default {
         ],
         ["Stop sharing with Dev.", "Any time, in one line.", swap("Dev, on your plan", "Stopped.")],
       ],
-      more: [
-        ["Share, or ask", "Offer it yourself, or ask a friend who has one."],
-        ["No price for each person", "It only empties sooner."],
-        ["They get their own plan?", "Then they use theirs."],
+      short: [
+        ["No limit", "As many people as you like, on one allowance."],
+        ["No extra price", "Nobody costs more. It only empties sooner."],
+        ["Only the plan", "Your chats and files stay yours."],
       ],
       know: [
         ["How many people?", "No limit. One allowance for all, so it empties sooner."],
@@ -353,10 +353,10 @@ export default {
           card("Your data", rows([["Everything, in one file", "Ready"]]), keys("Download", "Delete it all")),
         ],
       ],
-      more: [
-        ["A private window", "What you do there isn’t remembered."],
-        ["Your voice isn’t kept", "Only the words, if you keep your history."],
-        ["Said yes too soon?", "Most answers can be taken back for ten seconds."],
+      short: [
+        ["Every time", "It shows you first: what, to whom, in which words."],
+        ["10 seconds", "To take most answers back."],
+        ["7 days", "To change your mind after deleting everything."],
       ],
       know: [
         ["Do you sell my data?", "No. And it doesn’t train AI models."],
